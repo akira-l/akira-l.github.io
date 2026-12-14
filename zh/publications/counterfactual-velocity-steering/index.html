@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterfactual Velocity Steering | 论文解读 | 梁远智</title>
+  <meta name="description" content="Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/">
+  <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/">
+  <link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/">
+  <link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/">
+  <link rel="alternate" type="application/vnd.citationstyles.csl+json" title="CSL-JSON citation" href="/publications/counterfactual-velocity-steering/citation.json">
+  <link rel="alternate" type="application/x-bibtex" title="BibTeX citation" href="/publications/counterfactual-velocity-steering/citation.bib">
+  <link rel="alternate" type="application/x-research-info-systems" title="RIS citation" href="/publications/counterfactual-velocity-steering/citation.ris">
+  <link rel="alternate" type="application/json" title="Full research record" href="/publications/counterfactual-velocity-steering/record.json">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Counterfactual Velocity Steering | 论文解读 | 梁远智">
+  <meta property="og:description" content="Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。">
+  <meta property="og:url" content="https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Yuanzhi Liang">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1359">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Counterfactual Velocity Steering | 论文解读 | 梁远智">
+  <meta name="twitter:description" content="Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/",
+      "name": "Counterfactual Velocity Steering for World Action Models",
+      "description": "Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/#explainer",
+      "url": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/",
+      "headline": "论文解读：Counterfactual Velocity Steering for World Action Models",
+      "description": "Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。",
+      "keywords": [
+        "world action models",
+        "robot learning",
+        "flow-based policy",
+        "counterfactual control",
+        "action debiasing",
+        "RoboTwin",
+        "world action model",
+        "counterfactual velocity correction",
+        "geometry-calibrated action debiasing",
+        "RoboTwin 2.0"
+      ],
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "copyrightHolder": {
+        "@id": "https://akira-l.github.io/#person"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": "https://arxiv.org/abs/2611.30204",
+      "about": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "reviewedBy": {
+        "@id": "https://akira-l.github.io/#person"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper",
+      "name": "Counterfactual Velocity Steering for World Action Models",
+      "headline": "Counterfactual Velocity Steering for World Action Models",
+      "abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Xufeng Zhan"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Lu"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-11-23",
+      "inLanguage": "en",
+      "keywords": [
+        "world action models",
+        "robot learning",
+        "flow-based policy",
+        "counterfactual control",
+        "action debiasing",
+        "RoboTwin",
+        "world action model",
+        "counterfactual velocity correction",
+        "geometry-calibrated action debiasing",
+        "RoboTwin 2.0"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "arXiv",
+          "value": "2611.30204",
+          "url": "https://arxiv.org/abs/2611.30204"
+        }
+      ],
+      "sameAs": [
+        "https://arxiv.org/abs/2611.30204",
+        "https://arxiv.org/pdf/2611.30204"
+      ],
+      "url": "https://arxiv.org/abs/2611.30204",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"
+      },
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "name": "arXiv"
+      },
+      "dateModified": "2026-11-23"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "主页",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "论文",
+          "item": "https://akira-l.github.io/zh/publications/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counterfactual Velocity Steering",
+          "item": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="主导航">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/">个人主页</a></li><li><a class="active" href="/zh/publications/">论文与解读</a></li><li><a href="/zh/research/">研究方向</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="返回主页"><a href="/"><span aria-hidden="true">←</span>返回主页</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/zh/publications/">全部论文</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Counterfactual Velocity Steering</span>
+    </nav>
+
+    <header class="note-header">
+      <div class="kicker">论文解读 · 作者已确认</div>
+      <h1>Counterfactual Velocity Steering for World Action Models</h1>
+      <p class="paper-authors"><strong>作者:</strong> Xufeng Zhan, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Ye Lu, Haibin Huang, Chi Zhang, Xuelong Li</p>
+      <p class="paper-venue">arXiv · 2026</p>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">world action models</span><span class="tag">robot learning</span><span class="tag">flow-based policy</span><span class="tag">counterfactual control</span><span class="tag">action debiasing</span><span class="tag">RoboTwin</span><span class="tag">world action model</span><span class="tag">counterfactual velocity correction</span><span class="tag">geometry-calibrated action debiasing</span><span class="tag">RoboTwin 2.0</span></div>
+      <div class="record-actions">
+        <a href="https://akira-l.github.io/publications/counterfactual-velocity-steering/" lang="en" hreflang="en">English</a>
+        <a class="primary" href="https://arxiv.org/abs/2611.30204" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.30204" target="_blank" rel="noopener noreferrer">PDF</a>
+      </div>
+    </header>
+
+    <section class="record-grid" aria-label="论文信息">
+      <div>
+        <h2>论文信息</h2>
+        <dl>
+          <dt>作者</dt><dd>Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li</dd>
+          <dt>推荐论文引用</dt><dd>Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li. “Counterfactual Velocity Steering for World Action Models.” arXiv (2026). arXiv:2611.30204.</dd>
+
+        </dl>
+      </div>
+      <div>
+        <h2>版本日期</h2>
+        <dl><dt>arXiv 首次提交</dt><dd>2026-11-23</dd><dt>arXiv 最近修订</dt><dd>2026-11-23</dd><dt>来源核验日期</dt><dd>2026-12-11</dd><dt>核验状态</dt><dd>作者已于 2026-12-11 核验</dd></dl>
+      </div>
+    </section>
+
+    <article class="note-body" aria-labelledby="interpretation-heading">
+      <section class="note-callout">
+        <h2 id="interpretation-heading">论文概要</h2>
+        <p>Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。</p>
+      </section>
+
+
+
+<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/video-generation-world-models/">视频生成与世界模型</a><span class="path-role">衔接工作</span><p>Counterfactual Velocity Steering 研究 world action model 如何修正 flow-based action，同时保留对执行仍有用的共享 transport。</p></li></ul></section>
+
+      <section>
+        <h2>研究问题</h2>
+        <p>直接从 task-conditioned action 中减去 task-agnostic velocity，可能同时移除有用的物体运动。若参考状态与指令几何关系不匹配，transport 分量的估计就会产生偏差。</p>
+      </section>
+
+      <section>
+        <h2>论文贡献</h2>
+        <ul><li>通过 same-state diagnostic 和 shrinkage analysis 分析 reference signal 的偏差来源。</li><li>使用反事实去偏控制非目标动作的校正强度。</li><li>利用 instruction geometry 预测收缩系数，并在 RoboTwin 任务中评估。</li></ul>
+      </section>
+
+      <section>
+        <h2>证据与评测范围</h2>
+        <p>论文在 Fast-WAM 和 RoboTwin 2.0 上进行受控实验，分别检验 instruction corruption 与 dynamic visual corruption 的影响，并通过比例和 sweep 实验研究修正强度。</p>
+      </section>
+
+      <section>
+        <h2>适用范围与局限</h2>
+        <p>方法假设非任务速度可以从动作表示中估计，适用范围受 flow-based action policy、状态匹配、参考构造和几何估计质量限制。</p>
+      </section>
+
+      <section>
+        <h2>Related work 定位</h2>
+        <p>这项工作从 world action model 的共享动力学观点分析动作偏差，目标是抑制 transport 中与任务无关的方向，而不是把所有动作误差归因于同一种噪声。</p>
+      </section>
+
+      <section class="citation-ready">
+        <h2>Related Work 表述</h2>
+        <blockquote>Zhan 等人研究 world action model 中的 counterfactual velocity correction，通过几何校准的收缩控制动作去偏，同时保留与任务相关的 transport。</blockquote>
+        <p class="fine-print">这是一段用于说明论文定位的简洁中性表述。</p>
+      </section>
+
+      <section>
+        <h2>论文官方英文摘要</h2>
+        <p lang="en">Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.</p>
+        <p class="rights-note">摘要仅用于学术识别，版权仍归论文作者或出版方所有，不属于本页 CC BY 许可范围。</p>
+      </section>
+
+      <section>
+        <h2>依据与出处</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>核对内容</th><th>论文中的位置</th></tr></thead>
+            <tbody><tr><td>问题陈述</td><td>Abstract</td></tr><tr><td>方法与贡献</td><td>Abstract; same-state diagnostic, shrinkage analysis, and geometry-calibrated action debiasing</td></tr><tr><td>评测结论</td><td>Abstract; Fast-WAM and RoboTwin 2.0 experiments</td></tr></tbody>
+          </table>
+        </div>
+        <p><strong>主要核验来源:</strong> <a href="https://arxiv.org/abs/2611.30204" target="_blank" rel="noopener noreferrer">arXiv record</a> (arXiv:2611.30204v1).</p>
+      </section>
+
+      <section>
+        <h2>如何引用</h2>
+        <p>科研结论应引用论文本身；只有在复用本站原创解读时才引用本页。</p>
+        <pre class="paper-citation">Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li. “Counterfactual Velocity Steering for World Action Models.” arXiv (2026). arXiv:2611.30204.</pre>
+        <div class="citation-downloads" aria-label="下载引用"><a href="/publications/counterfactual-velocity-steering/citation.bib">BibTeX</a><a href="/publications/counterfactual-velocity-steering/citation.ris">RIS</a><a href="/publications/counterfactual-velocity-steering/citation.json">CSL-JSON</a></div>
+      </section>
+
+      <section>
+        <h2>复用许可</h2>
+        <p>本页原创解读采用 CC BY 4.0：复用时须署名并链接本页。论文标题、摘要、图表和书目信息不在此许可范围内，仍保留原有权利。 <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>.</p>
+      </section>
+
+      <section>
+        <h2>一手来源与资源</h2>
+        <div class="note-links"><a class="primary" href="https://arxiv.org/abs/2611.30204" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.30204" target="_blank" rel="noopener noreferrer">PDF</a><a href="/zh/publications/">全部论文</a></div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p>
+  </footer>
+  <script data-local-file-preview src="../../../dist/js/file-preview.js"></script>
+</body>
+</html>

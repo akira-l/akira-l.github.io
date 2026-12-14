@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rethinking Reward Signals in Video GRPO: When Scores Become Targets — Paper Explainer | Yuanzhi Liang</title>
-  <meta name="description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.">
+  <title>TaRoS: video generation · GRPO | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/taros/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/taros/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Rethinking Reward Signals in Video GRPO: When Scores Become Targets — Paper Explainer | Yuanzhi Liang">
-  <meta property="og:description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.">
+  <meta property="og:title" content="TaRoS: video generation · GRPO | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity.">
   <meta property="og:url" content="https://akira-l.github.io/publications/taros/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Rethinking Reward Signals in Video GRPO: When Scores Become Targets — Paper Explainer | Yuanzhi Liang">
-  <meta name="twitter:description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.">
+  <meta name="twitter:title" content="TaRoS: video generation · GRPO | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="Rethinking Reward Signals in Video GRPO: When Scores Become Targets">
   <meta name="citation_author" content="Rui Li">
@@ -49,15 +49,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/taros/#webpage",
+      "url": "https://akira-l.github.io/publications/taros/",
+      "name": "Rethinking Reward Signals in Video GRPO: When Scores Become Targets",
+      "description": "TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/taros/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/taros/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/publications/taros/#explainer",
       "url": "https://akira-l.github.io/publications/taros/",
       "headline": "Paper explainer: Rethinking Reward Signals in Video GRPO: When Scores Become Targets",
       "description": "TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.",
+      "keywords": [
+        "video generation",
+        "GRPO",
+        "reward saturation",
+        "reward hacking",
+        "Goodhart's law"
+      ],
       "inLanguage": "en",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -91,6 +116,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -132,6 +159,11 @@
         "https://arxiv.org/pdf/2511.19356"
       ],
       "url": "https://arxiv.org/abs/2511.19356",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/taros/#webpage",
+        "url": "https://akira-l.github.io/publications/taros/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "European Conference on Computer Vision (ECCV 2026)"

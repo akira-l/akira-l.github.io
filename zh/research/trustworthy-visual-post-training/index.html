@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>可信视觉生成后训练 | Yuanzhi Liang</title>
-  <meta name="description" content="研究奖励有效性、不确定性与信用分配怎样决定视觉生成模型后训练的可靠性。">
+  <meta name="description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
   <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
@@ -14,9 +14,13 @@
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="可信视觉生成后训练 | Yuanzhi Liang">
-  <meta property="og:description" content="研究奖励有效性、不确定性与信用分配怎样决定视觉生成模型后训练的可靠性。">
+  <meta property="og:description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
   <meta property="og:url" content="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="可信视觉生成后训练 | Yuanzhi Liang">
+  <meta name="twitter:description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {
@@ -27,7 +31,8 @@
       "@id": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#collection",
       "url": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/",
       "name": "可信视觉生成后训练",
-      "description": "研究奖励有效性、不确定性与信用分配怎样决定视觉生成模型后训练的可靠性。",
+      "description": "研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。",
+      "dateModified": "2026-12-14",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -43,7 +48,9 @@
     {
       "@type": "ItemList",
       "@id": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#papers",
-      "numberOfItems": 10,
+      "url": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#papers",
+      "numberOfItems": 13,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -104,6 +111,24 @@
           "position": 10,
           "url": "https://akira-l.github.io/zh/publications/teleboost/",
           "name": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "url": "https://akira-l.github.io/zh/publications/sure/",
+          "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "url": "https://akira-l.github.io/zh/publications/genta/",
+          "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "url": "https://akira-l.github.io/zh/publications/bise/",
+          "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models"
         }
       ]
     },
@@ -139,7 +164,10 @@
       "author": [
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -172,7 +200,10 @@
       "author": [
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -197,7 +228,10 @@
       "author": [
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -222,7 +256,10 @@
       "author": [
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -251,7 +288,10 @@
         },
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -288,7 +328,10 @@
         },
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -317,7 +360,10 @@
         },
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -354,7 +400,10 @@
         },
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -391,7 +440,10 @@
         },
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -416,7 +468,10 @@
       "author": [
         {
           "@type": "Person",
-          "name": "Yuanzhi Liang"
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
           "@type": "Person",
@@ -476,6 +531,122 @@
         }
       ],
       "datePublished": "2026-02-07"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/zh/publications/sure/#scholarly-article",
+      "url": "https://akira-l.github.io/zh/publications/sure/",
+      "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Ke Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Ziqiao Weng"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "XueLong Li"
+        }
+      ],
+      "datePublished": "2027"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/zh/publications/genta/#scholarly-article",
+      "url": "https://akira-l.github.io/zh/publications/genta/",
+      "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ziqiao Weng"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Weidong Cai"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-11-05"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/zh/publications/bise/#scholarly-article",
+      "url": "https://akira-l.github.io/zh/publications/bise/",
+      "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ke Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Tingxi Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yun Gu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-09-08"
     }
   ]
 }
@@ -494,7 +665,7 @@
     <header class="research-hero path-hero">
       <p class="eyebrow">研究路径</p>
       <h1>可信视觉生成后训练</h1>
-      <p class="research-dek">研究奖励有效性、不确定性与信用分配怎样决定视觉生成模型后训练的可靠性。</p>
+      <p class="research-dek">研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。</p>
       <p class="language-switch"><a href="https://akira-l.github.io/research/trustworthy-visual-post-training/" hreflang="en">English</a></p>
     </header>
     <section class="path-question-block"><p class="eyebrow">核心问题</p><h2>当奖励不完整、不确定，或粒度过粗而无法指出生成过程中的哪些部分需要改变时，应该怎样更新视觉生成模型？</h2><p>视觉后训练能够直接优化预训练损失没有完整表达的画面质量、语义对齐、运动和偏好目标。它是否可靠取决于三个问题：奖励是否测量了预期属性，奖励不确定性怎样影响更新，以及信用怎样分配到样本、区域、时间步和不同目标。</p></section>
@@ -524,7 +695,12 @@
 </article></div></div>
 </section><section class="path-stage" id="stage-2">
   <div class="stage-marker" aria-hidden="true">02</div>
-  <div class="stage-content"><h2>定义优化目标及其有效范围</h2><p>视觉生成需要评价文本对齐、感知质量、运动一致性和人类偏好等属性，而似然或重建损失只能覆盖其中一部分。后训练为这些属性引入奖励，但每个奖励的有效范围都受到训练数据、模型假设和校准方式限制。因此，奖励设计与奖励评价始终是优化问题的一部分。</p><div class="path-paper-grid"></div></div>
+  <div class="stage-content"><h2>定义优化目标及其有效范围</h2><p>视觉生成需要评价文本对齐、感知质量、运动一致性和人类偏好等属性，而似然或重建损失只能覆盖其中一部分。后训练为这些属性引入奖励，但每个奖励的有效范围都受到训练数据、模型假设和校准方式限制。因此，奖励设计与奖励评价始终是优化问题的一部分。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
+  <h3><a href="/zh/publications/genta/">Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</a></h3>
+  <p>GenTA 让奖励建模贴近生成器分布，并围绕正例目标设置有界优化，降低视觉代理在有效范围之外被过度优化的风险。</p>
+  <div class="links"><a class="primary" href="/zh/publications/genta/">论文记录</a></div>
+</article></div></div>
 </section><section class="path-stage" id="stage-3">
   <div class="stage-marker" aria-hidden="true">03</div>
   <div class="stage-content"><h2>表示空间信用与奖励不确定性</h2><p>ViPO 与 BPGO 处理样本级 GRPO 奖励的两个不同局限。ViPO 利用感知特征将相对优势分配到空间或时空区域；BPGO 使用语义先验，根据奖励置信度重新加权比较。ViPO 改变更新作用的位置，BPGO 改变不确定比较对更新的贡献。</p><div class="path-paper-grid"><article class="path-paper-card">
@@ -537,6 +713,11 @@
   <h3><a href="/zh/publications/bpgo/">Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation</a></h3>
   <p>BPGO 使用语义先验调整组间与组内奖励比较的权重，降低不确定比较对参数更新的影响。</p>
   <div class="links"><a class="primary" href="/zh/publications/bpgo/">论文记录</a><a href="/research-notes/bpgo/">英文 Research Note</a></div>
+</article><article class="path-paper-card">
+  <div class="path-paper-head"><span class="path-role">核心工作</span><span>2027</span></div>
+  <h3><a href="/zh/publications/sure/">Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training</a></h3>
+  <p>SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。</p>
+  <div class="links"><a class="primary" href="/zh/publications/sure/">论文记录</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-4">
   <div class="stage-marker" aria-hidden="true">04</div>
@@ -563,6 +744,11 @@
   <h3><a href="/zh/publications/teleboost/">TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation</a></h3>
   <p>TeleBoost 将监督塑形、奖励驱动强化学习、偏好细化、诊断和系统约束放入统一的分阶段后训练管线。</p>
   <div class="links"><a class="primary" href="/zh/publications/teleboost/">论文记录</a><a href="/research-notes/teleboost/">英文 Research Note</a></div>
+</article><article class="path-paper-card">
+  <div class="path-paper-head"><span class="path-role">衔接工作</span><span>2026</span></div>
+  <h3><a href="/zh/publications/bise/">Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</a></h3>
+  <p>BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。</p>
+  <div class="links"><a class="primary" href="/zh/publications/bise/">论文记录</a></div>
 </article></div></div>
 </section></div>
     <section class="path-boundary"><h2>这里所说的可信意味着什么</h2><p>这里的可信不意味着奖励模型对所有提示都正确，也不意味着归因到某个区域或时间步的信用就是真实的因果贡献。这些方法规定的是在特定图像和视频训练设置中怎样加权或分配现有奖励。结论仍取决于奖励模型覆盖范围、提示分布、生成器架构，以及评价是否使用独立于训练奖励的证据。</p></section>

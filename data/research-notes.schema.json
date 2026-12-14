@@ -9,7 +9,7 @@
     "notes": {
       "type": "array",
       "minItems": 0,
-      "maxItems": 13,
+      "maxItems": 19,
       "items": {"$ref": "#/$defs/note"}
     }
   },

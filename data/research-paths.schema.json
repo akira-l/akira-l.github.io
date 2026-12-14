@@ -33,6 +33,8 @@
       "properties": {
         "title": {"type": "string", "minLength": 4},
         "dek": {"type": "string", "minLength": 50},
+        "meta_title": {"type": "string", "minLength": 20, "maxLength": 100},
+        "meta_description": {"type": "string", "minLength": 50, "maxLength": 180},
         "profile_paragraphs": {
           "type": "array",
           "minItems": 2,
@@ -97,6 +99,38 @@
       },
       "additionalProperties": false
     },
+    "homepageArea": {
+      "type": "object",
+      "required": ["key", "title", "dek", "paper_slugs"],
+      "properties": {
+        "key": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "title": {"type": "string", "minLength": 8},
+        "dek": {"type": "string", "minLength": 80},
+        "paper_slugs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "localizedHomepage": {
+      "type": "object",
+      "required": ["title", "dek", "all_label", "scholar_label", "areas"],
+      "properties": {
+        "title": {"type": "string", "minLength": 8},
+        "dek": {"type": "string", "minLength": 80},
+        "all_label": {"type": "string", "minLength": 4},
+        "scholar_label": {"type": "string", "minLength": 4},
+        "areas": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/homepageArea"}
+        }
+      },
+      "additionalProperties": false
+    },
     "hub": {
       "type": "object",
       "required": [
@@ -108,6 +142,15 @@
         "published_on": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
         "en": {"$ref": "#/$defs/localizedHub"},
         "zh": {"$ref": "#/$defs/localizedHub"},
+        "homepage": {
+          "type": "object",
+          "required": ["en", "zh"],
+          "properties": {
+            "en": {"$ref": "#/$defs/localizedHomepage"},
+            "zh": {"$ref": "#/$defs/localizedHomepage"}
+          },
+          "additionalProperties": false
+        },
         "arc": {
           "type": "array",
           "minItems": 4,

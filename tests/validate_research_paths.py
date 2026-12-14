@@ -19,11 +19,12 @@ from tests.validate_site import graph_types, parse_page  # noqa: E402
 EXPECTED_PATHS = {
     "video-generation-world-models": {
         "icocap", "vast", "freelong", "teleworld", "teleboost",
-        "taros", "otca", "rats", "embodied-brains",
+        "taros", "otca", "rats", "embodied-brains", "motioncore",
+        "telephysica", "counterfactual-velocity-steering",
     },
     "trustworthy-visual-post-training": {
         "vrr-vg", "elp", "mhem", "icocap", "vipo",
-        "bpgo", "taros", "otca", "rats", "teleboost",
+        "bpgo", "taros", "otca", "rats", "teleboost", "sure", "genta", "bise",
     },
     "semantic-motion-embodied-interaction": {
         "seeg", "maal", "intersyn", "uni-inter", "laxmotion",
@@ -167,6 +168,36 @@ def main() -> int:
                 errors.append("published Research hub URL is missing from discovery")
             if url not in notification_urls:
                 errors.append("published Research hub URL is missing from IndexNow payload")
+        homepage = public_hub.get("homepage")
+        expected_homepage = {
+            "physical-ai-world-models": {"telephysica", "motioncore", "uni-inter", "teleworld"},
+            "video-post-training-unified-multimodal": {"teleboost", "vipo", "genta", "bise"},
+        }
+        if not homepage:
+            errors.append("published Research hub homepage selection is missing")
+        else:
+            actual_homepage = {
+                area["key"]: set(area["paper_slugs"])
+                for area in homepage["en"]["areas"]
+            }
+            if actual_homepage != expected_homepage:
+                errors.append(f"Published homepage selected-paper mapping is incorrect: {actual_homepage}")
+            homepage_text = (ROOT / "index.html").read_text(encoding="utf-8")
+            if "Selected Research" not in homepage_text:
+                errors.append("published homepage is missing Selected Research")
+            if "From World Action Models to Embodied Brains" in homepage_text:
+                errors.append("published homepage still contains Embodied Brains")
+            if "Embodied Motion" in homepage_text:
+                errors.append("published homepage still contains the old Embodied Motion label")
+            if "Physical AI, World Models &amp; Embodied Interaction" not in homepage_text:
+                errors.append("published homepage is missing the Embodied Interaction area label")
+            if "My research lies at the intersection of computer vision" not in homepage_text:
+                errors.append("published homepage is missing the aligned research profile")
+            if "My research lies at the intersection of computer vision" not in (ROOT / "research" / "index.html").read_text(encoding="utf-8"):
+                errors.append("published Research hub is missing the aligned research profile")
+            for key in expected_homepage:
+                if f'data-homepage-filter="{key}"' not in homepage_text:
+                    errors.append(f"published homepage is missing area filter {key}")
 
     review_path = ROOT / ".review" / "research-paths.json"
     review_hub: dict | None = None
@@ -179,15 +210,13 @@ def main() -> int:
             review_hub, review_paths = _rebuild.validate_research_paths(
                 review_data, papers_by_slug, allowed_statuses={"ready_for_review"}
             )
-            if public_hub and review_hub:
-                raise ValueError("hub exists in public and review sources")
             merged = _rebuild.merge_unique_records(
                 public_paths, review_paths, "slug", "Research Path"
             )
             hub, paths = _rebuild.validate_research_paths(
                 {
                     "schema_version": 1,
-                    "hub": public_hub or review_hub,
+                    "hub": review_hub or public_hub,
                     "paths": merged,
                 },
                 papers_by_slug,
@@ -265,6 +294,21 @@ def main() -> int:
                 paths_by_slug["semantic-motion-embodied-interaction"], ensure_ascii=False
             ):
                 errors.append("Interaction Path is missing its common research criterion")
+
+            homepage = active_hub.get("homepage")
+            if not homepage:
+                errors.append("Research hub homepage selection is missing")
+            else:
+                expected_homepage = {
+                    "physical-ai-world-models": {"telephysica", "motioncore", "uni-inter", "teleworld"},
+                    "video-post-training-unified-multimodal": {"teleboost", "vipo", "genta", "bise"},
+                }
+                actual_homepage = {
+                    area["key"]: set(area["paper_slugs"])
+                    for area in homepage["en"]["areas"]
+                }
+                if actual_homepage != expected_homepage:
+                    errors.append(f"Homepage selected-paper mapping is incorrect: {actual_homepage}")
         preview_root = ROOT / ".preview-site"
         if not preview_root.exists():
             errors.append(".preview-site is missing; run python _rebuild.py --preview")
@@ -284,7 +328,7 @@ def main() -> int:
                 validate_path_page(path, preview_root, "en", "noindex,nofollow", errors)
                 validate_path_page(path, preview_root, "zh", "noindex,nofollow", errors)
             for path in review_paths:
-                if _rebuild.research_path_url(path, "en") in public_discovery:
+                if public_hub is None and _rebuild.research_path_url(path, "en") in public_discovery:
                     errors.append(f"{path['slug']}: review path leaked into public discovery")
                 for language in ("en", "zh"):
                     if _rebuild.research_path_url(path, language) in notification_urls:
@@ -346,11 +390,23 @@ def main() -> int:
                 hub_prose.extend(
                     [item["en"]["heading"], item["en"]["text"], item["zh"]["heading"], item["zh"]["text"]]
                 )
-            if any(value in public_output_blob for value in hub_prose):
+            if review_hub.get("homepage"):
+                for language in ("en", "zh"):
+                    local = review_hub["homepage"][language]
+                    hub_prose.extend([local["title"], local["dek"], local["all_label"], local["scholar_label"]])
+                    for area in local["areas"]:
+                        hub_prose.extend([area["title"], area["dek"]])
+            public_hub_blob = json.dumps(public_hub or {}, ensure_ascii=False)
+            review_specific = [
+                value for value in hub_prose
+                if value and len(value) >= 40 and value not in public_hub_blob
+            ]
+            if any(value in public_output_blob for value in review_specific):
                 errors.append("review-only Research hub prose leaked into public outputs")
-            for url in (f"{_rebuild.BASE_URL}/research/", f"{_rebuild.BASE_URL}/zh/research/"):
-                if url in notification_urls:
-                    errors.append("review-only Research hub URL leaked into IndexNow payload")
+            if public_hub is None:
+                for url in (f"{_rebuild.BASE_URL}/research/", f"{_rebuild.BASE_URL}/zh/research/"):
+                    if url in notification_urls:
+                        errors.append("review-only Research hub URL leaked into IndexNow payload")
 
         preview_home = (ROOT / ".preview-site" / "index.html").read_text(encoding="utf-8")
         _text, preview_home_page = parse_page(ROOT / ".preview-site" / "index.html")
@@ -362,6 +418,13 @@ def main() -> int:
             errors.append("homepage must expose exactly one unified Research navigation link")
         if '>Research Notes</a>' in preview_home:
             errors.append("homepage still exposes a separate Research Notes navigation item")
+        if "Selected Research" not in preview_home:
+            errors.append("homepage preview is missing the selected research block")
+        if "From World Action Models to Embodied Brains" in preview_home:
+            errors.append("Embodied Brains remains in homepage selected work")
+        for key in ("physical-ai-world-models", "video-post-training-unified-multimodal"):
+            if f'data-homepage-filter="{key}"' not in preview_home:
+                errors.append(f"homepage preview is missing area filter {key}")
 
     prohibited = ("SEO", "GEO optimization", "AI search optimization")
     review_blob = "\n".join(

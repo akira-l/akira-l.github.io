@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation — Paper Explainer | Yuanzhi Liang</title>
-  <meta name="description" content="TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.">
+  <title>TeleBoost: video generation · post-training | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/teleboost/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/teleboost/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation — Paper Explainer | Yuanzhi Liang">
-  <meta property="og:description" content="TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.">
+  <meta property="og:title" content="TeleBoost: video generation · post-training | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.">
   <meta property="og:url" content="https://akira-l.github.io/publications/teleboost/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation — Paper Explainer | Yuanzhi Liang">
-  <meta name="twitter:description" content="TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.">
+  <meta name="twitter:title" content="TeleBoost: video generation · post-training | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation">
   <meta name="citation_author" content="Yuanzhi Liang">
@@ -48,7 +48,7 @@
   <meta name="citation_publication_date" content="2026-02-07">
   <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/teleboost/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="video generation; post-training; alignment; reinforcement learning; preference optimization">
+  <meta name="citation_keywords" content="video generation; post-training; alignment; reinforcement learning; preference optimization; video diffusion; video diffusion post-training; reward modeling; GRPO; temporal consistency">
   <meta name="citation_abstract" content="Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.">
   <meta name="citation_arxiv_id" content="2602.07595">
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -57,15 +57,45 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/teleboost/#webpage",
+      "url": "https://akira-l.github.io/publications/teleboost/",
+      "name": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation",
+      "description": "TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/teleboost/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/teleboost/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/publications/teleboost/#explainer",
       "url": "https://akira-l.github.io/publications/teleboost/",
       "headline": "Paper explainer: TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation",
-      "description": "TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.",
+      "description": "TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.",
+      "keywords": [
+        "video generation",
+        "post-training",
+        "alignment",
+        "reinforcement learning",
+        "preference optimization",
+        "video diffusion",
+        "video diffusion post-training",
+        "reward modeling",
+        "GRPO",
+        "temporal consistency"
+      ],
       "inLanguage": "en",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -95,6 +125,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -161,7 +193,12 @@
         "post-training",
         "alignment",
         "reinforcement learning",
-        "preference optimization"
+        "preference optimization",
+        "video diffusion",
+        "video diffusion post-training",
+        "reward modeling",
+        "GRPO",
+        "temporal consistency"
       ],
       "identifier": [
         {
@@ -177,6 +214,11 @@
         "https://arxiv.org/pdf/2602.07595"
       ],
       "url": "https://arxiv.org/abs/2602.07595",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/teleboost/#webpage",
+        "url": "https://akira-l.github.io/publications/teleboost/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "arXiv"
@@ -229,7 +271,7 @@
       <h1>TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation</h1>
       <p class="paper-authors"><strong>Authors:</strong> <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Xuan&#x27;er Wu, Yirui Liu, Yijie Fang, Yizhen Fan, Ke Hao, Rui Li, Ruiying Liu, Ziqi Ni, Peng Yu, Yanbo Wang, Haibin Huang, Qizhen Weng, Chi Zhang, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">video generation</span><span class="tag">post-training</span><span class="tag">alignment</span><span class="tag">reinforcement learning</span><span class="tag">preference optimization</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">video generation</span><span class="tag">post-training</span><span class="tag">alignment</span><span class="tag">reinforcement learning</span><span class="tag">preference optimization</span><span class="tag">video diffusion</span><span class="tag">video diffusion post-training</span><span class="tag">reward modeling</span><span class="tag">GRPO</span><span class="tag">temporal consistency</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/zh/publications/teleboost/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <a class="primary" href="https://tele-ai.github.io/TeleBoost/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/abs/2602.07595" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2602.07595" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -254,7 +296,7 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.</p>
+        <p>TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.</p>
       </section>
 
 <section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/teleboost/">Read the long-form Research Note: TeleBoost: Video Generation Post-Training as a Systems Problem</a></p></section>

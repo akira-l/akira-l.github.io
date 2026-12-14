@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Simple Episodic Linear Probe Improves Visual Recognition in the Wild 中文解读 | 梁远智</title>
+  <title>ELP | 论文解读 | 梁远智</title>
   <meta name="description" content="ELP 把 linear probing 放进训练过程：周期性重置的分类器在 detached feature 上学习并衡量当前可分性，ELP-SR 再利用 probe 与主分类器之间的差异自适应调整样本正则。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/elp/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="A Simple Episodic Linear Probe Improves Visual Recognition in the Wild 中文解读 | 梁远智">
+  <meta property="og:title" content="ELP | 论文解读 | 梁远智">
   <meta property="og:description" content="ELP 把 linear probing 放进训练过程：周期性重置的分类器在 detached feature 上学习并衡量当前可分性，ELP-SR 再利用 probe 与主分类器之间的差异自适应调整样本正则。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/elp/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="A Simple Episodic Linear Probe Improves Visual Recognition in the Wild 中文解读 | 梁远智">
+  <meta name="twitter:title" content="ELP | 论文解读 | 梁远智">
   <meta name="twitter:description" content="ELP 把 linear probing 放进训练过程：周期性重置的分类器在 detached feature 上学习并衡量当前可分性，ELP-SR 再利用 probe 与主分类器之间的差异自适应调整样本正则。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
@@ -36,15 +36,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/elp/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/elp/",
+      "name": "A Simple Episodic Linear Probe Improves Visual Recognition in the Wild",
+      "description": "ELP 把 linear probing 放进训练过程：周期性重置的分类器在 detached feature 上学习并衡量当前可分性，ELP-SR 再利用 probe 与主分类器之间的差异自适应调整样本正则。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/elp/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/elp/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/elp/#explainer",
       "url": "https://akira-l.github.io/zh/publications/elp/",
       "headline": "论文解读：A Simple Episodic Linear Probe Improves Visual Recognition in the Wild",
       "description": "ELP 把 linear probing 放进训练过程：周期性重置的分类器在 detached feature 上学习并衡量当前可分性，ELP-SR 再利用 probe 与主分类器之间的差异自适应调整样本正则。",
+      "keywords": [
+        "visual recognition",
+        "generalization",
+        "linear probing",
+        "representation learning",
+        "adaptive regularization"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -74,6 +99,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -112,6 +139,11 @@
         "https://openaccess.thecvf.com/content/CVPR2022/papers/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.pdf"
       ],
       "url": "https://doi.org/10.1109/CVPR52688.2022.00934",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/elp/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/elp/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "slug": "telephysica",
+  "canonical_url": "https://akira-l.github.io/publications/telephysica/",
+  "language_urls": {
+    "en": "https://akira-l.github.io/publications/telephysica/",
+    "zh-CN": "https://akira-l.github.io/zh/publications/telephysica/"
+  },
+  "title": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+  "short_title": "TelePhysica",
+  "authors": [
+    "Ruiqi Shu",
+    "Xufeng Zhan",
+    "Yuanzhi Liang",
+    "Haibin Huang",
+    "Chi Zhang",
+    "Xuelong Li"
+  ],
+  "publication": {
+    "kind": "preprint",
+    "venue": "arXiv",
+    "citation_container_title": "arXiv",
+    "status": "preprint",
+    "year": 2026,
+    "publication_date": "2026-11-13"
+  },
+  "identifiers": {
+    "arxiv": "2611.18078",
+    "arxiv_primary_class": "cs.CV"
+  },
+  "arxiv_dates": {
+    "first_posted": "2026-11-13",
+    "last_revised": "2026-11-13"
+  },
+  "keywords": [
+    "physical AI",
+    "interactive 3D scenes",
+    "world models",
+    "physics simulation",
+    "video generation",
+    "embodied interaction",
+    "scene reconstruction",
+    "executable scene reconstruction",
+    "physical verification",
+    "trajectory-grounded video synthesis",
+    "rigid-body dynamics"
+  ],
+  "official_abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
+  "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+  "primary_source": {
+    "label": "arXiv record",
+    "url": "https://arxiv.org/abs/2611.18078",
+    "version": "arXiv:2611.18078v1",
+    "method_locator": "Abstract; agentic reconstruction, two-stage verification, unified physics solver, and trajectory-conditioned diffusion",
+    "evidence_locator": "Abstract; 100-scene recovery benchmark and constitutive/trajectory ablations"
+  },
+  "source_checked": "2026-12-11",
+  "verification_status": "author-verified",
+  "author_verified_on": "2026-12-11",
+  "commentary": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "en": {
+      "summary": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+      "problem": "Direct image-to-video generation lacks persistent mechanical state and counterfactual force control. Single-pass scene reconstruction can also produce visually plausible but physically unstable or interpenetrating worlds.",
+      "contributions": [
+        "Uses a vision-language coding agent to create separable visual meshes and declarative physical models.",
+        "Verifies reconstructions through pixel-aligned silhouette critique and zero-force gravitational equilibrium.",
+        "Compiles rigid, articulated, cloth, and elastodynamic components into a solver whose trajectories condition video diffusion."
+      ],
+      "evidence": "The paper reports equilibrium-verified recovery on a 100-scene benchmark, constitutive ablations for deformable materials, and trajectory-conditioned video results under force reversals. Exact figures and definitions belong to the paper.",
+      "limitations": "Material parameters are initialized from priors, so a stable reconstruction is not automatically a physically identified world. Results depend on the benchmark, solver, verification thresholds, and trajectory-conditioning setup.",
+      "positioning": "TelePhysica connects inverse scene reconstruction, physical simulation, world modeling, and video generation through an explicit verification loop. It is a strong systems example of physical AI grounded by executable state.",
+      "citation_ready": "Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation."
+    },
+    "zh-CN": {
+      "summary": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+      "problem": "普通图像或视频生成缺少持久的物理状态与可执行约束。即使重建结果视觉上合理，也可能无法产生符合接触、材质和运动规律的稳定未来。",
+      "contributions": [
+        "使用 vision-language coding agent 生成可执行的视觉场景描述和物理模型。",
+        "通过静态结构与动态轨迹验证，分别检查重建的几何一致性和动力学一致性。",
+        "将刚体、接触、材质和自动微分求解器纳入统一场景，再用轨迹条件视频 diffusion 生成结果。"
+      ],
+      "evidence": "论文在 100 个场景的物理验证设置中报告重建结果，并通过材质参数、接触和轨迹条件的消融分析视觉质量与动力学响应。",
+      "limitations": "实验规模、场景类型和验证程序仍由当前 benchmark 定义。真实环境中的遮挡、识别错误、未建模物理过程和长时轨迹误差需要进一步评估。",
+      "positioning": "TelePhysica 通过显式验证连接场景重建、物理模拟和视频生成，强调以可执行状态作为系统接口，而不是只以视觉相似度衡量未来。",
+      "citation_ready": "Shu 等人提出 TelePhysica，从图像重建并验证可执行物理场景，再以物理轨迹条件控制视频生成，从而支持状态一致的未来预测。"
+    }
+  },
+  "research_paths": [
+    {
+      "slug": "video-generation-world-models",
+      "role": "core",
+      "urls": {
+        "en": "https://akira-l.github.io/research/video-generation-world-models/",
+        "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+      },
+      "names": {
+        "en": "Video Generation and World Models",
+        "zh-CN": "视频生成与世界模型"
+      },
+      "relationship": {
+        "en": "TelePhysica reconstructs and verifies executable physical scenes, then uses simulated trajectories to condition video diffusion under interventions and counterfactual forces.",
+        "zh-CN": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹在干预与反事实力作用下条件化视频 diffusion。"
+      }
+    }
+  ],
+  "homepage_areas": [
+    "physical-ai-world-models"
+  ],
+  "citation": {
+    "id": "shu2026telephysica",
+    "type": "article",
+    "title": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+    "author": [
+      {
+        "given": "Ruiqi",
+        "family": "Shu"
+      },
+      {
+        "given": "Xufeng",
+        "family": "Zhan"
+      },
+      {
+        "given": "Yuanzhi",
+        "family": "Liang"
+      },
+      {
+        "given": "Haibin",
+        "family": "Huang"
+      },
+      {
+        "given": "Chi",
+        "family": "Zhang"
+      },
+      {
+        "given": "Xuelong",
+        "family": "Li"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          13
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2611.18078",
+    "abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
+    "keyword": "physical AI, interactive 3D scenes, world models, physics simulation, video generation, embodied interaction, scene reconstruction, executable scene reconstruction, physical verification, trajectory-grounded video synthesis, rigid-body dynamics",
+    "archive": "arXiv",
+    "archive_location": "2611.18078",
+    "genre": "Preprint"
+  },
+  "resources": [
+    {
+      "label": "Project",
+      "url": "https://interactive4d.vercel.app/"
+    },
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2611.18078"
+    },
+    {
+      "label": "PDF",
+      "url": "https://arxiv.org/pdf/2611.18078"
+    }
+  ]
+}

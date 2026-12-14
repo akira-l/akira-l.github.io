@@ -1,5 +1,17 @@
 # Research Paths bilingual author-review checklist
 
+## Current homepage revision — 2026-12-14
+
+The existing three bilingual Research Paths remain published. The homepage and
+Research hub now contain two selected-paper areas and aligned English and
+Chinese profile text. The selected groups are Physical AI, World Models &
+Embodied Interaction, and Video Diffusion Post-Training & Unified Multimodal Models.
+The homepage cards connect canonical paper overviews, primary sources, available
+Research Notes, and related Paths. The video/world-model path now also relates
+MotionCore, TelePhysica, and Counterfactual Velocity Steering. The visual
+post-training path relates SURE, GenTA, and BiSe. The six new Notes remain
+independently review-only.
+
 Automated checks establish data integrity, linkage, and public isolation. They
 do not approve the research narrative. Review pages from
 `.review/research-paths.json` in `.preview-site/`; keep every item
@@ -79,9 +91,10 @@ do not approve the research narrative. Review pages from
 | Trustworthy Visual Generation Post-Training / 可信视觉生成后训练 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
 | Semantic Motion and Embodied Interaction / 语义动作与具身交互 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
 
-After approval, move only the approved bilingual record into
-`data/research-paths.json`, set `status` to `published`, add the real
-`published_on` date, and remove it from `.review/research-paths.json`. Move the
-hub only after the homepage and both hub languages are approved together. Run
-the public build and full tests; verify that only approved URLs enter the
-sitemap, feeds, machine-readable files, and IndexNow dry-run payload.
+The homepage and hub revision requested by the author is now promoted in
+`data/research-paths.json` with `status: published` and
+`published_on: 2026-12-14`. The review source was removed after promotion. The
+six new Research Notes remain in `.review/research-notes.json` until their
+individual scientific and editorial checks are complete. Run the public build
+and full tests after any future change, then verify that only approved URLs
+enter the sitemap, feeds, machine-readable files, and IndexNow dry-run payload.

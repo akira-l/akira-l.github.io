@@ -6,7 +6,13 @@
       "short_title": "Embodied Brains Roadmap",
       "title": "From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence",
       "citation_key": "liang2026embodiedbrains",
-      "authors": ["Yuanzhi Liang", "Xufeng Zhan", "Haibin Huang", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Xufeng Zhan",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "preprint",
       "venue": "arXiv",
       "year": 2026,
@@ -15,7 +21,13 @@
       "arxiv_primary_class": "cs.RO",
       "arxiv_posted": "2026-07-13",
       "arxiv_updated": "2026-07-13",
-      "keywords": ["world action models", "embodied intelligence", "physical intelligence", "world models", "robotics"],
+      "keywords": [
+        "world action models",
+        "embodied intelligence",
+        "physical intelligence",
+        "world models",
+        "robotics"
+      ],
       "abstract": "Artificial general intelligence ultimately requires agents that can reason and act in the physical world. Action models, vision-language-action policies, and world models have advanced this goal, while World Action Models (WAMs) are particularly promising because they connect candidate interventions with predicted consequences. However, progress remains fragmented: models use incompatible action spaces and prediction targets, datasets and tasks follow different conventions, and runtime systems expose limited interfaces for reuse and evaluation. We review the evolution toward WAMs and organize these limitations into three coupled gaps: model roles and representations, objectives and standardization, and system composition. Building on this analysis, we propose a co-evolution roadmap for physical intelligence centered on the embodied brain, a long-term model target for integrating multimodal context, comparing candidate interventions, and issuing state-transition or capability requests rather than direct actuator commands. WAMs provide promising prototypes for its predictive functions, while a physical harness grounds model outputs through tools, controllers, verification, and trace logging. Shared contracts align heterogeneous models, data, tasks, and embodiments, and closed-loop post-training converts verified interaction into reusable experience. Together, these components define a modular physical-intelligence stack for adaptive and self-improving embodied agents.",
       "source": {
         "label": "arXiv record",
@@ -28,9 +40,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2607.11689"},
-        {"label": "HTML", "url": "https://arxiv.org/html/2607.11689v1"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2607.11689"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2607.11689"
+        },
+        {
+          "label": "HTML",
+          "url": "https://arxiv.org/html/2607.11689v1"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2607.11689"
+        }
       ],
       "en": {
         "summary": "This roadmap places World Action Models inside a broader physical-intelligence stack: an embodied brain compares possible interventions, a physical harness grounds its requests through tools and controllers, shared contracts connect heterogeneous components, and verified interaction becomes post-training experience.",
@@ -64,7 +85,15 @@
       "short_title": "OTCA",
       "title": "Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation",
       "citation_key": "li2026otca",
-      "authors": ["Rui Li", "Ke Hao", "Yuanzhi Liang", "Haibin Huang", "Chi Zhang", "Yun Gu", "XueLong Li"],
+      "authors": [
+        "Rui Li",
+        "Ke Hao",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Yun Gu",
+        "XueLong Li"
+      ],
       "kind": "conference",
       "venue": "ACM Multimedia 2026 (accepted)",
       "citation_container_title": "34th ACM International Conference on Multimedia (ACM Multimedia 2026)",
@@ -77,7 +106,17 @@
       "arxiv_posted": "2026-04-21",
       "arxiv_updated": "2026-04-27",
       "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-      "keywords": ["visual generation", "GRPO", "credit assignment", "multi-objective optimization", "diffusion models"],
+      "keywords": [
+        "visual generation",
+        "GRPO",
+        "credit assignment",
+        "multi-objective optimization",
+        "diffusion models",
+        "process-level credit assignment",
+        "denoising timestep credit assignment",
+        "video diffusion post-training",
+        "trajectory-level credit"
+      ],
       "abstract": "Reinforcement learning, particularly Group Relative Policy Optimization (GRPO), has emerged as an effective framework for post-training visual generative models with human preference signals. However, its effectiveness is fundamentally limited by coarse reward credit assignment. In modern visual generation, multiple reward models are often used to capture heterogeneous objectives, such as visual quality, motion consistency, and text alignment. Existing GRPO pipelines typically collapse these rewards into a single static scalar and propagate it uniformly across the entire diffusion trajectory. This design ignores the stage-specific roles of different denoising steps and produces mistimed or incompatible optimization signals. To address this issue, we propose Objective-aware Trajectory Credit Assignment (OTCA), a structured framework for fine-grained GRPO training. OTCA consists of two key components. Trajectory-Level Credit Decomposition estimates the relative importance of different denoising steps. Multi-Objective Credit Allocation adaptively weights and combines multiple reward signals throughout the denoising process. By jointly modeling temporal credit and objective-level credit, OTCA converts coarse reward supervision into a structured, timestep-aware training signal that better matches the iterative nature of diffusion-based generation. Extensive experiments show that OTCA consistently improves both image and video generation quality across evaluation metrics.",
       "source": {
         "label": "arXiv record",
@@ -90,11 +129,17 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2604.19234"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2604.19234"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2604.19234"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2604.19234"
+        }
       ],
       "en": {
-        "summary": "OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.",
+        "summary": "OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.",
         "problem": "Visual GRPO commonly collapses heterogeneous rewards into one scalar and applies it uniformly to every denoising step, even though different stages play different roles and different objectives may become relevant at different times.",
         "contributions": [
           "Trajectory-Level Credit Decomposition estimates the relative importance of denoising steps instead of assigning equal credit across the trajectory.",
@@ -107,7 +152,7 @@
         "citation_ready": "Li et al. propose Objective-aware Trajectory Credit Assignment (OTCA), which decomposes credit across denoising steps and adaptively allocates multiple reward objectives to provide structured supervision for GRPO-based image and video generation."
       },
       "zh": {
-        "summary": "OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。",
+        "summary": "OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。",
         "problem": "视觉 GRPO 往往把画质、运动一致性、文本对齐等异构奖励压成一个静态标量，并对整个 diffusion trajectory 均匀传播，忽略了不同去噪阶段的职责差异。",
         "contributions": [
           "Trajectory-Level Credit Decomposition 估计不同去噪 step 的相对重要性。",
@@ -125,7 +170,14 @@
       "short_title": "RATS",
       "title": "Reward-Aware Trajectory Shaping for Few-step Visual Generation",
       "citation_key": "li2026rats",
-      "authors": ["Rui Li", "Bingyu Li", "Yuanzhi Liang", "Haibin Huang", "Chi Zhang", "XueLong Li"],
+      "authors": [
+        "Rui Li",
+        "Bingyu Li",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Chi Zhang",
+        "XueLong Li"
+      ],
       "kind": "conference",
       "venue": "ACM Multimedia 2026 (accepted)",
       "citation_container_title": "34th ACM International Conference on Multimedia (ACM Multimedia 2026)",
@@ -138,7 +190,13 @@
       "arxiv_posted": "2026-04-16",
       "arxiv_updated": "2026-04-27",
       "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-      "keywords": ["few-step generation", "trajectory distillation", "preference alignment", "reward-aware gating", "diffusion models"],
+      "keywords": [
+        "few-step generation",
+        "trajectory distillation",
+        "preference alignment",
+        "reward-aware gating",
+        "diffusion models"
+      ],
       "abstract": "Achieving high-fidelity generation in extremely few sampling steps has long been a central goal of generative modeling. Existing approaches largely rely on distillation-based frameworks to compress the original multi-step denoising process into a few-step generator. However, such methods inherently constrain the student to imitate a stronger multi-step teacher, imposing the teacher as an upper bound on student performance. We argue that introducing preference alignment awareness enables the student to optimize toward reward-preferred generation quality, potentially surpassing the teacher instead of being restricted to rigid teacher imitation. To this end, we propose Reward-Aware Trajectory Shaping (RATS), a lightweight framework for preference-aligned few-step generation. Specifically, teacher and student latent trajectories are aligned at key denoising stages through horizon matching, while a reward-aware gate is introduced to adaptively regulate teacher guidance based on their relative reward performance. Trajectory shaping is strengthened when the teacher achieves higher rewards, and relaxed when the student matches or surpasses the teacher, thereby enabling continued reward-driven improvement. By seamlessly integrating trajectory distillation, reward-aware gating, and preference alignment, RATS effectively transfers preference-relevant knowledge from high-step generators without incurring additional test-time computational overhead. Experimental results demonstrate that RATS substantially improves the efficiency--quality trade-off in few-step visual generation, significantly narrowing the gap between few-step students and stronger multi-step generators.",
       "source": {
         "label": "arXiv record",
@@ -151,8 +209,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2604.14910"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2604.14910"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2604.14910"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2604.14910"
+        }
       ],
       "en": {
         "summary": "RATS combines trajectory distillation with preference feedback: horizon matching aligns teacher and student at key denoising stages, while a reward-aware gate strengthens teacher guidance only when the teacher is better under the chosen reward.",
@@ -186,7 +250,23 @@
       "short_title": "TeleBoost",
       "title": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation",
       "citation_key": "liang2026teleboost",
-      "authors": ["Yuanzhi Liang", "Xuan'er Wu", "Yirui Liu", "Yijie Fang", "Yizhen Fan", "Ke Hao", "Rui Li", "Ruiying Liu", "Ziqi Ni", "Peng Yu", "Yanbo Wang", "Haibin Huang", "Qizhen Weng", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Xuan'er Wu",
+        "Yirui Liu",
+        "Yijie Fang",
+        "Yizhen Fan",
+        "Ke Hao",
+        "Rui Li",
+        "Ruiying Liu",
+        "Ziqi Ni",
+        "Peng Yu",
+        "Yanbo Wang",
+        "Haibin Huang",
+        "Qizhen Weng",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "preprint",
       "venue": "arXiv",
       "year": 2026,
@@ -195,7 +275,18 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2026-02-07",
       "arxiv_updated": "2026-02-07",
-      "keywords": ["video generation", "post-training", "alignment", "reinforcement learning", "preference optimization"],
+      "keywords": [
+        "video generation",
+        "post-training",
+        "alignment",
+        "reinforcement learning",
+        "preference optimization",
+        "video diffusion",
+        "video diffusion post-training",
+        "reward modeling",
+        "GRPO",
+        "temporal consistency"
+      ],
       "abstract": "Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.",
       "source": {
         "label": "arXiv record",
@@ -208,12 +299,21 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Project", "url": "https://tele-ai.github.io/TeleBoost/"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2602.07595"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2602.07595"}
+        {
+          "label": "Project",
+          "url": "https://tele-ai.github.io/TeleBoost/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2602.07595"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2602.07595"
+        }
       ],
       "en": {
-        "summary": "TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.",
+        "summary": "TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.",
         "problem": "A pretrained video generator is not automatically instruction-following, controllable, temporally robust, or deployment-ready. Video rollouts are expensive, errors compound over time, and heterogeneous feedback can be uncertain or weakly discriminative.",
         "contributions": [
           "Organizes supervised policy shaping, reward-driven RL, and preference refinement into one staged optimization stack.",
@@ -226,7 +326,7 @@
         "citation_ready": "Liang et al. present TeleBoost, a stability-constrained video-generation post-training framework that stages supervised policy shaping, reward-driven reinforcement learning, and preference refinement to improve fidelity, controllability, temporal coherence, and prompt adherence."
       },
       "zh": {
-        "summary": "TeleBoost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven RL 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。",
+        "summary": "TeleBoost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。",
         "problem": "预训练视频模型并不会自动具备指令跟随、可控性、长时鲁棒性和部署能力；视频 rollout 成本高、错误随时间累积，异构反馈还可能不确定或区分度不足。",
         "contributions": [
           "把 supervised policy shaping、reward-driven RL 和 preference refinement 组织为统一的分阶段优化栈。",
@@ -244,7 +344,14 @@
       "short_title": "RL for Visual Generative Models",
       "title": "Integrating reinforcement learning with visual generative models: foundations and advances",
       "citation_key": "liang2026rlvisualgeneration",
-      "authors": ["Yuanzhi Liang", "Yijie Fang", "Rui Li", "Ziqi Ni", "Ruijie Su", "Chi Zhang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Yijie Fang",
+        "Rui Li",
+        "Ziqi Ni",
+        "Ruijie Su",
+        "Chi Zhang"
+      ],
       "kind": "journal",
       "venue": "Vicinagearth",
       "publication_status": "published",
@@ -260,7 +367,14 @@
       "arxiv_posted": "2025-08-14",
       "arxiv_updated": "2026-01-19",
       "bibliographic_note": "This citation describes the six-author Vicinagearth version of record. arXiv:2508.10316v3 lists Ke Hao as an additional third author, so the arXiv identifier is retained only as a related version and is not mixed into the journal citation exports.",
-      "keywords": ["reinforcement learning", "visual generative models", "image generation", "video generation", "3D and 4D generation", "survey"],
+      "keywords": [
+        "reinforcement learning",
+        "visual generative models",
+        "image generation",
+        "video generation",
+        "3D and 4D generation",
+        "survey"
+      ],
       "abstract": "Generative models have made significant progress in synthesizing visual content, including images, videos, and 3D/4D structures. However, they are typically trained with surrogate objectives such as likelihood or reconstruction loss, which often misalign with perceptual quality, semantic accuracy, or physical realism. Reinforcement learning (RL) offers a principled framework for optimizing non-differentiable, preference-driven, and temporally structured objectives. Recent advances demonstrate its effectiveness in enhancing controllability, consistency, and human alignment across generative tasks. This survey provides a systematic overview of RL-based methods for visual content generation. We review the evolution of RL from classical control to its role as a general-purpose optimization tool, and examine its integration into image, video, and 3D/4D generation. Across these domains, RL serves not only as a fine-tuning mechanism but also as a structural component for aligning generation with complex, high-level goals. We conclude with open challenges and future research directions at the intersection of RL and generative modeling.",
       "source": {
         "label": "Springer journal article",
@@ -273,9 +387,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://link.springer.com/article/10.1007/s44336-025-00030-z"},
-        {"label": "Project", "url": "https://visgenrlsurvey.liangyzh18.workers.dev/"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2508.10316"}
+        {
+          "label": "Paper",
+          "url": "https://link.springer.com/article/10.1007/s44336-025-00030-z"
+        },
+        {
+          "label": "Project",
+          "url": "https://visgenrlsurvey.liangyzh18.workers.dev/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2508.10316"
+        }
       ],
       "en": {
         "summary": "This survey organizes reinforcement learning for image, video, and 3D/4D generation, treating RL not only as a fine-tuning algorithm but as an interface for optimizing non-differentiable, preference-driven, temporal, and high-level objectives.",
@@ -309,7 +432,15 @@
       "short_title": "ViPO",
       "title": "Seeing What Matters: Visual Preference Policy Optimization for Visual Generation",
       "citation_key": "ni2026vipo",
-      "authors": ["Ziqi Ni", "Yuanzhi Liang", "Rui Li", "Yi Zhou", "Haibin Huang", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Ziqi Ni",
+        "Yuanzhi Liang",
+        "Rui Li",
+        "Yi Zhou",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026)",
       "citation_container_title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -321,7 +452,17 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-11-24",
       "arxiv_updated": "2026-05-15",
-      "keywords": ["visual generation", "GRPO", "pixel-level advantage", "preference optimization", "structured feedback"],
+      "keywords": [
+        "visual generation",
+        "GRPO",
+        "pixel-level advantage",
+        "preference optimization",
+        "structured feedback",
+        "visual preference optimization",
+        "visual alignment",
+        "pixel-level advantage maps",
+        "perceptual structuring module"
+      ],
       "abstract": "Reinforcement learning (RL) has become a powerful tool for post-training visual generative models, with Group Relative Policy Optimization (GRPO) increasingly used to align generators with human preferences. However, existing GRPO pipelines rely on a single scalar reward per sample, treating each image or video as a holistic entity and ignoring the rich spatial and temporal structure of visual content. This coarse supervision hinders the correction of localized artifacts and the modeling of fine-grained perceptual cues. We introduce Visual Preference Policy Optimization (ViPO), a GRPO variant that lifts scalar feedback into structured, pixel-level advantages. ViPO employs a Perceptual Structuring Module that uses pretrained vision backbones to construct spatially and temporally aware advantage maps, redistributing optimization pressure toward perceptually important regions while preserving the stability of standard GRPO. Across both image and video benchmarks, ViPO consistently outperforms vanilla GRPO, improving in-domain alignment with human-preference rewards and enhancing generalization on out-of-domain evaluations. The method is architecture-agnostic, lightweight, and fully compatible with existing GRPO training pipelines, providing a more expressive and informative learning signal for visual generation.",
       "source": {
         "label": "CVF open-access paper",
@@ -334,12 +475,21 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Seeing_What_Matters_Visual_Preference_Policy_Optimization_for_Visual_Generation_CVPR_2026_paper.html"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2511.18719"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2511.18719"}
+        {
+          "label": "Paper",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Seeing_What_Matters_Visual_Preference_Policy_Optimization_for_Visual_Generation_CVPR_2026_paper.html"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.18719"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2511.18719"
+        }
       ],
       "en": {
-        "summary": "ViPO turns one scalar reward per generated sample into spatially and temporally structured, pixel-level advantage maps, using pretrained vision features to focus GRPO updates on perceptually important regions while retaining the standard training pipeline.",
+        "summary": "ViPO turns sample-level visual preference rewards into spatial and temporal advantage maps, focusing GRPO updates on perceptually important regions.",
         "problem": "A scalar reward treats an image or video as one indivisible unit, so GRPO cannot explicitly direct optimization toward localized artifacts or fine-grained spatial and temporal cues.",
         "contributions": [
           "Introduces a GRPO variant that lifts scalar feedback into pixel-level structured advantages.",
@@ -352,7 +502,7 @@
         "citation_ready": "Ni et al. propose Visual Preference Policy Optimization (ViPO), which uses a perceptual structuring module to transform scalar rewards into spatially and temporally aware pixel-level advantages for GRPO-based image and video generation."
       },
       "zh": {
-        "summary": "ViPO 把每个生成样本的单一标量 reward 转换为空间和时间结构化的像素级 advantage map，利用预训练视觉特征把 GRPO 更新集中到感知上重要的区域，同时保留标准训练流程。",
+        "summary": "ViPO 将样本级视觉偏好奖励转化为空间和时间优势图，使 GRPO 更新集中到感知上重要的区域。",
         "problem": "标量奖励把整张图像或整段视频视为不可分割的整体，GRPO 因而难以针对局部伪影或细粒度时空线索进行定向优化。",
         "contributions": [
           "提出把标量反馈提升为像素级结构化 advantage 的 GRPO 变体。",
@@ -370,7 +520,13 @@
       "short_title": "BPGO",
       "title": "Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation",
       "citation_key": "liu2026bpgo",
-      "authors": ["Ruiying Liu", "Yuanzhi Liang", "Haibin Huang", "Tianshu Yu", "Chi Zhang"],
+      "authors": [
+        "Ruiying Liu",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Tianshu Yu",
+        "Chi Zhang"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026)",
       "citation_container_title": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -382,7 +538,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-11-24",
       "arxiv_updated": "2025-11-24",
-      "keywords": ["visual generation", "GRPO", "reward uncertainty", "Bayesian prior", "semantic alignment"],
+      "keywords": [
+        "visual generation",
+        "GRPO",
+        "reward uncertainty",
+        "Bayesian prior",
+        "semantic alignment"
+      ],
       "abstract": "Group Relative Policy Optimization (GRPO) has emerged as an effective and lightweight framework for post-training visual generative models. However, its performance is fundamentally limited by the ambiguity of textual visual correspondence: a single prompt may validly describe diverse visual outputs, and a single image or video may support multiple equally correct interpretations. This many to many relationship leads reward models to generate uncertain and weakly discriminative signals, causing GRPO to underutilize reliable feedback and overfit noisy ones. We introduce Bayesian Prior-Guided Optimization (BPGO), a novel extension of GRPO that explicitly models reward uncertainty through a semantic prior anchor. BPGO adaptively modulates optimization trust at two levels: inter-group Bayesian trust allocation emphasizes updates from groups consistent with the prior while down-weighting ambiguous ones, and intra-group prior-anchored renormalization sharpens sample distinctions by expanding confident deviations and compressing uncertain scores. Across both image and video generation tasks, BPGO delivers consistently stronger semantic alignment, enhanced perceptual fidelity, and faster convergence than standard GRPO and recent variants.",
       "source": {
         "label": "CVF open-access paper",
@@ -395,9 +557,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Learning_What_to_Trust_Bayesian_Prior-Guided_Optimization_for_Visual_Generation_CVPR_2026_paper.html"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2511.18919"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2511.18919"}
+        {
+          "label": "Paper",
+          "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Liu_Learning_What_to_Trust_Bayesian_Prior-Guided_Optimization_for_Visual_Generation_CVPR_2026_paper.html"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.18919"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2511.18919"
+        }
       ],
       "en": {
         "summary": "BPGO treats visual-reward scores as uncertain rather than equally trustworthy: a semantic prior anchors inter-group trust allocation and intra-group renormalization so that GRPO emphasizes confident feedback and suppresses ambiguous signals.",
@@ -431,7 +602,14 @@
       "short_title": "TaRoS",
       "title": "Rethinking Reward Signals in Video GRPO: When Scores Become Targets",
       "citation_key": "li2026taros",
-      "authors": ["Rui Li", "Yuanzhi Liang", "Ziqi Ni", "Haibin Huang", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Rui Li",
+        "Yuanzhi Liang",
+        "Ziqi Ni",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "conference",
       "venue": "European Conference on Computer Vision (ECCV 2026, accepted)",
       "citation_container_title": "European Conference on Computer Vision (ECCV 2026)",
@@ -443,7 +621,13 @@
       "arxiv_posted": "2025-11-24",
       "arxiv_updated": "2026-07-17",
       "bibliographic_note": "The status “accepted at ECCV 2026” is author-supplied. The paper-level Springer/ECVA proceedings record, DOI, volume, and pagination were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-      "keywords": ["video generation", "GRPO", "reward saturation", "reward hacking", "Goodhart's law"],
+      "keywords": [
+        "video generation",
+        "GRPO",
+        "reward saturation",
+        "reward hacking",
+        "Goodhart's law"
+      ],
       "abstract": "Group Relative Policy Optimization (GRPO) enables stable and preference-oriented updates via group-wise comparisons for post-training video generation. However, GRPO directly optimizes reward-induced advantages. Under sustained optimization, the reward score can lose fidelity as a proxy for true video quality, consistent with the phenomenon described by Goodhart's Law. This leads to two recurring issues: (i) shortcut-driven optimization under composite objectives and (ii) reward saturation within prompt groups. To address these issues, we introduce TaRoS, a Target-Robust Reward Signaling framework for Video generation GRPO. TaRoS leverages component level performance assessment together with intra-group sparsity to organize multi-aspect rewards towards optimization objectives. In addition, it adaptively downweights components that exhibit saturation, thereby preserving effective optimization directions and mitigating redundancy. This maintains meaningful optimization directions and preserves within-group ranking separation, thereby preventing reward hacking and leading to more reliable policy updates. Extensive experiments show consistent improvements in visual fidelity, motion coherence, and text-video alignment over strong baselines.",
       "source": {
         "label": "arXiv record",
@@ -456,8 +640,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2511.19356"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2511.19356"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.19356"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2511.19356"
+        }
       ],
       "en": {
         "summary": "TaRoS v4 addresses reward hacking and saturation in video GRPO by organizing multi-aspect feedback with component-level performance assessment and intra-group sparsity, then adaptively downweighting components whose scores have saturated.",
@@ -491,7 +681,11 @@
       "short_title": "LaxMotion",
       "title": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
       "citation_key": "liu2026laxmotion",
-      "authors": ["Sheng Liu", "Yuanzhi Liang", "Sidan Du"],
+      "authors": [
+        "Sheng Liu",
+        "Yuanzhi Liang",
+        "Sidan Du"
+      ],
       "kind": "conference",
       "venue": "European Conference on Computer Vision (ECCV 2026, accepted)",
       "citation_container_title": "European Conference on Computer Vision (ECCV 2026)",
@@ -503,7 +697,13 @@
       "arxiv_posted": "2025-11-14",
       "arxiv_updated": "2026-03-06",
       "bibliographic_note": "The status “accepted at ECCV 2026” is author-supplied. The paper-level Springer/ECVA proceedings record, DOI, volume, and pagination were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-      "keywords": ["3D human motion", "relaxed supervision", "motion generation", "structural consistency", "generalization"],
+      "keywords": [
+        "3D human motion",
+        "relaxed supervision",
+        "motion generation",
+        "structural consistency",
+        "generalization"
+      ],
       "abstract": "Recent 3D human motion generation models demonstrate remarkable reconstruction accuracy yet struggle to generalize beyond training distributions. This limitation arises partly from the use of precise 3D supervision, which encourages models to fit fixed coordinate patterns instead of learning the essential 3D structure and motion semantic cues required for robust generalization. To overcome this limitation, we propose LaxMotion, a framework that synthesizes realistic 3D motions without direct 3D pose supervision. Instead of regressing toward exact coordinates, LaxMotion learns 3D motion as a consistent explanation of global trajectories and monocular 2D kinematic cues. We introduce a structured motion factorization together with a reformulated training paradigm under relaxed observability. This design is further supported by relaxed regularization objectives that enforce view consistent alignment, orientation coherence, and structural stability. Under this relaxed supervision paradigm, LaxMotion generates diverse, temporally coherent, and semantically aligned 3D motions, achieving performance comparable to or surpassing fully 3D supervised methods. These results indicate that shifting supervision from exact coordinate matching to structural consistency promotes stronger reasoning and improved generalization, offering a scalable and data efficient paradigm for 3D motion generation.",
       "source": {
         "label": "arXiv record",
@@ -516,8 +716,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2511.11368"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2511.11368"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.11368"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2511.11368"
+        }
       ],
       "en": {
         "summary": "LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.",
@@ -551,7 +757,35 @@
       "short_title": "TeleWorld",
       "title": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
       "citation_key": "chen2025teleworld",
-      "authors": ["Yabo Chen", "Yuanzhi Liang", "Jiepeng Wang", "Tingxi Chen", "Junfei Cheng", "Zixiao Gu", "Yuyang Huang", "Zicheng Jiang", "Wei Li", "Tian Li", "Weichen Li", "Zuoxin Li", "Guangce Liu", "Jialun Liu", "Junqi Liu", "Haoyuan Wang", "Qizhen Weng", "Xuan'er Wu", "Xunzhi Xiang", "Xiaoyan Yang", "Xin Zhang", "Shiwen Zhang", "Junyu Zhou", "Chengcheng Zhou", "Haibin Huang", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Yabo Chen",
+        "Yuanzhi Liang",
+        "Jiepeng Wang",
+        "Tingxi Chen",
+        "Junfei Cheng",
+        "Zixiao Gu",
+        "Yuyang Huang",
+        "Zicheng Jiang",
+        "Wei Li",
+        "Tian Li",
+        "Weichen Li",
+        "Zuoxin Li",
+        "Guangce Liu",
+        "Jialun Liu",
+        "Junqi Liu",
+        "Haoyuan Wang",
+        "Qizhen Weng",
+        "Xuan'er Wu",
+        "Xunzhi Xiang",
+        "Xiaoyan Yang",
+        "Xin Zhang",
+        "Shiwen Zhang",
+        "Junyu Zhou",
+        "Chengcheng Zhou",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "preprint",
       "venue": "arXiv",
       "year": 2025,
@@ -560,7 +794,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-12-31",
       "arxiv_updated": "2025-12-31",
-      "keywords": ["4D world model", "video generation", "dynamic reconstruction", "long-term memory", "real-time synthesis"],
+      "keywords": [
+        "4D world model",
+        "video generation",
+        "dynamic reconstruction",
+        "long-term memory",
+        "real-time synthesis"
+      ],
       "abstract": "World models aim to endow AI systems with the ability to represent, generate, and interact with dynamic environments in a coherent and temporally consistent manner. While recent video generation models have demonstrated impressive visual quality, they remain limited in real-time interaction, long-horizon consistency, and persistent memory of dynamic scenes, hindering their evolution into practical world models. In this report, we present TeleWorld, a real-time multimodal 4D world modeling framework that unifies video generation, dynamic scene reconstruction, and long-term world memory within a closed-loop system. TeleWorld introduces a novel generation-reconstruction-guidance paradigm, where generated video streams are continuously reconstructed into a dynamic 4D spatio-temporal representation, which in turn guides subsequent generation to maintain spatial, temporal, and physical consistency. To support long-horizon generation with low latency, we employ an autoregressive diffusion-based video model enhanced with Macro-from-Micro Planning (MMPL)--a hierarchical planning method that reduces error accumulation from frame-level to segment-level-alongside efficient Distribution Matching Distillation (DMD), enabling real-time synthesis under practical computational budgets. Our approach achieves seamless integration of dynamic object modeling and static scene representation within a unified 4D framework, advancing world models toward practical, interactive, and computationally accessible systems. Extensive experiments demonstrate that TeleWorld achieves strong performance in both static and dynamic world understanding, long-term consistency, and real-time generation efficiency, positioning it as a practical step toward interactive, memory-enabled world models for multimodal generation and embodied intelligence.",
       "source": {
         "label": "arXiv record",
@@ -573,11 +813,17 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2601.00051"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2601.00051"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2601.00051"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2601.00051"
+        }
       ],
       "en": {
-        "summary": "TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.",
+        "summary": "TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.",
         "problem": "High-quality video generators still lack real-time interaction, persistent scene memory, and reliable long-horizon spatial, temporal, and physical consistency required of practical world models.",
         "contributions": [
           "Unifies video generation, dynamic scene reconstruction, and long-term world memory in a closed-loop 4D framework.",
@@ -590,7 +836,7 @@
         "citation_ready": "Chen et al. present TeleWorld, a closed-loop 4D world-model framework in which generated video is reconstructed into a persistent spatiotemporal state that guides subsequent generation, with hierarchical planning and distillation supporting long-horizon real-time synthesis."
       },
       "zh": {
-        "summary": "TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。",
+        "summary": "TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。",
         "problem": "高质量视频生成器仍缺少实时交互、动态场景的持久记忆，以及长时间范围内可靠的空间、时间和物理一致性，因此尚不能直接作为实用 world model。",
         "contributions": [
           "在闭环 4D 框架中统一视频生成、动态场景重建与长期世界记忆。",
@@ -608,7 +854,14 @@
       "short_title": "Uni-Inter",
       "title": "Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts",
       "citation_key": "liu2025uniinter",
-      "authors": ["Sheng Liu", "Yuanzhi Liang", "Jiepeng Wang", "Sidan Du", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Sheng Liu",
+        "Yuanzhi Liang",
+        "Jiepeng Wang",
+        "Sidan Du",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "conference",
       "venue": "SIGGRAPH Asia 2025 Conference Papers",
       "citation_container_title": "Proceedings of the SIGGRAPH Asia 2025 Conference Papers",
@@ -623,7 +876,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-11-17",
       "arxiv_updated": "2025-11-17",
-      "keywords": ["3D human motion", "human-object interaction", "human-human interaction", "human-scene interaction", "unified representation"],
+      "keywords": [
+        "3D human motion",
+        "human-object interaction",
+        "human-human interaction",
+        "human-scene interaction",
+        "unified representation"
+      ],
       "abstract": "We present Uni-Inter, a unified framework for human motion generation that supports a wide range of interaction scenarios: including human-human, human-object, and human-scene-within a single, task-agnostic architecture. In contrast to existing methods that rely on task-specific designs and exhibit limited generalization, Uni-Inter introduces the Unified Interactive Volume (UIV), a volumetric representation that encodes heterogeneous interactive entities into a shared spatial field. This enables consistent relational reasoning and compound interaction modeling. Motion generation is formulated as joint-wise probabilistic prediction over the UIV, allowing the model to capture fine-grained spatial dependencies and produce coherent, context-aware behaviors. Experiments across three representative interaction tasks demonstrate that Uni-Inter achieves competitive performance and generalizes well to novel combinations of entities. These results suggest that unified modeling of compound interactions offers a promising direction for scalable motion synthesis in complex environments.",
       "source": {
         "label": "ACM version of record",
@@ -636,11 +895,17 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://dl.acm.org/doi/10.1145/3757377.3763954"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2511.13032"}
+        {
+          "label": "Paper",
+          "url": "https://dl.acm.org/doi/10.1145/3757377.3763954"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.13032"
+        }
       ],
       "en": {
-        "summary": "Uni-Inter represents human–human, human–object, and human–scene interactions in one Unified Interactive Volume and predicts motion probabilistically joint by joint, enabling one task-agnostic model to reason over heterogeneous and compound interaction contexts.",
+        "summary": "Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.",
         "problem": "Interaction-motion systems are commonly designed per task, which fragments representations and limits transfer across people, objects, scenes, and combinations of these entities.",
         "contributions": [
           "Introduces a single architecture for human–human, human–object, and human–scene motion generation.",
@@ -653,7 +918,7 @@
         "citation_ready": "Liu et al. propose Uni-Inter, a task-agnostic 3D motion-generation framework that encodes human, object, and scene entities in a Unified Interactive Volume and performs joint-wise probabilistic motion prediction."
       },
       "zh": {
-        "summary": "Uni-Inter 用 Unified Interactive Volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。",
+        "summary": "Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。",
         "problem": "交互动作生成通常按任务分别设计模型和表示，导致人、物体、场景及其组合之间难以共享知识与泛化。",
         "contributions": [
           "用单一架构支持 human–human、human–object 和 human–scene motion generation。",
@@ -671,7 +936,13 @@
       "short_title": "InterSyn",
       "title": "InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild",
       "citation_key": "ma2025intersyn",
-      "authors": ["Yiyi Ma", "Yuanzhi Liang", "Xiu Li", "Chi Zhang", "Xuelong Li"],
+      "authors": [
+        "Yiyi Ma",
+        "Yuanzhi Liang",
+        "Xiu Li",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV 2025)",
       "citation_container_title": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)",
@@ -685,7 +956,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-08-14",
       "arxiv_updated": "2025-08-14",
-      "keywords": ["3D human motion", "multi-person interaction", "interleaved learning", "motion synthesis", "coordination refinement"],
+      "keywords": [
+        "3D human motion",
+        "multi-person interaction",
+        "interleaved learning",
+        "motion synthesis",
+        "coordination refinement"
+      ],
       "abstract": "We present Interleaved Learning for Motion Synthesis (InterSyn), a novel framework that targets the generation of realistic interaction motions by learning from integrated motions that consider both solo and multi-person dynamics. Unlike previous methods that treat these components separately, InterSyn employs an interleaved learning strategy to capture the natural, dynamic interactions and nuanced coordination inherent in real-world scenarios. Our framework comprises two key modules: the Interleaved Interaction Synthesis (INS) module, which jointly models solo and interactive behaviors in a unified paradigm from a first-person perspective to support multiple character interactions, and the Relative Coordination Refinement (REC) module, which refines mutual dynamics and ensures synchronized motions among characters. Experimental results show that the motion sequences generated by InterSyn exhibit higher text-to-motion alignment and improved diversity compared with recent methods, setting a new benchmark for robust and natural motion synthesis. Additionally, our code will be open-sourced in the future to promote further research and development in this area.",
       "source": {
         "label": "IEEE version of record",
@@ -698,10 +975,22 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/ICCV51701.2025.01192"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Ma_InterSyn_Interleaved_Learning_for_Dynamic_Motion_Synthesis_in_the_Wild_ICCV_2025_paper.html"},
-        {"label": "Project", "url": "https://myy888.github.io/InterSyn/"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2508.10297"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/ICCV51701.2025.01192"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Ma_InterSyn_Interleaved_Learning_for_Dynamic_Motion_Synthesis_in_the_Wild_ICCV_2025_paper.html"
+        },
+        {
+          "label": "Project",
+          "url": "https://myy888.github.io/InterSyn/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2508.10297"
+        }
       ],
       "en": {
         "summary": "InterSyn learns solo and multi-person dynamics together rather than treating them as separate tasks: INS synthesizes both from a first-person interaction perspective, and REC refines relative coordination so characters move synchronously.",
@@ -735,13 +1024,26 @@
       "short_title": "FreeLong",
       "title": "FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention",
       "citation_key": "lu2024freelong",
-      "authors": ["Yu Lu", "Yuanzhi Liang", "Linchao Zhu", "Yi Yang"],
+      "authors": [
+        "Yu Lu",
+        "Yuanzhi Liang",
+        "Linchao Zhu",
+        "Yi Yang"
+      ],
       "kind": "conference",
       "venue": "Advances in Neural Information Processing Systems (NeurIPS 2024)",
       "citation_container_title": "Advances in Neural Information Processing Systems",
       "publication_status": "published",
       "publisher": "Curran Associates, Inc.",
-      "editors": ["A. Globerson", "L. Mackey", "D. Belgrave", "A. Fan", "U. Paquet", "J. Tomczak", "C. Zhang"],
+      "editors": [
+        "A. Globerson",
+        "L. Mackey",
+        "D. Belgrave",
+        "A. Fan",
+        "U. Paquet",
+        "J. Tomczak",
+        "C. Zhang"
+      ],
       "year": 2024,
       "publication_date": "2024",
       "volume": "37",
@@ -751,7 +1053,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2024-07-29",
       "arxiv_updated": "2024-07-29",
-      "keywords": ["long video generation", "training-free", "video diffusion", "frequency decomposition", "temporal attention"],
+      "keywords": [
+        "long video generation",
+        "training-free",
+        "video diffusion",
+        "frequency decomposition",
+        "temporal attention"
+      ],
       "abstract": "Video diffusion models have made substantial progress in various video generation applications. However, training models for long video generation tasks require significant computational and data resources, posing a challenge to developing long video diffusion models. This paper investigates a straightforward and training-free approach to extend an existing short video diffusion model (e.g. pre-trained on 16-frame videos) for consistent long video generation (e.g. 128 frames). Our preliminary observation has found that directly applying the short video diffusion model to generate long videos can lead to severe video quality degradation. Further investigation reveals that this degradation is primarily due to the distortion of high-frequency components in long videos, characterized by a decrease in spatial high-frequency components and an increase in temporal high-frequency components. Motivated by this, we propose a novel solution named FreeLong to balance the frequency distribution of long video features during the denoising process. FreeLong blends the low-frequency components of global video features, which encapsulate the entire video sequence, with the high-frequency components of local video features that focus on shorter subsequences of frames. This approach maintains global consistency while incorporating diverse and high-quality spatiotemporal details from local videos, enhancing both the consistency and fidelity of long video generation. We evaluated FreeLong on multiple base video diffusion models and observed significant improvements. Additionally, our method supports coherent multi-prompt generation, ensuring both visual coherence and seamless transitions between scenes.",
       "source": {
         "label": "NeurIPS proceedings record",
@@ -764,11 +1072,26 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html"},
-        {"label": "DOI", "url": "https://doi.org/10.52202/079017-4177"},
-        {"label": "Project", "url": "https://yulu.net.cn/freelong/"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2407.19918"},
-        {"label": "PDF", "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/ed67dff7cb96e7e86c4d91c0d5db49bb-Paper-Conference.pdf"}
+        {
+          "label": "Paper",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.52202/079017-4177"
+        },
+        {
+          "label": "Project",
+          "url": "https://yulu.net.cn/freelong/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2407.19918"
+        },
+        {
+          "label": "PDF",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/ed67dff7cb96e7e86c4d91c0d5db49bb-Paper-Conference.pdf"
+        }
       ],
       "en": {
         "summary": "FreeLong extends pretrained short-video diffusion models without additional training by blending low-frequency global features with high-frequency local-subsequence features during denoising, targeting global consistency and local spatiotemporal detail at once.",
@@ -802,7 +1125,13 @@
       "short_title": "VAST 1.0",
       "title": "VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation",
       "citation_key": "zhang2024vast",
-      "authors": ["Chi Zhang", "Yuanzhi Liang", "Xi Qiu", "Fangqiu Yi", "Xuelong Li"],
+      "authors": [
+        "Chi Zhang",
+        "Yuanzhi Liang",
+        "Xi Qiu",
+        "Fangqiu Yi",
+        "Xuelong Li"
+      ],
       "kind": "preprint",
       "venue": "arXiv",
       "year": 2024,
@@ -811,7 +1140,13 @@
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2024-12-21",
       "arxiv_updated": "2024-12-21",
-      "keywords": ["video generation", "storyboard", "controllable generation", "temporal consistency", "scene composition"],
+      "keywords": [
+        "video generation",
+        "storyboard",
+        "controllable generation",
+        "temporal consistency",
+        "scene composition"
+      ],
       "abstract": "Generating high-quality videos from textual descriptions poses challenges in maintaining temporal coherence and control over subject motion. We propose VAST (Video As Storyboard from Text), a two-stage framework to address these challenges and enable high-quality video generation. In the first stage, StoryForge transforms textual descriptions into detailed storyboards, capturing human poses and object layouts to represent the structural essence of the scene. In the second stage, VisionForge generates videos from these storyboards, producing high-quality videos with smooth motion, temporal consistency, and spatial coherence. By decoupling text understanding from video generation, VAST enables precise control over subject dynamics and scene composition. Experiments on the VBench benchmark demonstrate that VAST outperforms existing methods in both visual quality and semantic expression, setting a new standard for dynamic and coherent video generation.",
       "source": {
         "label": "arXiv record",
@@ -824,8 +1159,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2412.16677"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2412.16677"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2412.16677"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2412.16677"
+        }
       ],
       "en": {
         "summary": "VAST is a two-stage Video-As-Storyboard-from-Text framework: StoryForge converts text into storyboards containing human poses and object layouts, and VisionForge turns those structural plans into videos.",
@@ -859,7 +1200,11 @@
       "short_title": "AntEval",
       "title": "AntEval: Evaluation of Social Interaction Competencies in LLM-Driven Agents",
       "citation_key": "liang2024anteval",
-      "authors": ["Yuanzhi Liang", "Linchao Zhu", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Linchao Zhu",
+        "Yi Yang"
+      ],
       "kind": "preprint",
       "venue": "arXiv",
       "year": 2024,
@@ -868,7 +1213,13 @@
       "arxiv_primary_class": "cs.CL",
       "arxiv_posted": "2024-01-12",
       "arxiv_updated": "2024-03-05",
-      "keywords": ["LLM agents", "multi-agent interaction", "social interaction", "evaluation", "information exchange"],
+      "keywords": [
+        "LLM agents",
+        "multi-agent interaction",
+        "social interaction",
+        "evaluation",
+        "information exchange"
+      ],
       "abstract": "Large Language Models (LLMs) have demonstrated their ability to replicate human behaviors across a wide range of scenarios. However, their capability in handling complex, multi-character social interactions has yet to be fully explored, primarily due to the absence of robust, quantitative evaluation methods. This gap has slowed the development of agents proficient in more nuanced interactions beyond simple exchanges, for example, small talk. To address this challenge, we introduce the Multi-Agent Interaction Evaluation Framework (AntEval), encompassing a novel interaction framework and evaluation methods. The interaction framework aims to foster an complex interaction environment that bolsters information exchange and intention expression within social interactions. Furthermore, we introduce evaluation methods, including two metrics: Information Exchanging Precision (IEP) and Interaction Expressiveness Gap (IEG), designed for the quantitative and objective assessment of agents' interaction competencies. Our findings highlight the utility of these evaluative methods and show significant potential for improving LLMs' ability to construct agents that interact in a more natural manner with human-like intricacy.",
       "source": {
         "label": "arXiv record",
@@ -881,8 +1232,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "arXiv", "url": "https://arxiv.org/abs/2401.06509"},
-        {"label": "PDF", "url": "https://arxiv.org/pdf/2401.06509"}
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2401.06509"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2401.06509"
+        }
       ],
       "en": {
         "summary": "AntEval evaluates social interaction competency in LLM-driven agents through a multi-agent interaction framework and two quantitative metrics: Information Exchanging Precision (IEP) and Interaction Expressiveness Gap (IEG).",
@@ -916,7 +1273,12 @@
       "short_title": "MAAL",
       "title": "MAAL: Multimodality-Aware Autoencoder-based Affordance Learning for 3D Articulated Objects",
       "citation_key": "liang2023maal",
-      "authors": ["Yuanzhi Liang", "Xiaohan Wang", "Linchao Zhu", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Xiaohan Wang",
+        "Linchao Zhu",
+        "Yi Yang"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV 2023)",
       "citation_container_title": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
@@ -926,7 +1288,13 @@
       "publication_date": "2023",
       "pages": "217-227",
       "doi": "10.1109/ICCV51070.2023.00027",
-      "keywords": ["3D affordance learning", "articulated objects", "multimodal learning", "autoencoder", "robotic interaction"],
+      "keywords": [
+        "3D affordance learning",
+        "articulated objects",
+        "multimodal learning",
+        "autoencoder",
+        "robotic interaction"
+      ],
       "abstract": "Inferring affordance for 3D articulated objects is a challenging and practical problem. It is a primary problem for applying robots to real-world scenarios. The exploration can be summarized as figuring out where to act and how to act. Correspondingly, the task mainly requires producing actionability scores, action proposals, and success likelihood scores according to the given 3D object information and robotic information. Current works usually directly process multi-modal inputs with early fusion and apply critic networks to produce scores, which leads to insufficient multi-modal learning ability and inefficiently iterative training in multiple stages. This paper proposes a novel Multimodality-Aware Autoencoder-based affordance Learning (MAAL) for the 3D object affordance problem. It is an efficient pipeline, trained in one go, and only requires a few positive samples in training data. More importantly, MAAL contains a MultiModal Energized Encoder (MME) for better multi-modal learning. It comprehensively models all multi-modal inputs from 3D objects and robotic actions. Jointly considering information from multiple modalities, the encoder further learns interactions between robots and objects. MME empowers the better multi-modal learning ability for understanding object affordance. Experimental results and visualizations, based on a large-scale dataset PartNet-Mobility, show the effectiveness of MAAL in learning multi-modal data and solving the 3D articulated object affordance problem.",
       "source": {
         "label": "IEEE version of record",
@@ -939,9 +1307,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/ICCV51070.2023.00027"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Liang_MAAL_Multimodality-Aware_Autoencoder-Based_Affordance_Learning_for_3D_Articulated_Objects_ICCV_2023_paper.html"},
-        {"label": "PDF", "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Liang_MAAL_Multimodality-Aware_Autoencoder-Based_Affordance_Learning_for_3D_Articulated_Objects_ICCV_2023_paper.pdf"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/ICCV51070.2023.00027"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Liang_MAAL_Multimodality-Aware_Autoencoder-Based_Affordance_Learning_for_3D_Articulated_Objects_ICCV_2023_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Liang_MAAL_Multimodality-Aware_Autoencoder-Based_Affordance_Learning_for_3D_Articulated_Objects_ICCV_2023_paper.pdf"
+        }
       ],
       "en": {
         "summary": "MAAL learns affordances for 3D articulated objects with a one-stage autoencoder-based pipeline and a MultiModal Energized Encoder that jointly models object geometry, robot actions, and their interactions while requiring only a small number of positive samples.",
@@ -975,7 +1352,12 @@
       "short_title": "IcoCap",
       "title": "IcoCap: Improving Video Captioning by Compounding Images",
       "citation_key": "liang2024icocap",
-      "authors": ["Yuanzhi Liang", "Linchao Zhu", "Xiaohan Wang", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Linchao Zhu",
+        "Xiaohan Wang",
+        "Yi Yang"
+      ],
       "kind": "journal",
       "venue": "IEEE Transactions on Multimedia",
       "publication_status": "published",
@@ -986,7 +1368,13 @@
       "volume": "26",
       "pages": "4389-4400",
       "doi": "10.1109/TMM.2023.3322329",
-      "keywords": ["video captioning", "image-video compounding", "content density", "visual-semantic guidance", "multimodal learning"],
+      "keywords": [
+        "video captioning",
+        "image-video compounding",
+        "content density",
+        "visual-semantic guidance",
+        "multimodal learning"
+      ],
       "abstract": "Video captioning is a more challenging task compared to image captioning, primarily due to differences in content density. Video data contains redundant visual content, making it difficult for captioners to generalize diverse content and avoid being misled by irrelevant elements. Moreover, redundant content is not well-trimmed to match the corresponding visual semantics in the ground truth, further increasing the difficulty of video captioning. Current research in video captioning predominantly focuses on captioner design, neglecting the impact of content density on captioner performance. Considering the differences between videos and images, there exists an another line to improve video captioning by leveraging concise and easily-learned image samples to further diversify video samples. This modification to content density compels the captioner to learn more effectively against redundancy and ambiguity. In this paper, we propose a novel approach called Image-Compounded learning for video Captioners (IcoCap) to facilitate better learning of complex video semantics. IcoCap comprises two components: the Image-Video Compounding Strategy (ICS) and Visual-Semantic Guided Captioning (VGC). ICS compounds easily-learned image semantics into video semantics, further diversifying video content and prompting the network to generalize contents in a more diverse sample. Besides, learning with the sample compounded with image contents, the captioner is compelled to better extract valuable video cues in the presence of straightforward image semantics. This helps the captioner further focus on relevant information while filtering out extraneous content. Then, VGC guides the network in flexibly learning ground truth captions based on the compounded samples, helping to mitigate the mismatch between the ground truth and ambiguous semantics in video samples. Our experimental results demonstrate the effectiveness of IcoCap in improving the learning of video captioners. Applied to the widely-used MSVD, MSR-VTT, and VATEX datasets, our approach achieves competitive or superior results compared to state-of-the-art methods, illustrating its capacity to handle redundant and ambiguous video data.",
       "source": {
         "label": "IEEE version of record",
@@ -999,8 +1387,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://doi.org/10.1109/TMM.2023.3322329"},
-        {"label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/document/10272675"}
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1109/TMM.2023.3322329"
+        },
+        {
+          "label": "IEEE Xplore",
+          "url": "https://ieeexplore.ieee.org/document/10272675"
+        }
       ],
       "en": {
         "summary": "IcoCap changes the content density seen by a video captioner: Image-Video Compounding Strategy (ICS) injects concise image semantics into video samples, while Visual-Semantic Guided Captioning (VGC) adapts caption supervision to the resulting ambiguous compound content.",
@@ -1034,7 +1428,12 @@
       "short_title": "ELP",
       "title": "A Simple Episodic Linear Probe Improves Visual Recognition in the Wild",
       "citation_key": "liang2022elp",
-      "authors": ["Yuanzhi Liang", "Linchao Zhu", "Xiaohan Wang", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Linchao Zhu",
+        "Xiaohan Wang",
+        "Yi Yang"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)",
       "citation_container_title": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -1049,7 +1448,13 @@
         "version": "CVF open-access copy",
         "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.html"
       },
-      "keywords": ["visual recognition", "generalization", "linear probing", "representation learning", "adaptive regularization"],
+      "keywords": [
+        "visual recognition",
+        "generalization",
+        "linear probing",
+        "representation learning",
+        "adaptive regularization"
+      ],
       "abstract": "Understanding network generalization and feature discrimination is an open research problem in visual recognition. Many studies have been conducted to assess the quality of feature representations. One of the simple strategies is to utilize a linear probing classifier to quantitatively evaluate the class accuracy under the obtained features. The typical linear probe is only applied as a proxy at the inference time, but its efficacy in measuring features' suitability for linear classification is largely neglected in training. In this paper, we propose an episodic linear probing (ELP) classifier to reflect the generalization of visual representations in an online manner. ELP is trained with detached features from the network and re-initialized episodically. It demonstrates the discriminability of the visual representations in training. Then, an ELP-suitable Regularization term (ELP-SR) is introduced to reflect the distances of probability distributions between ELP classifier and the main classifier. ELP-SR leverages a re-scaling factor to regularize each sample in training, which modulates the loss function adaptively and encourages the features to be discriminative and generalized. We observe significant improvements in three real-world visual recognition tasks, including fine-grained visual classification, long-tailed visual recognition, and generic object recognition. The performance gains show the effectiveness of our method in improving network generalization and feature discrimination.",
       "source": {
         "label": "IEEE version of record",
@@ -1062,9 +1467,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/CVPR52688.2022.00934"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.html"},
-        {"label": "PDF", "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.pdf"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/CVPR52688.2022.00934"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Liang_A_Simple_Episodic_Linear_Probe_Improves_Visual_Recognition_in_the_CVPR_2022_paper.pdf"
+        }
       ],
       "en": {
         "summary": "ELP brings linear probing into training: an episodically reinitialized classifier learns on detached features to measure current discriminability, and ELP-SR uses the discrepancy between that probe and the main classifier to adaptively regularize samples.",
@@ -1098,7 +1512,14 @@
       "short_title": "SEEG",
       "title": "SEEG: Semantic Energized Co-speech Gesture Generation",
       "citation_key": "liang2022seeg",
-      "authors": ["Yuanzhi Liang", "Qianyu Feng", "Linchao Zhu", "Li Hu", "Pan Pan", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Qianyu Feng",
+        "Linchao Zhu",
+        "Li Hu",
+        "Pan Pan",
+        "Yi Yang"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)",
       "citation_container_title": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -1113,7 +1534,13 @@
         "version": "CVF open-access copy",
         "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_SEEG_Semantic_Energized_Co-Speech_Gesture_Generation_CVPR_2022_paper.html"
       },
-      "keywords": ["co-speech gesture", "gesture generation", "semantic gestures", "speech rhythm", "disentangled learning"],
+      "keywords": [
+        "co-speech gesture",
+        "gesture generation",
+        "semantic gestures",
+        "speech rhythm",
+        "disentangled learning"
+      ],
       "abstract": "Talking gesture generation is a practical yet challenging task which aims to synthesize gestures in line with speech. Gestures with meaningful signs can better convey useful information and arouse sympathy in the audience. Current works focus on aligning gestures with the speech rhythms, which are hard to mine the semantics and model semantic gestures explicitly. In this paper, we propose a novel method SEmantic Energized Generation (SEEG), for semantic-aware gesture generation. Our method contains two parts: DEcoupled Mining module (DEM) and Semantic Energizing Module (SEM). DEM decouples the semantic-irrelevant information from inputs and separately mines information for the beat and semantic gestures. SEM conducts semantic learning and produces semantic gestures. Apart from representational similarity, SEM requires the predictions to express the same semantics as the ground truth. Besides, a semantic prompter is designed in SEM to leverage the semantic-aware supervision to predictions. This promotes the networks to learn and generate semantic gestures. Experimental results reported in three metrics on different benchmarks prove that SEEG efficiently mines semantic cues and generates semantic gestures. In comparison, SEEG outperforms other methods in all semantic-aware evaluations on different datasets. Qualitative evaluations also indicate the superiority of SEEG in semantic expressiveness.",
       "source": {
         "label": "IEEE version of record",
@@ -1126,9 +1553,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/CVPR52688.2022.01022"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_SEEG_Semantic_Energized_Co-Speech_Gesture_Generation_CVPR_2022_paper.html"},
-        {"label": "PDF", "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Liang_SEEG_Semantic_Energized_Co-Speech_Gesture_Generation_CVPR_2022_paper.pdf"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/CVPR52688.2022.01022"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Liang_SEEG_Semantic_Energized_Co-Speech_Gesture_Generation_CVPR_2022_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Liang_SEEG_Semantic_Energized_Co-Speech_Gesture_Generation_CVPR_2022_paper.pdf"
+        }
       ],
       "en": {
         "summary": "SEEG separates beat-related and semantic information with a DEcoupled Mining module, then uses a Semantic Energizing Module and semantic prompter to make generated co-speech gestures express semantics as well as align with speech.",
@@ -1162,7 +1598,12 @@
       "short_title": "MHEM",
       "title": "Penalizing the Hard Example But Not Too Much: A Strong Baseline for Fine-Grained Visual Classification",
       "citation_key": "liang2024mhem",
-      "authors": ["Yuanzhi Liang", "Linchao Zhu", "Xiaohan Wang", "Yi Yang"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Linchao Zhu",
+        "Xiaohan Wang",
+        "Yi Yang"
+      ],
       "kind": "journal",
       "venue": "IEEE Transactions on Neural Networks and Learning Systems",
       "publication_status": "published",
@@ -1174,7 +1615,13 @@
       "issue": "5",
       "pages": "7048-7059",
       "doi": "10.1109/TNNLS.2022.3213563",
-      "keywords": ["fine-grained visual classification", "hard examples", "loss modulation", "generalization", "overfitting"],
+      "keywords": [
+        "fine-grained visual classification",
+        "hard examples",
+        "loss modulation",
+        "generalization",
+        "overfitting"
+      ],
       "abstract": "Though significant progress has been achieved on fine-grained visual classification (FGVC), severe overfitting still hinders model generalization. A recent study shows that hard samples in the training set can be easily fitted, but most existing FGVC methods fail to classify some hard examples in the test set. The reason is that the model overfits those hard examples in the training set, but does not learn to generalize to unseen examples in the test set. In this paper, we propose a Moderate Hard Example Modulation (MHEM) strategy to properly modulate the hard examples. MHEM encourages the model to not overfit hard examples and offers better generalization and discrimination. First, we introduce three conditions and formulate a general form of a modulated loss function. Second, we instantiate the loss function and provide a strong baseline for FGVC, where the performance of a naive backbone can be boosted and be comparable with recent methods. Moreover, we demonstrate that our baseline can be readily incorporated into the existing methods and empower these methods to be more discriminative. Equipped with our strong baseline, we achieve consistent improvements on three typical fine-grained visual classification datasets, i.e., CUB-200-2011, Stanford Cars, and FGVC-Aircraft. We hope the idea of Moderate Hard Example Modulation will inspire future research work toward more effective fine-grained visual recognition.",
       "source": {
         "label": "IEEE version of record",
@@ -1187,8 +1634,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://doi.org/10.1109/TNNLS.2022.3213563"},
-        {"label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/document/9956020"}
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1109/TNNLS.2022.3213563"
+        },
+        {
+          "label": "IEEE Xplore",
+          "url": "https://ieeexplore.ieee.org/document/9956020"
+        }
       ],
       "en": {
         "summary": "MHEM means Moderate Hard Example Modulation: it defines conditions for a loss that emphasizes informative hard samples without continually increasing the influence of extreme cases that a fine-grained classifier may simply memorize.",
@@ -1222,7 +1675,12 @@
       "short_title": "Rain-One-Go",
       "title": "Removing Raindrops and Rain Streaks in One Go",
       "citation_key": "quan2021rain",
-      "authors": ["Ruijie Quan", "Xin Yu", "Yuanzhi Liang", "Yi Yang"],
+      "authors": [
+        "Ruijie Quan",
+        "Xin Yu",
+        "Yuanzhi Liang",
+        "Yi Yang"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2021)",
       "citation_container_title": "2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
@@ -1237,7 +1695,13 @@
         "version": "CVF open-access copy",
         "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.html"
       },
-      "keywords": ["image deraining", "raindrop removal", "rain streak removal", "neural architecture search", "RainDS"],
+      "keywords": [
+        "image deraining",
+        "raindrop removal",
+        "rain streak removal",
+        "neural architecture search",
+        "RainDS"
+      ],
       "abstract": "Existing rain-removal algorithms often tackle either rain streak removal or raindrop removal, and thus may fail to handle real-world rainy scenes. Besides, the lack of real-world deraining datasets comprising different types of rain and their corresponding rain-free ground-truth also impedes deraining algorithm development. In this paper, we aim to address real-world deraining problems from two aspects. First, we propose a complementary cascaded network architecture, namely CCN, to remove rain streaks and raindrops in a unified framework. Specifically, our CCN removes raindrops and rain streaks in a complementary fashion, i.e., raindrop removal followed by rain streak removal and vice versa, and then fuses the results via an attention based fusion module. Considering significant shape and structure differences between rain streaks and raindrops, it is difficult to manually design a sophisticated network to remove them effectively. Thus, we employ neural architecture search to adaptively find optimal architectures within our specified deraining search space. Second, we present a new real-world rain dataset, namely RainDS, to prosper the development of deraining algorithms in practical scenarios. RainDS consists of rain images in different types and their corresponding rain-free ground-truth, including rain streak only, raindrop only, and both of them. Extensive experimental results on both existing benchmarks and RainDS demonstrate that our method outperforms the state-of-the-art.",
       "source": {
         "label": "IEEE version of record",
@@ -1250,9 +1714,18 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/CVPR46437.2021.00903"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.html"},
-        {"label": "PDF", "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.pdf"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/CVPR46437.2021.00903"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.html"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.pdf"
+        }
       ],
       "en": {
         "summary": "The method uses a complementary cascaded network with both raindrop→streak and streak→raindrop branches, fuses their outputs with attention, searches deraining blocks with neural architecture search, and introduces the real-world RainDS dataset.",
@@ -1286,7 +1759,13 @@
       "short_title": "Food–Ingredient Joint Learning",
       "title": "Food and Ingredient Joint Learning for Fine-Grained Recognition",
       "citation_key": "liu2021foodingredient",
-      "authors": ["Chengxu Liu", "Yuanzhi Liang", "Yao Xue", "Xueming Qian", "Jianlong Fu"],
+      "authors": [
+        "Chengxu Liu",
+        "Yuanzhi Liang",
+        "Yao Xue",
+        "Xueming Qian",
+        "Jianlong Fu"
+      ],
       "kind": "journal",
       "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
       "publication_status": "published",
@@ -1298,7 +1777,13 @@
       "issue": "6",
       "pages": "2480-2493",
       "doi": "10.1109/TCSVT.2020.3020079",
-      "keywords": ["fine-grained food recognition", "ingredient recognition", "attention fusion", "joint learning", "class imbalance"],
+      "keywords": [
+        "fine-grained food recognition",
+        "ingredient recognition",
+        "attention fusion",
+        "joint learning",
+        "class imbalance"
+      ],
       "abstract": "Fine-grained food recognition is the detailed classification that provides more specialized and professional attribute information of food. It is the basic work to realize healthy diet recommendations and cooking instructions, nutrition intake management, and cafeteria self-checkout system. Chinese food lacks structured information, and ingredients composition is an important consideration. The current approaches mostly focus on global dish appearance without any analysis of ingredient composition and fully considering the attention of regional features. In this paper, we propose an Attention Fusion Network (AFN) and Food-Ingredient Joint Learning module for fine-grained food and ingredients recognition. The AFN first focuses on the food discrimination region against unstructured defeat and generates the feature embeddings jointly aware of the ingredients and food. The Food-Ingredient Joint Learning module aims at alleviating the issue of ingredients imbalance. Therefore, we propose a balance focal loss to optimize the feature expression ability of the network for ingredients. In experiments, the results of ingredients recognition show the state-of-the-art performances on fine-grained Chinese food dataset VIREO Food-172.",
       "source": {
         "label": "IEEE version of record",
@@ -1311,8 +1796,14 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Paper", "url": "https://doi.org/10.1109/TCSVT.2020.3020079"},
-        {"label": "DBLP", "url": "https://dblp.org/rec/journals/tcsv/LiuLXQF21"}
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1109/TCSVT.2020.3020079"
+        },
+        {
+          "label": "DBLP",
+          "url": "https://dblp.org/rec/journals/tcsv/LiuLXQF21"
+        }
       ],
       "en": {
         "summary": "The paper jointly learns food categories and ingredients with an Attention Fusion Network that emphasizes discriminative regions and a Food-Ingredient Joint Learning module using balance focal loss to address ingredient imbalance.",
@@ -1346,7 +1837,14 @@
       "short_title": "VrR-VG",
       "title": "VrR-VG: Refocusing Visually-Relevant Relationships",
       "citation_key": "liang2019vrrvg",
-      "authors": ["Yuanzhi Liang", "Yalong Bai", "Wei Zhang", "Xueming Qian", "Li Zhu", "Tao Mei"],
+      "authors": [
+        "Yuanzhi Liang",
+        "Yalong Bai",
+        "Wei Zhang",
+        "Xueming Qian",
+        "Li Zhu",
+        "Tao Mei"
+      ],
       "kind": "conference",
       "venue": "IEEE/CVF International Conference on Computer Vision (ICCV 2019)",
       "citation_container_title": "2019 IEEE/CVF International Conference on Computer Vision (ICCV)",
@@ -1365,7 +1863,13 @@
         "version": "CVF open-access copy",
         "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Liang_VrR-VG_Refocusing_Visually-Relevant_Relationships_ICCV_2019_paper.html"
       },
-      "keywords": ["visual relationships", "scene graphs", "dataset bias", "Visual Genome", "representation learning"],
+      "keywords": [
+        "visual relationships",
+        "scene graphs",
+        "dataset bias",
+        "Visual Genome",
+        "representation learning"
+      ],
       "abstract": "Relationships encode the interactions among individual instances and play a critical role in deep visual scene understanding. Suffering from the high predictability with non-visual information, relationship models tend to fit the statistical bias rather than \"learning\" to infer the relationships from images. To encourage further development in visual relationships, we propose a novel method to mine more valuable relationships by automatically pruning visually-irrelevant relationships. We construct a new scene graph dataset named Visually-Relevant Relationships Dataset (VrR-VG) based on Visual Genome. Compared with existing datasets, the performance gap between learnable and statistical method is more significant in VrR-VG, and frequency-based analysis does not work anymore. Moreover, we propose to learn a relationship-aware representation by jointly considering instances, attributes and relationships. By applying the representation-aware feature learned on VrR-VG, the performances of image captioning and visual question answering are systematically improved, which demonstrates the effectiveness of both our dataset and features embedding schema. Both our VrR-VG dataset and representation-aware features will be made publicly available soon.",
       "source": {
         "label": "IEEE version of record",
@@ -1378,10 +1882,22 @@
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
-        {"label": "Version of record", "url": "https://doi.org/10.1109/ICCV.2019.01050"},
-        {"label": "Open access", "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Liang_VrR-VG_Refocusing_Visually-Relevant_Relationships_ICCV_2019_paper.html"},
-        {"label": "arXiv", "url": "https://arxiv.org/abs/1902.00313"},
-        {"label": "PDF", "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Liang_VrR-VG_Refocusing_Visually-Relevant_Relationships_ICCV_2019_paper.pdf"}
+        {
+          "label": "Version of record",
+          "url": "https://doi.org/10.1109/ICCV.2019.01050"
+        },
+        {
+          "label": "Open access",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Liang_VrR-VG_Refocusing_Visually-Relevant_Relationships_ICCV_2019_paper.html"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1902.00313"
+        },
+        {
+          "label": "PDF",
+          "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Liang_VrR-VG_Refocusing_Visually-Relevant_Relationships_ICCV_2019_paper.pdf"
+        }
       ],
       "en": {
         "summary": "VrR-VG prunes relationships that can be predicted from non-visual statistics, builds a visually relevant scene-graph dataset from Visual Genome, and learns representations that jointly encode instances, attributes, and relationships.",
@@ -1408,6 +1924,500 @@
         "limitations": "剪除过程依赖论文对视觉无关性的定义和检测方式，一些关系本来就会结合视觉与上下文知识；数据集去偏也不能消除所有潜在 shortcut。",
         "positioning": "VrR-VG 同时贡献数据集重构与关系表示学习。其通用去偏思路是：先检测哪些答案不用像素也能猜到，再构造更需要视觉证据的评测数据。",
         "citation_ready": "Liang 等从 Visual Genome 中剪除 visually irrelevant relationships 构建 VrR-VG，并联合建模实例、属性和关系来学习 relationship-aware feature。"
+      }
+    },
+    {
+      "slug": "sure",
+      "short_title": "SURE",
+      "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+      "citation_key": "li2027sure",
+      "authors": [
+        "Rui Li",
+        "Yuanzhi Liang",
+        "Ke Hao",
+        "Ziqiao Weng",
+        "Haibin Huang",
+        "Chi Zhang",
+        "XueLong Li"
+      ],
+      "kind": "conference",
+      "venue": "AAAI 2027 (accepted)",
+      "citation_container_title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+      "publication_status": "forthcoming",
+      "publisher": "AAAI",
+      "year": 2027,
+      "publication_date": "2027",
+      "arxiv_id": "2608.06125",
+      "arxiv_primary_class": "cs.CV",
+      "arxiv_posted": "2026-08-06",
+      "arxiv_updated": "2026-08-06",
+      "bibliographic_note": "The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.",
+      "keywords": [
+        "diffusion post-training",
+        "latent reward model",
+        "uncertainty estimation",
+        "video generation",
+        "preference optimization",
+        "reward reliability",
+        "uncertainty-guided diffusion post-training",
+        "latent reward uncertainty"
+      ],
+      "abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2608.06125",
+        "version": "arXiv:2608.06125v1",
+        "method_locator": "Abstract; SURE-LRM and SURE-REFL method sections",
+        "evidence_locator": "Abstract; preference-prediction, stability, and VBench experiments"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2608.06125"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2608.06125"
+        }
+      ],
+      "en": {
+        "summary": "SURE models latent rewards as distributions and uses uncertainty to weight dense feedback along denoising transitions in image and video diffusion post-training.",
+        "problem": "Scalar latent rewards do not tell a generator which evaluations are reliable. Optimizing uncertain feedback can push the model toward reward hacking or unstable updates even when the reward model is efficient.",
+        "contributions": [
+          "Introduces SURE-LRM, which predicts a Gaussian utility and uncertainty for each noisy latent.",
+          "Uses SURE-REFL to convert detached uncertainty into local reliability weights along the denoising trajectory.",
+          "Keeps reward evaluation and post-training in latent space without pixel decoding or the full denoising graph."
+        ],
+        "evidence": "The paper reports stronger preference prediction, improved optimization stability, and leading evaluated VBench scores. Exact baselines, metrics, and model settings belong to the current paper tables.",
+        "limitations": "The method depends on the reward distribution learned by SURE-LRM and the selected transition schedule. Uncertainty can indicate model ambiguity without proving that a reward is semantically correct or free from bias.",
+        "positioning": "SURE is a reliability-aware latent reward and credit-assignment contribution for diffusion post-training. It complements spatial, temporal, and objective-aware methods by estimating how strongly each feedback signal should influence an update.",
+        "citation_ready": "Li et al. propose SURE, a latent-space diffusion post-training framework that learns reward distributions and uses uncertainty-guided feedback to weight local denoising updates for image and video generation."
+      },
+      "zh": {
+        "summary": "SURE 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。",
+        "problem": "标量 latent reward 无法说明哪些评价更可靠。直接优化不确定的反馈可能把模型推向 reward hacking 或不稳定更新，即使奖励模型本身计算高效。",
+        "contributions": [
+          "提出 SURE-LRM，为每个 noisy latent 预测 Gaussian utility 及其不确定性。",
+          "提出 SURE-REFL，把 detached uncertainty 转换为去噪轨迹上的局部 reliability weight。",
+          "在 latent space 中完成奖励评估与后训练，避免像素解码和完整 denoising graph。"
+        ],
+        "evidence": "论文报告了更强的 preference prediction、更稳定的优化，以及在所评估 VBench 指标上的领先结果。具体基线、指标和模型设置应以论文表格为准。",
+        "limitations": "方法依赖 SURE-LRM 学到的奖励分布和选定的 transition schedule。不确定性可以反映模型的模糊程度，但不能证明奖励在语义上正确或没有偏差。",
+        "positioning": "SURE 是面向可靠性的 latent reward 与 credit assignment 方法。它可以与空间、时间和目标感知方法结合，但不能替代对奖励语义有效性的验证。",
+        "citation_ready": "Li 等人提出 SURE，通过学习奖励分布并使用不确定性引导的反馈，为图像和视频生成的局部去噪更新提供 latent-space 后训练信号。"
+      }
+    },
+    {
+      "slug": "motioncore",
+      "short_title": "MotionCore",
+      "title": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
+      "citation_key": "wang2026motioncore",
+      "authors": [
+        "Zheng Wang",
+        "Zhengwei Gong",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Chi Zhang"
+      ],
+      "kind": "preprint",
+      "venue": "arXiv",
+      "publication_status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-06",
+      "arxiv_id": "2611.08904",
+      "arxiv_primary_class": "cs.CV",
+      "arxiv_posted": "2026-11-06",
+      "arxiv_updated": "2026-11-25",
+      "keywords": [
+        "physical AI",
+        "neural simulator",
+        "rigid-body dynamics",
+        "video generation",
+        "latent dynamics",
+        "physics-aware generation",
+        "video diffusion",
+        "physical state prediction",
+        "trajectory control"
+      ],
+      "abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2611.08904",
+        "version": "arXiv:2611.08904v3",
+        "method_locator": "Abstract; latent neural simulator, spatially aligned latent controls, and dataset construction sections",
+        "evidence_locator": "Abstract; physical video generation benchmarks and controlled ablations"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2611.08904"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2611.08904"
+        }
+      ],
+      "en": {
+        "summary": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+        "problem": "Video generators can produce realistic appearance while violating rigid-body motion. Visual fidelity alone does not provide a transferable representation of physical dynamics or trajectory obedience.",
+        "contributions": [
+          "Learns a latent neural simulator for object-level physical state evolution.",
+          "Converts simulator predictions into spatially aligned latent controls for video diffusion.",
+          "Builds an annotated multi-object video dataset and evaluates learned dynamics through controlled physical-consistency studies."
+        ],
+        "evidence": "The paper reports improved physical consistency and trajectory obedience in evaluated rigid-body settings with comparable visual quality. Exact benchmark protocols and comparisons should be taken from the paper.",
+        "limitations": "The demonstrated scope centers on rigid-body video generation and the reported synthetic-data and benchmark settings. More complex materials, contact modes, deformable bodies, and real-world deployment require separate validation.",
+        "positioning": "MotionCore is a physical-dynamics interface for video generation. Its contribution lies in separating state evolution from appearance synthesis rather than treating physics as an unstructured visual prior.",
+        "citation_ready": "Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation."
+      },
+      "zh": {
+        "summary": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+        "problem": "视频生成器可以产生外观连贯的画面，却可能违反物体运动规律。仅靠视觉重建损失难以提供可迁移的动力学表示，也无法稳定约束长时轨迹。",
+        "contributions": [
+          "学习物体级状态演化的 latent neural simulator。",
+          "把模拟器预测的状态转换为空间对齐的 latent control，并用于视频 diffusion。",
+          "构建带有较丰富物理标注的合成视频数据，并通过受控实验检查动力学一致性。"
+        ],
+        "evidence": "论文在多种物理视频生成设置中报告了更好的运动一致性和轨迹遵循，同时比较了视觉质量、动力学指标与不同控制组件。具体 benchmark 协议和数字应以原文为准。",
+        "limitations": "研究范围主要由合成视频数据和 benchmark 设置决定。材料、接触模式、相机变化和真实部署中的传感器噪声仍可能带来未覆盖的误差。",
+        "positioning": "MotionCore 连接了神经模拟与视频生成，重点是将状态演化编码为可控生成信号，而不是把视频生成器直接宣称为完整物理模拟器。",
+        "citation_ready": "Wang 等人提出 MotionCore，通过 latent neural simulator 预测物体状态演化，并将其转化为空间对齐的控制信号以生成更符合动力学的视频。"
+      }
+    },
+    {
+      "slug": "genta",
+      "short_title": "GenTA",
+      "title": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "citation_key": "weng2026genta",
+      "authors": [
+        "Ziqiao Weng",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Weidong Cai",
+        "Xuelong Li"
+      ],
+      "kind": "preprint",
+      "venue": "arXiv",
+      "publication_status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-05",
+      "arxiv_id": "2611.07648",
+      "arxiv_primary_class": "cs.CV",
+      "arxiv_posted": "2026-11-05",
+      "arxiv_updated": "2026-12-02",
+      "keywords": [
+        "reward modeling",
+        "visual generation",
+        "video generation",
+        "instruction following",
+        "bounded optimization",
+        "post-training",
+        "generator-aligned reward modeling",
+        "target-aware bounded optimization"
+      ],
+      "abstract": "Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2611.07648",
+        "version": "arXiv:2611.07648v3",
+        "method_locator": "Abstract; GDRM and TARO method sections",
+        "evidence_locator": "Abstract; image and video instruction-following experiments"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2611.07648"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2611.07648"
+        }
+      ],
+      "en": {
+        "summary": "GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.",
+        "problem": "Reward models can miss subtle attribute differences when their comparisons are unrelated to the generator's actual outputs. Unbounded reward maximization can also overoptimize a proxy and reduce generation quality.",
+        "contributions": [
+          "Uses Generator-guided Discriminative Reward Modeling to select relevant real examples and content-matched comparisons.",
+          "Introduces Target-Anchored Reward Optimization with a smooth upper-bounded objective.",
+          "Supports both direct reward-gradient and policy-based post-training for image and video generation."
+        ],
+        "evidence": "The paper reports improved fine-grained attribute instruction following while maintaining competitive visual quality. Exact datasets, rewards, and effect sizes should be checked in the current experimental tables.",
+        "limitations": "GenTA depends on generator-relevant comparison data, the selected positive targets, and the reward model's coverage of visual attributes. Bounded objectives reduce excessive optimization but do not guarantee semantic completeness.",
+        "positioning": "GenTA connects reward-model design with optimization control. It is especially relevant to post-training systems that need feedback aligned with a generator's reachable output distribution.",
+        "citation_ready": "Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following."
+      },
+      "zh": {
+        "summary": "GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。",
+        "problem": "训练 reward model 时，比较样本可能与生成器实际产生的样本无关，导致模型忽略细微的视觉差异。即使 reward maximization 受到了约束，也可能沿错误目标过度优化。",
+        "contributions": [
+          "通过 Generator-guided Discriminative Reward Modeling 选择与生成器分布匹配的比较样本。",
+          "提出以目标为锚点的 Target-Anchored Reward Optimization。",
+          "支持直接 reward-gradient 和 policy-based 两类后训练方式。"
+        ],
+        "evidence": "论文报告了更好的细粒度视觉偏好建模，并在图像和视频指令跟随与视觉质量数据集上评估效果。具体实验结论应结合当前论文中的数据集、指标和基线阅读。",
+        "limitations": "GenTA 仍依赖与生成器相关的比较数据、选定的优化目标和 reward model。目标锚定可以限制过度优化，但不能保证奖励完全覆盖用户偏好。",
+        "positioning": "GenTA 位于 reward-model 训练与生成优化的交界处，关注训练分布与优化边界如何影响视觉生成系统，而不是提出新的通用生成架构。",
+        "citation_ready": "Weng 等人提出 GenTA，将 generator-guided discriminative reward modeling 与 target-anchored bounded optimization 结合，为视觉生成后训练提供更细粒度的反馈。"
+      }
+    },
+    {
+      "slug": "counterfactual-velocity-steering",
+      "short_title": "Counterfactual Velocity Steering",
+      "title": "Counterfactual Velocity Steering for World Action Models",
+      "citation_key": "zhan2026counterfactualvelocity",
+      "authors": [
+        "Xufeng Zhan",
+        "Yuanzhi Liang",
+        "Ye Lu",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
+      "kind": "preprint",
+      "venue": "arXiv",
+      "publication_status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-23",
+      "arxiv_id": "2611.30204",
+      "arxiv_primary_class": "cs.RO",
+      "arxiv_posted": "2026-11-23",
+      "arxiv_updated": "2026-11-23",
+      "keywords": [
+        "world action models",
+        "robot learning",
+        "flow-based policy",
+        "counterfactual control",
+        "action debiasing",
+        "RoboTwin",
+        "world action model",
+        "counterfactual velocity correction",
+        "geometry-calibrated action debiasing",
+        "RoboTwin 2.0"
+      ],
+      "abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2611.30204",
+        "version": "arXiv:2611.30204v1",
+        "method_locator": "Abstract; same-state diagnostic, shrinkage analysis, and geometry-calibrated action debiasing",
+        "evidence_locator": "Abstract; Fast-WAM and RoboTwin 2.0 experiments"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2611.30204"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2611.30204"
+        }
+      ],
+      "en": {
+        "summary": "Counterfactual Velocity Steering diagnoses shared transport in flow-based world action models and applies geometry-calibrated correction to task-irrelevant action velocity.",
+        "problem": "Subtracting a task-agnostic velocity from a task-conditioned action can remove useful shared motion because reference states contain transport components in addition to harmful bias.",
+        "contributions": [
+          "Introduces a same-state diagnostic and shrinkage analysis for reference-signal quality.",
+          "Uses orthogonal action debiasing rather than aggressive full-vector subtraction.",
+          "Predicts a small task-dependent correction scale from instruction geometry and evaluates it on RoboTwin tasks."
+        ],
+        "evidence": "The paper reports controlled Fast-WAM and RoboTwin results, including cases where instruction corruption and dynamic visual corruption behave differently. Reported percentages and sweeps are tied to the stated tasks and runs.",
+        "limitations": "The gains are non-monotonic and some differences remain within run-to-run variation. The method targets flow-based action policies and depends on state matching, reference quality, and geometry estimates.",
+        "positioning": "This work is a diagnostic and correction study for world action models. Its central lesson is that counterfactual references must be separated into shared transport and task-relevant bias before steering.",
+        "citation_ready": "Zhan et al. study counterfactual velocity correction in world action models and propose geometry-calibrated orthogonal debiasing that preserves shared transport while reducing task-irrelevant components."
+      },
+      "zh": {
+        "summary": "Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。",
+        "problem": "直接从 task-conditioned action 中减去 task-agnostic velocity，可能同时移除有用的物体运动。若参考状态与指令几何关系不匹配，transport 分量的估计就会产生偏差。",
+        "contributions": [
+          "通过 same-state diagnostic 和 shrinkage analysis 分析 reference signal 的偏差来源。",
+          "使用反事实去偏控制非目标动作的校正强度。",
+          "利用 instruction geometry 预测收缩系数，并在 RoboTwin 任务中评估。"
+        ],
+        "evidence": "论文在 Fast-WAM 和 RoboTwin 2.0 上进行受控实验，分别检验 instruction corruption 与 dynamic visual corruption 的影响，并通过比例和 sweep 实验研究修正强度。",
+        "limitations": "方法假设非任务速度可以从动作表示中估计，适用范围受 flow-based action policy、状态匹配、参考构造和几何估计质量限制。",
+        "positioning": "这项工作从 world action model 的共享动力学观点分析动作偏差，目标是抑制 transport 中与任务无关的方向，而不是把所有动作误差归因于同一种噪声。",
+        "citation_ready": "Zhan 等人研究 world action model 中的 counterfactual velocity correction，通过几何校准的收缩控制动作去偏，同时保留与任务相关的 transport。"
+      }
+    },
+    {
+      "slug": "bise",
+      "short_title": "BiSe",
+      "title": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "citation_key": "hao2026bise",
+      "authors": [
+        "Ke Hao",
+        "Yuanzhi Liang",
+        "Tingxi Chen",
+        "Rui Li",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Yun Gu",
+        "Xuelong Li"
+      ],
+      "kind": "preprint",
+      "venue": "arXiv",
+      "publication_status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-09-08",
+      "arxiv_id": "2609.08282",
+      "arxiv_primary_class": "cs.CV",
+      "arxiv_posted": "2026-09-08",
+      "arxiv_updated": "2026-10-25",
+      "keywords": [
+        "unified multimodal models",
+        "self-refinement",
+        "flow matching",
+        "semantic replay",
+        "image generation",
+        "visual understanding",
+        "bidirectional self-refinement",
+        "flow-direction feedback"
+      ],
+      "abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2609.08282",
+        "version": "arXiv:2609.08282v2",
+        "method_locator": "Abstract; flow-direction feedback, semantic replay, and drift-control objectives",
+        "evidence_locator": "Abstract; unified-backbone compositionality and visual-understanding experiments"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2609.08282"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2609.08282"
+        }
+      ],
+      "en": {
+        "summary": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+        "problem": "Unified multimodal models often train generation and interpretation with separate supervision, leaving the two pathways weakly coupled and making paired image–text data expensive to obtain.",
+        "contributions": [
+          "Aligns prompt-conditioned generation with image-conditioned prediction and repair responses.",
+          "Replays source intent through captioning and image generation to build stable semantic evidence profiles.",
+          "Keeps flow-matching and source-prompt objectives active and uses frozen initial predictions to constrain drift."
+        ],
+        "evidence": "The paper reports improvements in text-to-image compositionality across three unified backbones and visual understanding on two evaluated backbones. Exact datasets and metric values should be read from the paper.",
+        "limitations": "Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.",
+        "positioning": "BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.",
+        "citation_ready": "Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data."
+      },
+      "zh": {
+        "summary": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+        "problem": "统一多模态模型通常依赖异构监督来覆盖生成与理解能力，但为每条模态路径获取高质量数据的成本很高，单向训练也可能在能力之间产生不平衡。",
+        "contributions": [
+          "把 prompt-conditioned generation、image-conditioned prediction 与 repair response 组织为可重放的 episode。",
+          "通过 captioning 与 image generation 回放 source intent，形成跨任务的一致性检查。",
+          "结合 flow-matching 与 source-prompt 目标，并用 frozen initial prediction 约束漂移。"
+        ],
+        "evidence": "论文在统一 backbone 上报告了 text-to-image compositionality 的改进，并在视觉理解任务上进行评估。数据集、指标和 backbone 选择应结合论文实验表格解释。",
+        "limitations": "生成的 episode 可能复制初始模型的偏差和盲点。现有证据集中于给定 backbone 与任务，能否扩展到更广泛的多模态迁移仍需要验证。",
+        "positioning": "BiSe 属于统一多模态模型的 self-training 与 representation alignment 方法，核心特点是把自生成视觉 episode 同时作为生成和理解的反馈来源。",
+        "citation_ready": "Hao 等人提出 BiSe，将 flow-direction feedback 与 semantic replay 结合，通过双向自我改进扩展统一多模态模型在图像生成和视觉理解中的训练信号。"
+      }
+    },
+    {
+      "slug": "telephysica",
+      "short_title": "TelePhysica",
+      "title": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+      "citation_key": "shu2026telephysica",
+      "authors": [
+        "Ruiqi Shu",
+        "Xufeng Zhan",
+        "Yuanzhi Liang",
+        "Haibin Huang",
+        "Chi Zhang",
+        "Xuelong Li"
+      ],
+      "kind": "preprint",
+      "venue": "arXiv",
+      "publication_status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-13",
+      "arxiv_id": "2611.18078",
+      "arxiv_primary_class": "cs.CV",
+      "arxiv_posted": "2026-11-13",
+      "arxiv_updated": "2026-11-13",
+      "keywords": [
+        "physical AI",
+        "interactive 3D scenes",
+        "world models",
+        "physics simulation",
+        "video generation",
+        "embodied interaction",
+        "scene reconstruction",
+        "executable scene reconstruction",
+        "physical verification",
+        "trajectory-grounded video synthesis",
+        "rigid-body dynamics"
+      ],
+      "abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
+      "source": {
+        "label": "arXiv record",
+        "url": "https://arxiv.org/abs/2611.18078",
+        "version": "arXiv:2611.18078v1",
+        "method_locator": "Abstract; agentic reconstruction, two-stage verification, unified physics solver, and trajectory-conditioned diffusion",
+        "evidence_locator": "Abstract; 100-scene recovery benchmark and constitutive/trajectory ablations"
+      },
+      "source_checked": "2026-12-11",
+      "verification_status": "author-verified",
+      "author_verified_on": "2026-12-11",
+      "links": [
+        {
+          "label": "Project",
+          "url": "https://interactive4d.vercel.app/"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2611.18078"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2611.18078"
+        }
+      ],
+      "en": {
+        "summary": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+        "problem": "Direct image-to-video generation lacks persistent mechanical state and counterfactual force control. Single-pass scene reconstruction can also produce visually plausible but physically unstable or interpenetrating worlds.",
+        "contributions": [
+          "Uses a vision-language coding agent to create separable visual meshes and declarative physical models.",
+          "Verifies reconstructions through pixel-aligned silhouette critique and zero-force gravitational equilibrium.",
+          "Compiles rigid, articulated, cloth, and elastodynamic components into a solver whose trajectories condition video diffusion."
+        ],
+        "evidence": "The paper reports equilibrium-verified recovery on a 100-scene benchmark, constitutive ablations for deformable materials, and trajectory-conditioned video results under force reversals. Exact figures and definitions belong to the paper.",
+        "limitations": "Material parameters are initialized from priors, so a stable reconstruction is not automatically a physically identified world. Results depend on the benchmark, solver, verification thresholds, and trajectory-conditioning setup.",
+        "positioning": "TelePhysica connects inverse scene reconstruction, physical simulation, world modeling, and video generation through an explicit verification loop. It is a strong systems example of physical AI grounded by executable state.",
+        "citation_ready": "Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation."
+      },
+      "zh": {
+        "summary": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+        "problem": "普通图像或视频生成缺少持久的物理状态与可执行约束。即使重建结果视觉上合理，也可能无法产生符合接触、材质和运动规律的稳定未来。",
+        "contributions": [
+          "使用 vision-language coding agent 生成可执行的视觉场景描述和物理模型。",
+          "通过静态结构与动态轨迹验证，分别检查重建的几何一致性和动力学一致性。",
+          "将刚体、接触、材质和自动微分求解器纳入统一场景，再用轨迹条件视频 diffusion 生成结果。"
+        ],
+        "evidence": "论文在 100 个场景的物理验证设置中报告重建结果，并通过材质参数、接触和轨迹条件的消融分析视觉质量与动力学响应。",
+        "limitations": "实验规模、场景类型和验证程序仍由当前 benchmark 定义。真实环境中的遮挡、识别错误、未建模物理过程和长时轨迹误差需要进一步评估。",
+        "positioning": "TelePhysica 通过显式验证连接场景重建、物理模拟和视频生成，强调以可执行状态作为系统接口，而不是只以视觉相似度衡量未来。",
+        "citation_ready": "Shu 等人提出 TelePhysica，从图像重建并验证可执行物理场景，再以物理轨迹条件控制视频生成，从而支持状态一致的未来预测。"
       }
     }
   ]

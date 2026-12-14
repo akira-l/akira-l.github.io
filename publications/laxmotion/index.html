@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation — Paper Explainer | Yuanzhi Liang</title>
-  <meta name="description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.">
+  <title>LaxMotion: 3D human motion · relaxed supervision | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/laxmotion/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/laxmotion/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation — Paper Explainer | Yuanzhi Liang">
-  <meta property="og:description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.">
+  <meta property="og:title" content="LaxMotion: 3D human motion · relaxed supervision | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues.">
   <meta property="og:url" content="https://akira-l.github.io/publications/laxmotion/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation — Paper Explainer | Yuanzhi Liang">
-  <meta name="twitter:description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.">
+  <meta name="twitter:title" content="LaxMotion: 3D human motion · relaxed supervision | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation">
   <meta name="citation_author" content="Sheng Liu">
@@ -46,15 +46,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/laxmotion/#webpage",
+      "url": "https://akira-l.github.io/publications/laxmotion/",
+      "name": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
+      "description": "LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/publications/laxmotion/#explainer",
       "url": "https://akira-l.github.io/publications/laxmotion/",
       "headline": "Paper explainer: LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
       "description": "LaxMotion removes direct 3D pose supervision and instead learns 3D motion as a structurally consistent explanation of global trajectories and monocular 2D kinematic cues, supported by view, orientation, and stability regularization.",
+      "keywords": [
+        "3D human motion",
+        "relaxed supervision",
+        "motion generation",
+        "structural consistency",
+        "generalization"
+      ],
       "inLanguage": "en",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -88,6 +113,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -117,6 +144,11 @@
         "https://arxiv.org/pdf/2511.11368"
       ],
       "url": "https://arxiv.org/abs/2511.11368",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/laxmotion/#webpage",
+        "url": "https://akira-l.github.io/publications/laxmotion/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "European Conference on Computer Vision (ECCV 2026)"

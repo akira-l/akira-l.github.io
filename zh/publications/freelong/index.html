@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention 中文解读 | 梁远智</title>
+  <title>FreeLong | 论文解读 | 梁远智</title>
   <meta name="description" content="FreeLong 无需额外训练，在去噪过程中融合全局视频特征的低频部分与局部子序列特征的高频部分，使预训练短视频 diffusion model 同时兼顾长时全局一致性和局部时空细节。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/freelong/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention 中文解读 | 梁远智">
+  <meta property="og:title" content="FreeLong | 论文解读 | 梁远智">
   <meta property="og:description" content="FreeLong 无需额外训练，在去噪过程中融合全局视频特征的低频部分与局部子序列特征的高频部分，使预训练短视频 diffusion model 同时兼顾长时全局一致性和局部时空细节。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/freelong/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention 中文解读 | 梁远智">
+  <meta name="twitter:title" content="FreeLong | 论文解读 | 梁远智">
   <meta name="twitter:description" content="FreeLong 无需额外训练，在去噪过程中融合全局视频特征的低频部分与局部子序列特征的高频部分，使预训练短视频 diffusion model 同时兼顾长时全局一致性和局部时空细节。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
@@ -36,15 +36,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/freelong/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/freelong/",
+      "name": "FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention",
+      "description": "FreeLong 无需额外训练，在去噪过程中融合全局视频特征的低频部分与局部子序列特征的高频部分，使预训练短视频 diffusion model 同时兼顾长时全局一致性和局部时空细节。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/freelong/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/freelong/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/freelong/#explainer",
       "url": "https://akira-l.github.io/zh/publications/freelong/",
       "headline": "论文解读：FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention",
       "description": "FreeLong 无需额外训练，在去噪过程中融合全局视频特征的低频部分与局部子序列特征的高频部分，使预训练短视频 diffusion model 同时兼顾长时全局一致性和局部时空细节。",
+      "keywords": [
+        "long video generation",
+        "training-free",
+        "video diffusion",
+        "frequency decomposition",
+        "temporal attention"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -78,6 +103,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -120,6 +147,11 @@
         "https://proceedings.neurips.cc/paper_files/paper/2024/file/ed67dff7cb96e7e86c4d91c0d5db49bb-Paper-Conference.pdf"
       ],
       "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/freelong/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/freelong/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "Advances in Neural Information Processing Systems"

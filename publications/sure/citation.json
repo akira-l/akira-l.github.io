@@ -1,0 +1,51 @@
+{
+  "id": "li2027sure",
+  "type": "paper-conference",
+  "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+  "author": [
+    {
+      "given": "Rui",
+      "family": "Li"
+    },
+    {
+      "given": "Yuanzhi",
+      "family": "Liang"
+    },
+    {
+      "given": "Ke",
+      "family": "Hao"
+    },
+    {
+      "given": "Ziqiao",
+      "family": "Weng"
+    },
+    {
+      "given": "Haibin",
+      "family": "Huang"
+    },
+    {
+      "given": "Chi",
+      "family": "Zhang"
+    },
+    {
+      "given": "XueLong",
+      "family": "Li"
+    }
+  ],
+  "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+  "issued": {
+    "date-parts": [
+      [
+        2027
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2608.06125",
+  "abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+  "keyword": "diffusion post-training, latent reward model, uncertainty estimation, video generation, preference optimization, reward reliability, uncertainty-guided diffusion post-training, latent reward uncertainty",
+  "publisher": "AAAI",
+  "archive": "arXiv",
+  "archive_location": "2608.06125",
+  "genre": "Forthcoming conference paper",
+  "status": "forthcoming"
+}

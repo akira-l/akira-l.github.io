@@ -46,7 +46,12 @@
     "post-training",
     "alignment",
     "reinforcement learning",
-    "preference optimization"
+    "preference optimization",
+    "video diffusion",
+    "video diffusion post-training",
+    "reward modeling",
+    "GRPO",
+    "temporal consistency"
   ],
   "official_abstract": "Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.",
   "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
@@ -63,7 +68,7 @@
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {
-      "summary": "TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.",
+      "summary": "TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.",
       "problem": "A pretrained video generator is not automatically instruction-following, controllable, temporally robust, or deployment-ready. Video rollouts are expensive, errors compound over time, and heterogeneous feedback can be uncertain or weakly discriminative.",
       "contributions": [
         "Organizes supervised policy shaping, reward-driven RL, and preference refinement into one staged optimization stack.",
@@ -76,7 +81,7 @@
       "citation_ready": "Liang et al. present TeleBoost, a stability-constrained video-generation post-training framework that stages supervised policy shaping, reward-driven reinforcement learning, and preference refinement to improve fidelity, controllability, temporal coherence, and prompt adherence."
     },
     "zh-CN": {
-      "summary": "TeleBoost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven RL 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。",
+      "summary": "TeleBoost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。",
       "problem": "预训练视频模型并不会自动具备指令跟随、可控性、长时鲁棒性和部署能力；视频 rollout 成本高、错误随时间累积，异构反馈还可能不确定或区分度不足。",
       "contributions": [
         "把 supervised policy shaping、reward-driven RL 和 preference refinement 组织为统一的分阶段优化栈。",
@@ -122,6 +127,9 @@
         "zh-CN": "TeleBoost 将监督塑形、奖励驱动强化学习、偏好细化、诊断和系统约束放入统一的分阶段后训练管线。"
       }
     }
+  ],
+  "homepage_areas": [
+    "video-post-training-unified-multimodal"
   ],
   "citation": {
     "id": "liang2026teleboost",
@@ -201,7 +209,7 @@
     },
     "URL": "https://arxiv.org/abs/2602.07595",
     "abstract": "Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.",
-    "keyword": "video generation, post-training, alignment, reinforcement learning, preference optimization",
+    "keyword": "video generation, post-training, alignment, reinforcement learning, preference optimization, video diffusion, video diffusion post-training, reward modeling, GRPO, temporal consistency",
     "archive": "arXiv",
     "archive_location": "2602.07595",
     "genre": "Preprint"

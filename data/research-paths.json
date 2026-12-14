@@ -2,14 +2,14 @@
   "schema_version": 1,
   "hub": {
     "status": "published",
-    "published_on": "2026-08-04",
-    "drafted_on": "2026-08-04",
+    "published_on": "2026-12-14",
+    "drafted_on": "2026-12-11",
     "en": {
       "title": "Research",
-      "dek": "What information must an AI system represent to generalize beyond its training distribution, and how should new evidence update the system after pre-training?",
+      "dek": "How can visual systems model the physical world, generate coherent futures, and improve through reliable feedback?",
       "profile_paragraphs": [
-        "My research focuses on visual learning systems that generalize beyond fixed training distributions and continue to improve after pre-training. The work studies both the content of learned representations—discriminative visual features, semantic relationships, temporal dependencies, and scene state—and the evidence used to update them, including labels, preference data, reward estimates, and observed state transitions. This agenda spans visual recognition, video generation, world models, and visual post-training.",
-        "My long-term goal is to build agents that can predict the consequences of candidate actions, execute an action, compare predicted and observed state transitions, and use the discrepancy to improve their models or policies. I study this closed loop in digital environments, where interaction can be repeated and scaled, and in physical environments, where actions must satisfy geometric, dynamical, and safety constraints."
+        "My research lies at the intersection of computer vision, generative modeling, and physical AI. I study how visual and multimodal models learn representations of objects, scenes, motion, and interactions that remain consistent over time and support prediction. My current work spans world models, video diffusion, 3D scene reconstruction, human motion generation, virtual human synthesis, and multimodal representation learning, with emphasis on spatial structure, affordances, and action-conditioned dynamics. The goal is to move visual generation beyond appearance matching toward models that predict how the world changes.",
+        "I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from verified interaction."
       ],
       "intro": [
         "Modern visual models derive much of their breadth from scaling data, model capacity, and computation. This paradigm is powerful, but learning remains bounded by information collected before deployment. A model may generalize beyond individual examples, yet offline training does not specify what new evidence it should collect when its predictions fail. My research is motivated by this gap between offline generalization and continued adaptation. Across my work, the question develops in stages: whether representations generalize beyond training samples; whether they capture task-relevant relationships and temporal state; and whether a model can improve from imperfect reward or preference feedback after pre-training.",
@@ -26,14 +26,16 @@
       "adjacent_intro": "Earlier work on real-world deraining and fine-grained food recognition addresses dataset coverage, local visual evidence, joint supervision, and robustness. These projects inform my approach to visual learning, but they are not direct technical predecessors of the three current paths.",
       "closing": [
         "Research Notes provide the longer explanation for selected papers. They are linked from these paths only after article-by-article author approval; until then, the canonical publication records remain the public source for abstracts, bibliographic metadata, evidence summaries, and citation downloads."
-      ]
+      ],
+      "meta_title": "Research | Physical AI, World Models & Video Diffusion Post-Training | Yuanzhi Liang",
+      "meta_description": "Research on physical AI, world models, video diffusion post-training, visual preference optimization, reward modeling, process-level credit assignment, unified multimodal models."
     },
     "zh": {
       "title": "研究方向",
-      "dek": "AI 系统需要表示哪些信息，才能泛化到训练分布之外？完成预训练后，新的证据又应该怎样更新系统？",
+      "dek": "视觉系统如何建模物理世界、生成连贯的未来状态，并通过可靠反馈持续改进？",
       "profile_paragraphs": [
-        "我的研究关注能够泛化到固定训练分布之外、并在预训练后继续改进的视觉学习系统。具体工作既研究表示所包含的内容，包括可判别视觉特征、语义关系、时序依赖和场景状态，也研究模型更新所依据的证据，包括标签、偏好数据、奖励估计和观测到的状态转移。这一研究范围涵盖视觉识别、视频生成、世界模型和视觉后训练。",
-        "我的长期目标是构建能够预测候选行动的后果、执行行动、比较预测与实际状态转移，并利用二者差异改进模型或策略的智能体。我同时在数字环境和物理环境中研究这一闭环：前者便于重复和扩展交互，后者则要求行动满足几何、动力学和安全约束。"
+        "我的研究位于计算机视觉、生成建模与物理智能的交叉领域，关注视觉与多模态模型如何学习关于物体、场景、动作和交互的表示，使其在时间上保持一致并支持预测。当前研究涵盖世界模型、视频扩散、三维场景重建、人体动作生成、虚拟人合成与多模态表示学习，重点关注空间结构、可供性和行动条件动力学。目标是推动视觉生成从外观匹配走向能够预测世界变化的模型。",
+        "我也研究如何利用偏好、奖励和交互反馈改进这些模型，涉及视觉偏好优化、奖励建模、过程级信用分配，以及时间一致性、物理有效性和任务结果评价。这些问题构成一个闭环：估计状态、预测后果、在约束下行动、评价结果，并更新模型。长期目标是构建能够从经过验证的交互中学习的可靠多模态智能体。"
       ],
       "intro": [
         "现代视觉模型的能力广度在很大程度上来自对数据、模型容量与计算规模的扩展。这一路线十分有效，但学习过程仍受部署前已收集信息的约束。模型可以泛化到单个训练样本之外，但离线训练本身并没有规定：当预测失败时，系统应当获取什么新证据。我的研究关注的正是离线数据上的泛化与持续适应之间的缺口。这个问题在我的工作中逐步展开：表示能否泛化到训练样本之外；表示能否进一步包含与任务相关的关系和时序状态；以及模型能否在预训练后利用不完美的奖励或偏好反馈继续改进。",
@@ -50,12 +52,17 @@
       "adjacent_intro": "早期的真实场景去雨与细粒度食物识别工作分别涉及数据覆盖、局部视觉证据、联合监督和鲁棒性。这些经验影响了我处理视觉学习问题的方式，但它们不是当前三条路径的直接技术前身。",
       "closing": [
         "Research Notes 为部分论文提供更长的英文解读。只有在逐篇完成作者审阅后，路径页才会公开显示对应入口；在此之前，规范的论文记录仍是查阅摘要、书目信息、证据概述和引用下载的公开来源。"
-      ]
+      ],
+      "meta_title": "研究方向 | 物理智能、世界模型与视频扩散后训练 | 梁远智",
+      "meta_description": "梁远智围绕物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、过程级信用分配与统一多模态模型开展研究。"
     },
     "arc": [
       {
         "key": "perceive",
-        "paper_slugs": ["elp", "mhem"],
+        "paper_slugs": [
+          "elp",
+          "mhem"
+        ],
         "en": {
           "heading": "Learn representations that generalize beyond the training set",
           "text": "Generalization depends on the learned representation, not only on training accuracy. ELP uses an episodically reinitialized linear probe to monitor feature discriminability and regularizes its disagreement with the main classifier. MHEM limits the influence of extremely hard examples that may otherwise be memorized. ELP acts on representation quality; MHEM reweights examples. Both ask whether optimization yields features effective on unseen data."
@@ -67,7 +74,12 @@
       },
       {
         "key": "understand",
-        "paper_slugs": ["vrr-vg", "seeg", "icocap", "uni-inter"],
+        "paper_slugs": [
+          "vrr-vg",
+          "seeg",
+          "icocap",
+          "uni-inter"
+        ],
         "en": {
           "heading": "Represent task-relevant semantics and relationships",
           "text": "Category labels do not fully specify the semantics required by relationship recognition, gesture generation, compositional captioning, or interaction synthesis. VrR-VG separates visually grounded relationships from object and geometric priors; SEEG aligns gesture with speech semantics; IcoCap preserves compound concepts under augmentation; and Uni-Inter encodes humans, objects, and scenes in a shared semantic occupancy volume. Each aligns supervision with task-relevant semantics rather than dataset correlations alone."
@@ -79,7 +91,11 @@
       },
       {
         "key": "model-worlds",
-        "paper_slugs": ["vast", "freelong", "teleworld"],
+        "paper_slugs": [
+          "vast",
+          "freelong",
+          "teleworld"
+        ],
         "en": {
           "heading": "Model scene dynamics and persistent state",
           "text": "Video requires modeling how a scene evolves, not only how individual frames appear. VAST introduces pose and layout conditions for controllable synthesis, FreeLong extends the temporal range of short-video diffusion models, and TeleWorld connects generated observations to dynamic 4D reconstruction and persistent memory. Together, they study three complementary requirements for long-horizon video generation and world modeling: controllability, temporal consistency, and persistent scene state."
@@ -91,7 +107,14 @@
       },
       {
         "key": "explore",
-        "paper_slugs": ["vipo", "bpgo", "taros", "otca", "rats", "teleboost"],
+        "paper_slugs": [
+          "vipo",
+          "bpgo",
+          "taros",
+          "otca",
+          "rats",
+          "teleboost"
+        ],
         "en": {
           "heading": "Improve generative models with reliable feedback",
           "text": "Visual post-training augments dataset-based pre-training with generated samples or denoising trajectories evaluated by reward or preference models. The central problems are reward reliability and credit assignment. ViPO localizes the update to spatial or spatiotemporal regions; BPGO downweights uncertain comparisons; TaRoS adapts multiple rewards; and OTCA assigns credit across denoising timesteps and objectives. RATS combines preference feedback with few-step distillation, while TeleBoost integrates multiple training stages. These methods remain within predefined prompt and reward distributions; interaction with an external environment is a separate research setting."
@@ -105,7 +128,9 @@
     "horizon": [
       {
         "key": "digital-agents",
-        "paper_slugs": ["anteval"],
+        "paper_slugs": [
+          "anteval"
+        ],
         "en": {
           "heading": "Digital environments: persistent agents that learn over time",
           "text": "AntEval evaluates information exchange and intention expression during multi-agent collaboration, not only final task success. My earlier Tachikuma project motivates a broader interest in persistent digital agents that retain experience, use tools, revise plans, and adapt across tasks. Open problems include long-term memory, exploration, curriculum generation, continual learning, and process-aware evaluation under distribution shift."
@@ -117,7 +142,12 @@
       },
       {
         "key": "physical-agents",
-        "paper_slugs": ["maal", "intersyn", "uni-inter", "embodied-brains"],
+        "paper_slugs": [
+          "maal",
+          "intersyn",
+          "uni-inter",
+          "embodied-brains"
+        ],
         "en": {
           "heading": "Physical environments: learning from real-world consequences",
           "text": "Physical agents must estimate feasible actions, coordinate with people and objects, and execute under geometric and dynamic constraints. MAAL studies action-conditioned affordance, InterSyn studies multi-person coordination, and Uni-Inter represents several interaction settings. The Embodied Brains roadmap connects these models with state estimation, tools and controllers, execution, and verification. The longer-term question is how observed state transitions can become reusable training experience."
@@ -131,7 +161,9 @@
     "methodology": [
       {
         "key": "evidence-not-shortcuts",
-        "paper_slugs": ["vrr-vg"],
+        "paper_slugs": [
+          "vrr-vg"
+        ],
         "en": {
           "heading": "Evidence, not shortcuts",
           "text": "VrR-VG asks whether a relationship model is using image evidence or predicting from object labels and geometry. The no-image diagnostic turns shortcut detection into part of dataset construction rather than treating benchmark accuracy as sufficient proof of visual reasoning."
@@ -143,7 +175,10 @@
       },
       {
         "key": "representation-not-confidence",
-        "paper_slugs": ["elp", "mhem"],
+        "paper_slugs": [
+          "elp",
+          "mhem"
+        ],
         "en": {
           "heading": "Generalization, not confidence or difficulty alone",
           "text": "ELP compares the main classifier with an episodically reinitialized linear probe trained on detached features, separating accumulated classifier confidence from current feature discriminability. MHEM limits the influence of extremely hard training examples that may otherwise be memorized rather than generalized."
@@ -155,7 +190,9 @@
       },
       {
         "key": "supervision-follows-input",
-        "paper_slugs": ["icocap"],
+        "paper_slugs": [
+          "icocap"
+        ],
         "en": {
           "heading": "Supervision must follow the changed input",
           "text": "IcoCap couples image–video compounding with visual-semantic guided captioning. Once visual content changes, the original caption may no longer describe the input accurately; data augmentation and target construction therefore have to be specified jointly."
@@ -167,7 +204,9 @@
       },
       {
         "key": "process-not-outcome",
-        "paper_slugs": ["anteval"],
+        "paper_slugs": [
+          "anteval"
+        ],
         "en": {
           "heading": "Process, not outcome alone",
           "text": "AntEval evaluates task completion separately from information exchange and intention expression. Multi-agent systems can complete a task while exchanging little task-relevant information, so the interaction process must be evaluated in addition to the final outcome."
@@ -179,7 +218,13 @@
       },
       {
         "key": "usable-feedback",
-        "paper_slugs": ["vipo", "bpgo", "taros", "otca", "teleboost"],
+        "paper_slugs": [
+          "vipo",
+          "bpgo",
+          "taros",
+          "otca",
+          "teleboost"
+        ],
         "en": {
           "heading": "Usable feedback, not one final score",
           "text": "The recent visual post-training work studies different limitations of sample-level scalar rewards. ViPO distributes the update over spatial or spatiotemporal regions, BPGO weights comparisons by reward confidence, TaRoS adapts multiple reward components during training, and OTCA assigns credit over denoising steps and objectives. TeleBoost integrates several such signals into a staged pipeline with diagnostics."
@@ -201,14 +246,76 @@
         "en": "This project uses regional attention, joint food-ingredient prediction, and imbalance-aware loss design. Its concern with local semantic evidence and supervision remains relevant, while the application and evaluation stay specific to fine-grained food recognition.",
         "zh": "该项目通过区域注意力、食物—食材联合预测和不平衡感知损失学习局部语义证据。其监督设计经验仍有参考价值，但应用与评估范围明确属于细粒度食物识别。"
       }
-    ]
+    ],
+    "homepage": {
+      "en": {
+        "title": "Selected Research",
+        "dek": "Two connected lines of work study how visual systems represent physical state and how generative models improve through reliable feedback.",
+        "all_label": "View all publications",
+        "scholar_label": "Google Scholar",
+        "areas": [
+          {
+            "key": "physical-ai-world-models",
+            "title": "Physical AI, World Models & Embodied Interaction",
+            "dek": "From executable physical scenes and neural simulators to action-conditioned world models and human–object–scene motion, these papers study how visual systems represent state, dynamics, affordances, and interaction.",
+            "paper_slugs": [
+              "telephysica",
+              "motioncore",
+              "uni-inter",
+              "teleworld"
+            ]
+          },
+          {
+            "key": "video-post-training-unified-multimodal",
+            "title": "Video Diffusion Post-Training & Unified Multimodal Models",
+            "dek": "These papers study how video and multimodal generators can follow visual attributes, use preference feedback, and refine both generation and understanding without treating a proxy score as the capability itself.",
+            "paper_slugs": [
+              "teleboost",
+              "vipo",
+              "genta",
+              "bise"
+            ]
+          }
+        ]
+      },
+      "zh": {
+        "title": "代表性研究",
+        "dek": "两条相互连接的研究主线分别研究视觉系统如何表示物理状态，以及生成模型如何通过可靠反馈持续改进。",
+        "all_label": "查看全部论文",
+        "scholar_label": "Google Scholar",
+        "areas": [
+          {
+            "key": "physical-ai-world-models",
+            "title": "物理智能、世界模型与具身交互",
+            "dek": "从可执行的物理场景、神经模拟器到以行动为条件的世界模型与人–物–场景动作，这些工作研究视觉系统如何表示状态、动力学、可供性与交互。",
+            "paper_slugs": [
+              "telephysica",
+              "motioncore",
+              "uni-inter",
+              "teleworld"
+            ]
+          },
+          {
+            "key": "video-post-training-unified-multimodal",
+            "title": "视频扩散后训练与统一多模态模型",
+            "dek": "这些工作研究视频和多模态生成器如何遵循视觉属性、利用偏好反馈，并同时改进生成与理解，而不把代理分数等同于真实能力。",
+            "paper_slugs": [
+              "teleboost",
+              "vipo",
+              "genta",
+              "bise"
+            ]
+          }
+        ]
+      }
+    }
   },
   "paths": [
     {
       "slug": "video-generation-world-models",
       "order": 1,
       "status": "published",
-      "published_on": "2026-08-04",
+      "published_on": "2026-12-14",
       "drafted_on": "2026-08-04",
       "members": [
         {
@@ -273,12 +380,33 @@
           "stage_key": "from-model-to-system",
           "en_relation": "The Embodied Brains roadmap places predictive world and action models inside a larger stack of shared contracts, physical harnesses, verification, and closed-loop learning.",
           "zh_relation": "Embodied Brains 路线图将预测式世界与动作模型放入由共享契约、物理执行层、验证和闭环学习组成的更大系统。"
+        },
+        {
+          "paper_slug": "motioncore",
+          "role": "core",
+          "stage_key": "control-and-horizon",
+          "en_relation": "MotionCore separates latent physical state evolution from appearance synthesis, giving video generation a neural simulator for rigid-body dynamics and trajectory control.",
+          "zh_relation": "MotionCore 将 latent physical state evolution 与外观合成分开，为视频生成提供面向刚体动力学和轨迹控制的神经模拟器。"
+        },
+        {
+          "paper_slug": "telephysica",
+          "role": "core",
+          "stage_key": "from-model-to-system",
+          "en_relation": "TelePhysica reconstructs and verifies executable physical scenes, then uses simulated trajectories to condition video diffusion under interventions and counterfactual forces.",
+          "zh_relation": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹在干预与反事实力作用下条件化视频 diffusion。"
+        },
+        {
+          "paper_slug": "counterfactual-velocity-steering",
+          "role": "bridge",
+          "stage_key": "from-model-to-system",
+          "en_relation": "Counterfactual Velocity Steering studies how a world action model should correct flow-based actions without removing shared transport that remains useful for execution.",
+          "zh_relation": "Counterfactual Velocity Steering 研究 world action model 如何修正 flow-based action，同时保留对执行仍有用的共享 transport。"
         }
       ],
       "en": {
         "title": "Video Generation and World Models",
         "short_title": "Video and world models",
-        "dek": "Studying the requirements that connect video generation to world modeling: spatial control, long-range temporal consistency, persistent state, and action-conditioned prediction.",
+        "dek": "How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.",
         "question": "What separates a video generator that produces plausible clips from a world model that maintains state and predicts future observations consistently?",
         "thesis": "Video generation provides a concrete test of temporal modeling, but visual realism alone does not establish a world model. A model intended for prediction or planning must also maintain state across time, represent how actions affect state transitions, and express uncertainty when future observations are not determined.",
         "intro": [
@@ -338,7 +466,7 @@
       "zh": {
         "title": "视频生成与世界模型",
         "short_title": "视频与世界模型",
-        "dek": "研究视频生成走向世界模型所需的条件：空间控制、长时时间一致性、持久状态与以行动为条件的预测。",
+        "dek": "研究视频生成如何通过空间控制、神经模拟器、刚体动力学、持久状态、世界动作模型和行动条件预测走向物理智能世界模型。",
         "question": "能够生成合理视频片段的模型，与能够维护状态并稳定预测未来观测的世界模型之间，还缺少哪些能力？",
         "thesis": "视频生成为时序建模提供了具体试验，但视觉真实感本身不能证明模型已经形成世界模型。用于预测或规划的模型还需要跨时间维护状态，表示行动怎样影响状态转移，并在未来观测不确定时表达不确定性。",
         "intro": [
@@ -400,7 +528,7 @@
       "slug": "trustworthy-visual-post-training",
       "order": 2,
       "status": "published",
-      "published_on": "2026-08-04",
+      "published_on": "2026-12-14",
       "drafted_on": "2026-08-04",
       "members": [
         {
@@ -472,12 +600,33 @@
           "stage_key": "from-method-to-system",
           "en_relation": "TeleBoost places supervised shaping, reward-driven reinforcement learning, preference refinement, diagnostics, and systems constraints in one staged post-training pipeline.",
           "zh_relation": "TeleBoost 将监督塑形、奖励驱动强化学习、偏好细化、诊断和系统约束放入统一的分阶段后训练管线。"
+        },
+        {
+          "paper_slug": "sure",
+          "role": "core",
+          "stage_key": "structure-and-trust",
+          "en_relation": "SURE estimates latent reward uncertainty and uses it to weight local denoising feedback, making reward reliability explicit in diffusion post-training.",
+          "zh_relation": "SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。"
+        },
+        {
+          "paper_slug": "genta",
+          "role": "core",
+          "stage_key": "frame-the-objective",
+          "en_relation": "GenTA aligns reward modeling with the generator distribution and bounds optimization around positive targets, reducing the risk of optimizing a visual proxy beyond its useful range.",
+          "zh_relation": "GenTA 让奖励建模贴近生成器分布，并围绕正例目标设置有界优化，降低视觉代理在有效范围之外被过度优化的风险。"
+        },
+        {
+          "paper_slug": "bise",
+          "role": "bridge",
+          "stage_key": "from-method-to-system",
+          "en_relation": "BiSe uses self-generated visual episodes to refine generation and understanding together, extending post-training feedback beyond a single output pathway.",
+          "zh_relation": "BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。"
         }
       ],
       "en": {
         "title": "Trustworthy Visual Generation Post-Training",
         "short_title": "Trustworthy visual post-training",
-        "dek": "Studying how reward validity, uncertainty, and credit assignment determine the reliability of post-training for visual generative models.",
+        "dek": "Studying how reward validity, uncertainty, visual preference optimization, reward modeling, and process-level credit assignment shape reliable video diffusion post-training.",
         "question": "How should a visual generative model be updated when the available reward is incomplete, uncertain, or too coarse to identify which parts of the generation process should change?",
         "thesis": "Visual post-training can optimize perceptual quality, semantic alignment, motion, and preference objectives that are not fully specified by pre-training losses. Its reliability depends on three questions: whether the reward measures the intended property, how uncertainty in that reward affects the update, and how credit is assigned across samples, regions, timesteps, and objectives.",
         "intro": [
@@ -537,7 +686,7 @@
       "zh": {
         "title": "可信视觉生成后训练",
         "short_title": "可信视觉后训练",
-        "dek": "研究奖励有效性、不确定性与信用分配怎样决定视觉生成模型后训练的可靠性。",
+        "dek": "研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。",
         "question": "当奖励不完整、不确定，或粒度过粗而无法指出生成过程中的哪些部分需要改变时，应该怎样更新视觉生成模型？",
         "thesis": "视觉后训练能够直接优化预训练损失没有完整表达的画面质量、语义对齐、运动和偏好目标。它是否可靠取决于三个问题：奖励是否测量了预期属性，奖励不确定性怎样影响更新，以及信用怎样分配到样本、区域、时间步和不同目标。",
         "intro": [

@@ -1,6 +1,1001 @@
 [
   {
     "schema_version": 1,
+    "slug": "sure",
+    "canonical_url": "https://akira-l.github.io/publications/sure/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/sure/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/sure/"
+    },
+    "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+    "short_title": "SURE",
+    "authors": [
+      "Rui Li",
+      "Yuanzhi Liang",
+      "Ke Hao",
+      "Ziqiao Weng",
+      "Haibin Huang",
+      "Chi Zhang",
+      "XueLong Li"
+    ],
+    "publication": {
+      "kind": "conference",
+      "venue": "AAAI 2027 (accepted)",
+      "citation_container_title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+      "status": "forthcoming",
+      "year": 2027,
+      "publication_date": "2027",
+      "publisher": "AAAI"
+    },
+    "identifiers": {
+      "arxiv": "2608.06125",
+      "arxiv_primary_class": "cs.CV"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-08-06",
+      "last_revised": "2026-08-06"
+    },
+    "keywords": [
+      "diffusion post-training",
+      "latent reward model",
+      "uncertainty estimation",
+      "video generation",
+      "preference optimization",
+      "reward reliability",
+      "uncertainty-guided diffusion post-training",
+      "latent reward uncertainty"
+    ],
+    "official_abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2608.06125",
+      "version": "arXiv:2608.06125v1",
+      "method_locator": "Abstract; SURE-LRM and SURE-REFL method sections",
+      "evidence_locator": "Abstract; preference-prediction, stability, and VBench experiments"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "bibliographic_note": "The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "SURE models latent rewards as distributions and uses uncertainty to weight dense feedback along denoising transitions in image and video diffusion post-training.",
+        "problem": "Scalar latent rewards do not tell a generator which evaluations are reliable. Optimizing uncertain feedback can push the model toward reward hacking or unstable updates even when the reward model is efficient.",
+        "contributions": [
+          "Introduces SURE-LRM, which predicts a Gaussian utility and uncertainty for each noisy latent.",
+          "Uses SURE-REFL to convert detached uncertainty into local reliability weights along the denoising trajectory.",
+          "Keeps reward evaluation and post-training in latent space without pixel decoding or the full denoising graph."
+        ],
+        "evidence": "The paper reports stronger preference prediction, improved optimization stability, and leading evaluated VBench scores. Exact baselines, metrics, and model settings belong to the current paper tables.",
+        "limitations": "The method depends on the reward distribution learned by SURE-LRM and the selected transition schedule. Uncertainty can indicate model ambiguity without proving that a reward is semantically correct or free from bias.",
+        "positioning": "SURE is a reliability-aware latent reward and credit-assignment contribution for diffusion post-training. It complements spatial, temporal, and objective-aware methods by estimating how strongly each feedback signal should influence an update.",
+        "citation_ready": "Li et al. propose SURE, a latent-space diffusion post-training framework that learns reward distributions and uses uncertainty-guided feedback to weight local denoising updates for image and video generation."
+      },
+      "zh-CN": {
+        "summary": "SURE 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。",
+        "problem": "标量 latent reward 无法说明哪些评价更可靠。直接优化不确定的反馈可能把模型推向 reward hacking 或不稳定更新，即使奖励模型本身计算高效。",
+        "contributions": [
+          "提出 SURE-LRM，为每个 noisy latent 预测 Gaussian utility 及其不确定性。",
+          "提出 SURE-REFL，把 detached uncertainty 转换为去噪轨迹上的局部 reliability weight。",
+          "在 latent space 中完成奖励评估与后训练，避免像素解码和完整 denoising graph。"
+        ],
+        "evidence": "论文报告了更强的 preference prediction、更稳定的优化，以及在所评估 VBench 指标上的领先结果。具体基线、指标和模型设置应以论文表格为准。",
+        "limitations": "方法依赖 SURE-LRM 学到的奖励分布和选定的 transition schedule。不确定性可以反映模型的模糊程度，但不能证明奖励在语义上正确或没有偏差。",
+        "positioning": "SURE 是面向可靠性的 latent reward 与 credit assignment 方法。它可以与空间、时间和目标感知方法结合，但不能替代对奖励语义有效性的验证。",
+        "citation_ready": "Li 等人提出 SURE，通过学习奖励分布并使用不确定性引导的反馈，为图像和视频生成的局部去噪更新提供 latent-space 后训练信号。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "trustworthy-visual-post-training",
+        "role": "core",
+        "urls": {
+          "en": "https://akira-l.github.io/research/trustworthy-visual-post-training/",
+          "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
+        },
+        "names": {
+          "en": "Trustworthy Visual Generation Post-Training",
+          "zh-CN": "可信视觉生成后训练"
+        },
+        "relationship": {
+          "en": "SURE estimates latent reward uncertainty and uses it to weight local denoising feedback, making reward reliability explicit in diffusion post-training.",
+          "zh-CN": "SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。"
+        }
+      }
+    ],
+    "citation": {
+      "id": "li2027sure",
+      "type": "paper-conference",
+      "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+      "author": [
+        {
+          "given": "Rui",
+          "family": "Li"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Ke",
+          "family": "Hao"
+        },
+        {
+          "given": "Ziqiao",
+          "family": "Weng"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang"
+        },
+        {
+          "given": "XueLong",
+          "family": "Li"
+        }
+      ],
+      "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+      "issued": {
+        "date-parts": [
+          [
+            2027
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2608.06125",
+      "abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+      "keyword": "diffusion post-training, latent reward model, uncertainty estimation, video generation, preference optimization, reward reliability, uncertainty-guided diffusion post-training, latent reward uncertainty",
+      "publisher": "AAAI",
+      "archive": "arXiv",
+      "archive_location": "2608.06125",
+      "genre": "Forthcoming conference paper",
+      "status": "forthcoming"
+    },
+    "resources": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2608.06125"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2608.06125"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "slug": "counterfactual-velocity-steering",
+    "canonical_url": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"
+    },
+    "title": "Counterfactual Velocity Steering for World Action Models",
+    "short_title": "Counterfactual Velocity Steering",
+    "authors": [
+      "Xufeng Zhan",
+      "Yuanzhi Liang",
+      "Ye Lu",
+      "Haibin Huang",
+      "Chi Zhang",
+      "Xuelong Li"
+    ],
+    "publication": {
+      "kind": "preprint",
+      "venue": "arXiv",
+      "citation_container_title": "arXiv",
+      "status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-23"
+    },
+    "identifiers": {
+      "arxiv": "2611.30204",
+      "arxiv_primary_class": "cs.RO"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-11-23",
+      "last_revised": "2026-11-23"
+    },
+    "keywords": [
+      "world action models",
+      "robot learning",
+      "flow-based policy",
+      "counterfactual control",
+      "action debiasing",
+      "RoboTwin",
+      "world action model",
+      "counterfactual velocity correction",
+      "geometry-calibrated action debiasing",
+      "RoboTwin 2.0"
+    ],
+    "official_abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2611.30204",
+      "version": "arXiv:2611.30204v1",
+      "method_locator": "Abstract; same-state diagnostic, shrinkage analysis, and geometry-calibrated action debiasing",
+      "evidence_locator": "Abstract; Fast-WAM and RoboTwin 2.0 experiments"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "Counterfactual Velocity Steering diagnoses shared transport in flow-based world action models and applies geometry-calibrated correction to task-irrelevant action velocity.",
+        "problem": "Subtracting a task-agnostic velocity from a task-conditioned action can remove useful shared motion because reference states contain transport components in addition to harmful bias.",
+        "contributions": [
+          "Introduces a same-state diagnostic and shrinkage analysis for reference-signal quality.",
+          "Uses orthogonal action debiasing rather than aggressive full-vector subtraction.",
+          "Predicts a small task-dependent correction scale from instruction geometry and evaluates it on RoboTwin tasks."
+        ],
+        "evidence": "The paper reports controlled Fast-WAM and RoboTwin results, including cases where instruction corruption and dynamic visual corruption behave differently. Reported percentages and sweeps are tied to the stated tasks and runs.",
+        "limitations": "The gains are non-monotonic and some differences remain within run-to-run variation. The method targets flow-based action policies and depends on state matching, reference quality, and geometry estimates.",
+        "positioning": "This work is a diagnostic and correction study for world action models. Its central lesson is that counterfactual references must be separated into shared transport and task-relevant bias before steering.",
+        "citation_ready": "Zhan et al. study counterfactual velocity correction in world action models and propose geometry-calibrated orthogonal debiasing that preserves shared transport while reducing task-irrelevant components."
+      },
+      "zh-CN": {
+        "summary": "Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。",
+        "problem": "直接从 task-conditioned action 中减去 task-agnostic velocity，可能同时移除有用的物体运动。若参考状态与指令几何关系不匹配，transport 分量的估计就会产生偏差。",
+        "contributions": [
+          "通过 same-state diagnostic 和 shrinkage analysis 分析 reference signal 的偏差来源。",
+          "使用反事实去偏控制非目标动作的校正强度。",
+          "利用 instruction geometry 预测收缩系数，并在 RoboTwin 任务中评估。"
+        ],
+        "evidence": "论文在 Fast-WAM 和 RoboTwin 2.0 上进行受控实验，分别检验 instruction corruption 与 dynamic visual corruption 的影响，并通过比例和 sweep 实验研究修正强度。",
+        "limitations": "方法假设非任务速度可以从动作表示中估计，适用范围受 flow-based action policy、状态匹配、参考构造和几何估计质量限制。",
+        "positioning": "这项工作从 world action model 的共享动力学观点分析动作偏差，目标是抑制 transport 中与任务无关的方向，而不是把所有动作误差归因于同一种噪声。",
+        "citation_ready": "Zhan 等人研究 world action model 中的 counterfactual velocity correction，通过几何校准的收缩控制动作去偏，同时保留与任务相关的 transport。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "video-generation-world-models",
+        "role": "bridge",
+        "urls": {
+          "en": "https://akira-l.github.io/research/video-generation-world-models/",
+          "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+        },
+        "names": {
+          "en": "Video Generation and World Models",
+          "zh-CN": "视频生成与世界模型"
+        },
+        "relationship": {
+          "en": "Counterfactual Velocity Steering studies how a world action model should correct flow-based actions without removing shared transport that remains useful for execution.",
+          "zh-CN": "Counterfactual Velocity Steering 研究 world action model 如何修正 flow-based action，同时保留对执行仍有用的共享 transport。"
+        }
+      }
+    ],
+    "citation": {
+      "id": "zhan2026counterfactualvelocity",
+      "type": "article",
+      "title": "Counterfactual Velocity Steering for World Action Models",
+      "author": [
+        {
+          "given": "Xufeng",
+          "family": "Zhan"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Ye",
+          "family": "Lu"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang"
+        },
+        {
+          "given": "Xuelong",
+          "family": "Li"
+        }
+      ],
+      "container-title": "arXiv",
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            23
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2611.30204",
+      "abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+      "keyword": "world action models, robot learning, flow-based policy, counterfactual control, action debiasing, RoboTwin, world action model, counterfactual velocity correction, geometry-calibrated action debiasing, RoboTwin 2.0",
+      "archive": "arXiv",
+      "archive_location": "2611.30204",
+      "genre": "Preprint"
+    },
+    "resources": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2611.30204"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2611.30204"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "slug": "telephysica",
+    "canonical_url": "https://akira-l.github.io/publications/telephysica/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/telephysica/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/telephysica/"
+    },
+    "title": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+    "short_title": "TelePhysica",
+    "authors": [
+      "Ruiqi Shu",
+      "Xufeng Zhan",
+      "Yuanzhi Liang",
+      "Haibin Huang",
+      "Chi Zhang",
+      "Xuelong Li"
+    ],
+    "publication": {
+      "kind": "preprint",
+      "venue": "arXiv",
+      "citation_container_title": "arXiv",
+      "status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-13"
+    },
+    "identifiers": {
+      "arxiv": "2611.18078",
+      "arxiv_primary_class": "cs.CV"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-11-13",
+      "last_revised": "2026-11-13"
+    },
+    "keywords": [
+      "physical AI",
+      "interactive 3D scenes",
+      "world models",
+      "physics simulation",
+      "video generation",
+      "embodied interaction",
+      "scene reconstruction",
+      "executable scene reconstruction",
+      "physical verification",
+      "trajectory-grounded video synthesis",
+      "rigid-body dynamics"
+    ],
+    "official_abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2611.18078",
+      "version": "arXiv:2611.18078v1",
+      "method_locator": "Abstract; agentic reconstruction, two-stage verification, unified physics solver, and trajectory-conditioned diffusion",
+      "evidence_locator": "Abstract; 100-scene recovery benchmark and constitutive/trajectory ablations"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+        "problem": "Direct image-to-video generation lacks persistent mechanical state and counterfactual force control. Single-pass scene reconstruction can also produce visually plausible but physically unstable or interpenetrating worlds.",
+        "contributions": [
+          "Uses a vision-language coding agent to create separable visual meshes and declarative physical models.",
+          "Verifies reconstructions through pixel-aligned silhouette critique and zero-force gravitational equilibrium.",
+          "Compiles rigid, articulated, cloth, and elastodynamic components into a solver whose trajectories condition video diffusion."
+        ],
+        "evidence": "The paper reports equilibrium-verified recovery on a 100-scene benchmark, constitutive ablations for deformable materials, and trajectory-conditioned video results under force reversals. Exact figures and definitions belong to the paper.",
+        "limitations": "Material parameters are initialized from priors, so a stable reconstruction is not automatically a physically identified world. Results depend on the benchmark, solver, verification thresholds, and trajectory-conditioning setup.",
+        "positioning": "TelePhysica connects inverse scene reconstruction, physical simulation, world modeling, and video generation through an explicit verification loop. It is a strong systems example of physical AI grounded by executable state.",
+        "citation_ready": "Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation."
+      },
+      "zh-CN": {
+        "summary": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+        "problem": "普通图像或视频生成缺少持久的物理状态与可执行约束。即使重建结果视觉上合理，也可能无法产生符合接触、材质和运动规律的稳定未来。",
+        "contributions": [
+          "使用 vision-language coding agent 生成可执行的视觉场景描述和物理模型。",
+          "通过静态结构与动态轨迹验证，分别检查重建的几何一致性和动力学一致性。",
+          "将刚体、接触、材质和自动微分求解器纳入统一场景，再用轨迹条件视频 diffusion 生成结果。"
+        ],
+        "evidence": "论文在 100 个场景的物理验证设置中报告重建结果，并通过材质参数、接触和轨迹条件的消融分析视觉质量与动力学响应。",
+        "limitations": "实验规模、场景类型和验证程序仍由当前 benchmark 定义。真实环境中的遮挡、识别错误、未建模物理过程和长时轨迹误差需要进一步评估。",
+        "positioning": "TelePhysica 通过显式验证连接场景重建、物理模拟和视频生成，强调以可执行状态作为系统接口，而不是只以视觉相似度衡量未来。",
+        "citation_ready": "Shu 等人提出 TelePhysica，从图像重建并验证可执行物理场景，再以物理轨迹条件控制视频生成，从而支持状态一致的未来预测。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "video-generation-world-models",
+        "role": "core",
+        "urls": {
+          "en": "https://akira-l.github.io/research/video-generation-world-models/",
+          "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+        },
+        "names": {
+          "en": "Video Generation and World Models",
+          "zh-CN": "视频生成与世界模型"
+        },
+        "relationship": {
+          "en": "TelePhysica reconstructs and verifies executable physical scenes, then uses simulated trajectories to condition video diffusion under interventions and counterfactual forces.",
+          "zh-CN": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹在干预与反事实力作用下条件化视频 diffusion。"
+        }
+      }
+    ],
+    "homepage_areas": [
+      "physical-ai-world-models"
+    ],
+    "citation": {
+      "id": "shu2026telephysica",
+      "type": "article",
+      "title": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+      "author": [
+        {
+          "given": "Ruiqi",
+          "family": "Shu"
+        },
+        {
+          "given": "Xufeng",
+          "family": "Zhan"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang"
+        },
+        {
+          "given": "Xuelong",
+          "family": "Li"
+        }
+      ],
+      "container-title": "arXiv",
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            13
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2611.18078",
+      "abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
+      "keyword": "physical AI, interactive 3D scenes, world models, physics simulation, video generation, embodied interaction, scene reconstruction, executable scene reconstruction, physical verification, trajectory-grounded video synthesis, rigid-body dynamics",
+      "archive": "arXiv",
+      "archive_location": "2611.18078",
+      "genre": "Preprint"
+    },
+    "resources": [
+      {
+        "label": "Project",
+        "url": "https://interactive4d.vercel.app/"
+      },
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2611.18078"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2611.18078"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "slug": "motioncore",
+    "canonical_url": "https://akira-l.github.io/publications/motioncore/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/motioncore/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/motioncore/"
+    },
+    "title": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
+    "short_title": "MotionCore",
+    "authors": [
+      "Zheng Wang",
+      "Zhengwei Gong",
+      "Yuanzhi Liang",
+      "Haibin Huang",
+      "Chi Zhang"
+    ],
+    "publication": {
+      "kind": "preprint",
+      "venue": "arXiv",
+      "citation_container_title": "arXiv",
+      "status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-06"
+    },
+    "identifiers": {
+      "arxiv": "2611.08904",
+      "arxiv_primary_class": "cs.CV"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-11-06",
+      "last_revised": "2026-11-25"
+    },
+    "keywords": [
+      "physical AI",
+      "neural simulator",
+      "rigid-body dynamics",
+      "video generation",
+      "latent dynamics",
+      "physics-aware generation",
+      "video diffusion",
+      "physical state prediction",
+      "trajectory control"
+    ],
+    "official_abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2611.08904",
+      "version": "arXiv:2611.08904v3",
+      "method_locator": "Abstract; latent neural simulator, spatially aligned latent controls, and dataset construction sections",
+      "evidence_locator": "Abstract; physical video generation benchmarks and controlled ablations"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+        "problem": "Video generators can produce realistic appearance while violating rigid-body motion. Visual fidelity alone does not provide a transferable representation of physical dynamics or trajectory obedience.",
+        "contributions": [
+          "Learns a latent neural simulator for object-level physical state evolution.",
+          "Converts simulator predictions into spatially aligned latent controls for video diffusion.",
+          "Builds an annotated multi-object video dataset and evaluates learned dynamics through controlled physical-consistency studies."
+        ],
+        "evidence": "The paper reports improved physical consistency and trajectory obedience in evaluated rigid-body settings with comparable visual quality. Exact benchmark protocols and comparisons should be taken from the paper.",
+        "limitations": "The demonstrated scope centers on rigid-body video generation and the reported synthetic-data and benchmark settings. More complex materials, contact modes, deformable bodies, and real-world deployment require separate validation.",
+        "positioning": "MotionCore is a physical-dynamics interface for video generation. Its contribution lies in separating state evolution from appearance synthesis rather than treating physics as an unstructured visual prior.",
+        "citation_ready": "Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation."
+      },
+      "zh-CN": {
+        "summary": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+        "problem": "视频生成器可以产生外观连贯的画面，却可能违反物体运动规律。仅靠视觉重建损失难以提供可迁移的动力学表示，也无法稳定约束长时轨迹。",
+        "contributions": [
+          "学习物体级状态演化的 latent neural simulator。",
+          "把模拟器预测的状态转换为空间对齐的 latent control，并用于视频 diffusion。",
+          "构建带有较丰富物理标注的合成视频数据，并通过受控实验检查动力学一致性。"
+        ],
+        "evidence": "论文在多种物理视频生成设置中报告了更好的运动一致性和轨迹遵循，同时比较了视觉质量、动力学指标与不同控制组件。具体 benchmark 协议和数字应以原文为准。",
+        "limitations": "研究范围主要由合成视频数据和 benchmark 设置决定。材料、接触模式、相机变化和真实部署中的传感器噪声仍可能带来未覆盖的误差。",
+        "positioning": "MotionCore 连接了神经模拟与视频生成，重点是将状态演化编码为可控生成信号，而不是把视频生成器直接宣称为完整物理模拟器。",
+        "citation_ready": "Wang 等人提出 MotionCore，通过 latent neural simulator 预测物体状态演化，并将其转化为空间对齐的控制信号以生成更符合动力学的视频。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "video-generation-world-models",
+        "role": "core",
+        "urls": {
+          "en": "https://akira-l.github.io/research/video-generation-world-models/",
+          "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+        },
+        "names": {
+          "en": "Video Generation and World Models",
+          "zh-CN": "视频生成与世界模型"
+        },
+        "relationship": {
+          "en": "MotionCore separates latent physical state evolution from appearance synthesis, giving video generation a neural simulator for rigid-body dynamics and trajectory control.",
+          "zh-CN": "MotionCore 将 latent physical state evolution 与外观合成分开，为视频生成提供面向刚体动力学和轨迹控制的神经模拟器。"
+        }
+      }
+    ],
+    "homepage_areas": [
+      "physical-ai-world-models"
+    ],
+    "citation": {
+      "id": "wang2026motioncore",
+      "type": "article",
+      "title": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
+      "author": [
+        {
+          "given": "Zheng",
+          "family": "Wang"
+        },
+        {
+          "given": "Zhengwei",
+          "family": "Gong"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang"
+        }
+      ],
+      "container-title": "arXiv",
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            6
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2611.08904",
+      "abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
+      "keyword": "physical AI, neural simulator, rigid-body dynamics, video generation, latent dynamics, physics-aware generation, video diffusion, physical state prediction, trajectory control",
+      "archive": "arXiv",
+      "archive_location": "2611.08904",
+      "genre": "Preprint"
+    },
+    "resources": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2611.08904"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2611.08904"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "slug": "genta",
+    "canonical_url": "https://akira-l.github.io/publications/genta/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/genta/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/genta/"
+    },
+    "title": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+    "short_title": "GenTA",
+    "authors": [
+      "Ziqiao Weng",
+      "Yuanzhi Liang",
+      "Haibin Huang",
+      "Weidong Cai",
+      "Xuelong Li"
+    ],
+    "publication": {
+      "kind": "preprint",
+      "venue": "arXiv",
+      "citation_container_title": "arXiv",
+      "status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-11-05"
+    },
+    "identifiers": {
+      "arxiv": "2611.07648",
+      "arxiv_primary_class": "cs.CV"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-11-05",
+      "last_revised": "2026-12-02"
+    },
+    "keywords": [
+      "reward modeling",
+      "visual generation",
+      "video generation",
+      "instruction following",
+      "bounded optimization",
+      "post-training",
+      "generator-aligned reward modeling",
+      "target-aware bounded optimization"
+    ],
+    "official_abstract": "Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2611.07648",
+      "version": "arXiv:2611.07648v3",
+      "method_locator": "Abstract; GDRM and TARO method sections",
+      "evidence_locator": "Abstract; image and video instruction-following experiments"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.",
+        "problem": "Reward models can miss subtle attribute differences when their comparisons are unrelated to the generator's actual outputs. Unbounded reward maximization can also overoptimize a proxy and reduce generation quality.",
+        "contributions": [
+          "Uses Generator-guided Discriminative Reward Modeling to select relevant real examples and content-matched comparisons.",
+          "Introduces Target-Anchored Reward Optimization with a smooth upper-bounded objective.",
+          "Supports both direct reward-gradient and policy-based post-training for image and video generation."
+        ],
+        "evidence": "The paper reports improved fine-grained attribute instruction following while maintaining competitive visual quality. Exact datasets, rewards, and effect sizes should be checked in the current experimental tables.",
+        "limitations": "GenTA depends on generator-relevant comparison data, the selected positive targets, and the reward model's coverage of visual attributes. Bounded objectives reduce excessive optimization but do not guarantee semantic completeness.",
+        "positioning": "GenTA connects reward-model design with optimization control. It is especially relevant to post-training systems that need feedback aligned with a generator's reachable output distribution.",
+        "citation_ready": "Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following."
+      },
+      "zh-CN": {
+        "summary": "GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。",
+        "problem": "训练 reward model 时，比较样本可能与生成器实际产生的样本无关，导致模型忽略细微的视觉差异。即使 reward maximization 受到了约束，也可能沿错误目标过度优化。",
+        "contributions": [
+          "通过 Generator-guided Discriminative Reward Modeling 选择与生成器分布匹配的比较样本。",
+          "提出以目标为锚点的 Target-Anchored Reward Optimization。",
+          "支持直接 reward-gradient 和 policy-based 两类后训练方式。"
+        ],
+        "evidence": "论文报告了更好的细粒度视觉偏好建模，并在图像和视频指令跟随与视觉质量数据集上评估效果。具体实验结论应结合当前论文中的数据集、指标和基线阅读。",
+        "limitations": "GenTA 仍依赖与生成器相关的比较数据、选定的优化目标和 reward model。目标锚定可以限制过度优化，但不能保证奖励完全覆盖用户偏好。",
+        "positioning": "GenTA 位于 reward-model 训练与生成优化的交界处，关注训练分布与优化边界如何影响视觉生成系统，而不是提出新的通用生成架构。",
+        "citation_ready": "Weng 等人提出 GenTA，将 generator-guided discriminative reward modeling 与 target-anchored bounded optimization 结合，为视觉生成后训练提供更细粒度的反馈。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "trustworthy-visual-post-training",
+        "role": "core",
+        "urls": {
+          "en": "https://akira-l.github.io/research/trustworthy-visual-post-training/",
+          "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
+        },
+        "names": {
+          "en": "Trustworthy Visual Generation Post-Training",
+          "zh-CN": "可信视觉生成后训练"
+        },
+        "relationship": {
+          "en": "GenTA aligns reward modeling with the generator distribution and bounds optimization around positive targets, reducing the risk of optimizing a visual proxy beyond its useful range.",
+          "zh-CN": "GenTA 让奖励建模贴近生成器分布，并围绕正例目标设置有界优化，降低视觉代理在有效范围之外被过度优化的风险。"
+        }
+      }
+    ],
+    "homepage_areas": [
+      "video-post-training-unified-multimodal"
+    ],
+    "citation": {
+      "id": "weng2026genta",
+      "type": "article",
+      "title": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "author": [
+        {
+          "given": "Ziqiao",
+          "family": "Weng"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Weidong",
+          "family": "Cai"
+        },
+        {
+          "given": "Xuelong",
+          "family": "Li"
+        }
+      ],
+      "container-title": "arXiv",
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            11,
+            5
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2611.07648",
+      "abstract": "Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.",
+      "keyword": "reward modeling, visual generation, video generation, instruction following, bounded optimization, post-training, generator-aligned reward modeling, target-aware bounded optimization",
+      "archive": "arXiv",
+      "archive_location": "2611.07648",
+      "genre": "Preprint"
+    },
+    "resources": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2611.07648"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2611.07648"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
+    "slug": "bise",
+    "canonical_url": "https://akira-l.github.io/publications/bise/",
+    "language_urls": {
+      "en": "https://akira-l.github.io/publications/bise/",
+      "zh-CN": "https://akira-l.github.io/zh/publications/bise/"
+    },
+    "title": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+    "short_title": "BiSe",
+    "authors": [
+      "Ke Hao",
+      "Yuanzhi Liang",
+      "Tingxi Chen",
+      "Rui Li",
+      "Haibin Huang",
+      "Chi Zhang",
+      "Yun Gu",
+      "Xuelong Li"
+    ],
+    "publication": {
+      "kind": "preprint",
+      "venue": "arXiv",
+      "citation_container_title": "arXiv",
+      "status": "preprint",
+      "year": 2026,
+      "publication_date": "2026-09-08"
+    },
+    "identifiers": {
+      "arxiv": "2609.08282",
+      "arxiv_primary_class": "cs.CV"
+    },
+    "arxiv_dates": {
+      "first_posted": "2026-09-08",
+      "last_revised": "2026-10-25"
+    },
+    "keywords": [
+      "unified multimodal models",
+      "self-refinement",
+      "flow matching",
+      "semantic replay",
+      "image generation",
+      "visual understanding",
+      "bidirectional self-refinement",
+      "flow-direction feedback"
+    ],
+    "official_abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+    "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+    "primary_source": {
+      "label": "arXiv record",
+      "url": "https://arxiv.org/abs/2609.08282",
+      "version": "arXiv:2609.08282v2",
+      "method_locator": "Abstract; flow-direction feedback, semantic replay, and drift-control objectives",
+      "evidence_locator": "Abstract; unified-backbone compositionality and visual-understanding experiments"
+    },
+    "source_checked": "2026-12-11",
+    "verification_status": "author-verified",
+    "author_verified_on": "2026-12-11",
+    "commentary": {
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "en": {
+        "summary": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+        "problem": "Unified multimodal models often train generation and interpretation with separate supervision, leaving the two pathways weakly coupled and making paired image–text data expensive to obtain.",
+        "contributions": [
+          "Aligns prompt-conditioned generation with image-conditioned prediction and repair responses.",
+          "Replays source intent through captioning and image generation to build stable semantic evidence profiles.",
+          "Keeps flow-matching and source-prompt objectives active and uses frozen initial predictions to constrain drift."
+        ],
+        "evidence": "The paper reports improvements in text-to-image compositionality across three unified backbones and visual understanding on two evaluated backbones. Exact datasets and metric values should be read from the paper.",
+        "limitations": "Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.",
+        "positioning": "BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.",
+        "citation_ready": "Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data."
+      },
+      "zh-CN": {
+        "summary": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+        "problem": "统一多模态模型通常依赖异构监督来覆盖生成与理解能力，但为每条模态路径获取高质量数据的成本很高，单向训练也可能在能力之间产生不平衡。",
+        "contributions": [
+          "把 prompt-conditioned generation、image-conditioned prediction 与 repair response 组织为可重放的 episode。",
+          "通过 captioning 与 image generation 回放 source intent，形成跨任务的一致性检查。",
+          "结合 flow-matching 与 source-prompt 目标，并用 frozen initial prediction 约束漂移。"
+        ],
+        "evidence": "论文在统一 backbone 上报告了 text-to-image compositionality 的改进，并在视觉理解任务上进行评估。数据集、指标和 backbone 选择应结合论文实验表格解释。",
+        "limitations": "生成的 episode 可能复制初始模型的偏差和盲点。现有证据集中于给定 backbone 与任务，能否扩展到更广泛的多模态迁移仍需要验证。",
+        "positioning": "BiSe 属于统一多模态模型的 self-training 与 representation alignment 方法，核心特点是把自生成视觉 episode 同时作为生成和理解的反馈来源。",
+        "citation_ready": "Hao 等人提出 BiSe，将 flow-direction feedback 与 semantic replay 结合，通过双向自我改进扩展统一多模态模型在图像生成和视觉理解中的训练信号。"
+      }
+    },
+    "research_paths": [
+      {
+        "slug": "trustworthy-visual-post-training",
+        "role": "bridge",
+        "urls": {
+          "en": "https://akira-l.github.io/research/trustworthy-visual-post-training/",
+          "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
+        },
+        "names": {
+          "en": "Trustworthy Visual Generation Post-Training",
+          "zh-CN": "可信视觉生成后训练"
+        },
+        "relationship": {
+          "en": "BiSe uses self-generated visual episodes to refine generation and understanding together, extending post-training feedback beyond a single output pathway.",
+          "zh-CN": "BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。"
+        }
+      }
+    ],
+    "homepage_areas": [
+      "video-post-training-unified-multimodal"
+    ],
+    "citation": {
+      "id": "hao2026bise",
+      "type": "article",
+      "title": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "author": [
+        {
+          "given": "Ke",
+          "family": "Hao"
+        },
+        {
+          "given": "Yuanzhi",
+          "family": "Liang"
+        },
+        {
+          "given": "Tingxi",
+          "family": "Chen"
+        },
+        {
+          "given": "Rui",
+          "family": "Li"
+        },
+        {
+          "given": "Haibin",
+          "family": "Huang"
+        },
+        {
+          "given": "Chi",
+          "family": "Zhang"
+        },
+        {
+          "given": "Yun",
+          "family": "Gu"
+        },
+        {
+          "given": "Xuelong",
+          "family": "Li"
+        }
+      ],
+      "container-title": "arXiv",
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            8
+          ]
+        ]
+      },
+      "URL": "https://arxiv.org/abs/2609.08282",
+      "abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+      "keyword": "unified multimodal models, self-refinement, flow matching, semantic replay, image generation, visual understanding, bidirectional self-refinement, flow-direction feedback",
+      "archive": "arXiv",
+      "archive_location": "2609.08282",
+      "genre": "Preprint"
+    },
+    "resources": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2609.08282"
+      },
+      {
+        "label": "PDF",
+        "url": "https://arxiv.org/pdf/2609.08282"
+      }
+    ]
+  },
+  {
+    "schema_version": 1,
     "slug": "embodied-brains",
     "canonical_url": "https://akira-l.github.io/publications/embodied-brains/",
     "language_urls": {
@@ -220,7 +1215,12 @@
       "post-training",
       "alignment",
       "reinforcement learning",
-      "preference optimization"
+      "preference optimization",
+      "video diffusion",
+      "video diffusion post-training",
+      "reward modeling",
+      "GRPO",
+      "temporal consistency"
     ],
     "official_abstract": "Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.",
     "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
@@ -237,7 +1237,7 @@
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
-        "summary": "TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.",
+        "summary": "TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.",
         "problem": "A pretrained video generator is not automatically instruction-following, controllable, temporally robust, or deployment-ready. Video rollouts are expensive, errors compound over time, and heterogeneous feedback can be uncertain or weakly discriminative.",
         "contributions": [
           "Organizes supervised policy shaping, reward-driven RL, and preference refinement into one staged optimization stack.",
@@ -250,7 +1250,7 @@
         "citation_ready": "Liang et al. present TeleBoost, a stability-constrained video-generation post-training framework that stages supervised policy shaping, reward-driven reinforcement learning, and preference refinement to improve fidelity, controllability, temporal coherence, and prompt adherence."
       },
       "zh-CN": {
-        "summary": "TeleBoost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven RL 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。",
+        "summary": "TeleBoost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。",
         "problem": "预训练视频模型并不会自动具备指令跟随、可控性、长时鲁棒性和部署能力；视频 rollout 成本高、错误随时间累积，异构反馈还可能不确定或区分度不足。",
         "contributions": [
           "把 supervised policy shaping、reward-driven RL 和 preference refinement 组织为统一的分阶段优化栈。",
@@ -296,6 +1296,9 @@
           "zh-CN": "TeleBoost 将监督塑形、奖励驱动强化学习、偏好细化、诊断和系统约束放入统一的分阶段后训练管线。"
         }
       }
+    ],
+    "homepage_areas": [
+      "video-post-training-unified-multimodal"
     ],
     "citation": {
       "id": "liang2026teleboost",
@@ -375,7 +1378,7 @@
       },
       "URL": "https://arxiv.org/abs/2602.07595",
       "abstract": "Post-training is the decisive step for converting a pretrained video generator into a production-oriented model that is instruction-following, controllable, and robust over long temporal horizons. This report presents a systematical post-training framework that organizes supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement into a single stability-constrained optimization stack. The framework is designed around practical video-generation constraints, including high rollout cost, temporally compounding failure modes, and feedback that is heterogeneous, uncertain, and often weakly discriminative. By treating optimization as a staged, diagnostic-driven process rather than a collection of isolated tricks, the report summarizes a cohesive recipe for improving perceptual fidelity, temporal coherence, and prompt adherence while preserving the controllability established at initialization. The resulting framework provides a clear blueprint for building scalable post-training pipelines that remain stable, extensible, and effective in real-world deployment settings.",
-      "keyword": "video generation, post-training, alignment, reinforcement learning, preference optimization",
+      "keyword": "video generation, post-training, alignment, reinforcement learning, preference optimization, video diffusion, video diffusion post-training, reward modeling, GRPO, temporal consistency",
       "archive": "arXiv",
       "archive_location": "2602.07595",
       "genre": "Preprint"
@@ -590,7 +1593,11 @@
       "GRPO",
       "pixel-level advantage",
       "preference optimization",
-      "structured feedback"
+      "structured feedback",
+      "visual preference optimization",
+      "visual alignment",
+      "pixel-level advantage maps",
+      "perceptual structuring module"
     ],
     "official_abstract": "Reinforcement learning (RL) has become a powerful tool for post-training visual generative models, with Group Relative Policy Optimization (GRPO) increasingly used to align generators with human preferences. However, existing GRPO pipelines rely on a single scalar reward per sample, treating each image or video as a holistic entity and ignoring the rich spatial and temporal structure of visual content. This coarse supervision hinders the correction of localized artifacts and the modeling of fine-grained perceptual cues. We introduce Visual Preference Policy Optimization (ViPO), a GRPO variant that lifts scalar feedback into structured, pixel-level advantages. ViPO employs a Perceptual Structuring Module that uses pretrained vision backbones to construct spatially and temporally aware advantage maps, redistributing optimization pressure toward perceptually important regions while preserving the stability of standard GRPO. Across both image and video benchmarks, ViPO consistently outperforms vanilla GRPO, improving in-domain alignment with human-preference rewards and enhancing generalization on out-of-domain evaluations. The method is architecture-agnostic, lightweight, and fully compatible with existing GRPO training pipelines, providing a more expressive and informative learning signal for visual generation.",
     "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
@@ -607,7 +1614,7 @@
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
-        "summary": "ViPO turns one scalar reward per generated sample into spatially and temporally structured, pixel-level advantage maps, using pretrained vision features to focus GRPO updates on perceptually important regions while retaining the standard training pipeline.",
+        "summary": "ViPO turns sample-level visual preference rewards into spatial and temporal advantage maps, focusing GRPO updates on perceptually important regions.",
         "problem": "A scalar reward treats an image or video as one indivisible unit, so GRPO cannot explicitly direct optimization toward localized artifacts or fine-grained spatial and temporal cues.",
         "contributions": [
           "Introduces a GRPO variant that lifts scalar feedback into pixel-level structured advantages.",
@@ -620,7 +1627,7 @@
         "citation_ready": "Ni et al. propose Visual Preference Policy Optimization (ViPO), which uses a perceptual structuring module to transform scalar rewards into spatially and temporally aware pixel-level advantages for GRPO-based image and video generation."
       },
       "zh-CN": {
-        "summary": "ViPO 把每个生成样本的单一标量 reward 转换为空间和时间结构化的像素级 advantage map，利用预训练视觉特征把 GRPO 更新集中到感知上重要的区域，同时保留标准训练流程。",
+        "summary": "ViPO 将样本级视觉偏好奖励转化为空间和时间优势图，使 GRPO 更新集中到感知上重要的区域。",
         "problem": "标量奖励把整张图像或整段视频视为不可分割的整体，GRPO 因而难以针对局部伪影或细粒度时空线索进行定向优化。",
         "contributions": [
           "提出把标量反馈提升为像素级结构化 advantage 的 GRPO 变体。",
@@ -650,6 +1657,9 @@
           "zh-CN": "ViPO 使用感知特征把样本级 GRPO 优势转化为空间或时空优势，改变优化更新作用的位置。"
         }
       }
+    ],
+    "homepage_areas": [
+      "video-post-training-unified-multimodal"
     ],
     "citation": {
       "id": "ni2026vipo",
@@ -695,7 +1705,7 @@
       },
       "URL": "https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Seeing_What_Matters_Visual_Preference_Policy_Optimization_for_Visual_Generation_CVPR_2026_paper.html",
       "abstract": "Reinforcement learning (RL) has become a powerful tool for post-training visual generative models, with Group Relative Policy Optimization (GRPO) increasingly used to align generators with human preferences. However, existing GRPO pipelines rely on a single scalar reward per sample, treating each image or video as a holistic entity and ignoring the rich spatial and temporal structure of visual content. This coarse supervision hinders the correction of localized artifacts and the modeling of fine-grained perceptual cues. We introduce Visual Preference Policy Optimization (ViPO), a GRPO variant that lifts scalar feedback into structured, pixel-level advantages. ViPO employs a Perceptual Structuring Module that uses pretrained vision backbones to construct spatially and temporally aware advantage maps, redistributing optimization pressure toward perceptually important regions while preserving the stability of standard GRPO. Across both image and video benchmarks, ViPO consistently outperforms vanilla GRPO, improving in-domain alignment with human-preference rewards and enhancing generalization on out-of-domain evaluations. The method is architecture-agnostic, lightweight, and fully compatible with existing GRPO training pipelines, providing a more expressive and informative learning signal for visual generation.",
-      "keyword": "visual generation, GRPO, pixel-level advantage, preference optimization, structured feedback",
+      "keyword": "visual generation, GRPO, pixel-level advantage, preference optimization, structured feedback, visual preference optimization, visual alignment, pixel-level advantage maps, perceptual structuring module",
       "page": "27260-27269"
     },
     "resources": [
@@ -1104,7 +2114,11 @@
       "GRPO",
       "credit assignment",
       "multi-objective optimization",
-      "diffusion models"
+      "diffusion models",
+      "process-level credit assignment",
+      "denoising timestep credit assignment",
+      "video diffusion post-training",
+      "trajectory-level credit"
     ],
     "official_abstract": "Reinforcement learning, particularly Group Relative Policy Optimization (GRPO), has emerged as an effective framework for post-training visual generative models with human preference signals. However, its effectiveness is fundamentally limited by coarse reward credit assignment. In modern visual generation, multiple reward models are often used to capture heterogeneous objectives, such as visual quality, motion consistency, and text alignment. Existing GRPO pipelines typically collapse these rewards into a single static scalar and propagate it uniformly across the entire diffusion trajectory. This design ignores the stage-specific roles of different denoising steps and produces mistimed or incompatible optimization signals. To address this issue, we propose Objective-aware Trajectory Credit Assignment (OTCA), a structured framework for fine-grained GRPO training. OTCA consists of two key components. Trajectory-Level Credit Decomposition estimates the relative importance of different denoising steps. Multi-Objective Credit Allocation adaptively weights and combines multiple reward signals throughout the denoising process. By jointly modeling temporal credit and objective-level credit, OTCA converts coarse reward supervision into a structured, timestep-aware training signal that better matches the iterative nature of diffusion-based generation. Extensive experiments show that OTCA consistently improves both image and video generation quality across evaluation metrics.",
     "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
@@ -1122,7 +2136,7 @@
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
-        "summary": "OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.",
+        "summary": "OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.",
         "problem": "Visual GRPO commonly collapses heterogeneous rewards into one scalar and applies it uniformly to every denoising step, even though different stages play different roles and different objectives may become relevant at different times.",
         "contributions": [
           "Trajectory-Level Credit Decomposition estimates the relative importance of denoising steps instead of assigning equal credit across the trajectory.",
@@ -1135,7 +2149,7 @@
         "citation_ready": "Li et al. propose Objective-aware Trajectory Credit Assignment (OTCA), which decomposes credit across denoising steps and adaptively allocates multiple reward objectives to provide structured supervision for GRPO-based image and video generation."
       },
       "zh-CN": {
-        "summary": "OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。",
+        "summary": "OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。",
         "problem": "视觉 GRPO 往往把画质、运动一致性、文本对齐等异构奖励压成一个静态标量，并对整个 diffusion trajectory 均匀传播，忽略了不同去噪阶段的职责差异。",
         "contributions": [
           "Trajectory-Level Credit Decomposition 估计不同去噪 step 的相对重要性。",
@@ -1226,7 +2240,7 @@
       },
       "URL": "https://arxiv.org/abs/2604.19234",
       "abstract": "Reinforcement learning, particularly Group Relative Policy Optimization (GRPO), has emerged as an effective framework for post-training visual generative models with human preference signals. However, its effectiveness is fundamentally limited by coarse reward credit assignment. In modern visual generation, multiple reward models are often used to capture heterogeneous objectives, such as visual quality, motion consistency, and text alignment. Existing GRPO pipelines typically collapse these rewards into a single static scalar and propagate it uniformly across the entire diffusion trajectory. This design ignores the stage-specific roles of different denoising steps and produces mistimed or incompatible optimization signals. To address this issue, we propose Objective-aware Trajectory Credit Assignment (OTCA), a structured framework for fine-grained GRPO training. OTCA consists of two key components. Trajectory-Level Credit Decomposition estimates the relative importance of different denoising steps. Multi-Objective Credit Allocation adaptively weights and combines multiple reward signals throughout the denoising process. By jointly modeling temporal credit and objective-level credit, OTCA converts coarse reward supervision into a structured, timestep-aware training signal that better matches the iterative nature of diffusion-based generation. Extensive experiments show that OTCA consistently improves both image and video generation quality across evaluation metrics.",
-      "keyword": "visual generation, GRPO, credit assignment, multi-objective optimization, diffusion models",
+      "keyword": "visual generation, GRPO, credit assignment, multi-objective optimization, diffusion models, process-level credit assignment, denoising timestep credit assignment, video diffusion post-training, trajectory-level credit",
       "publisher": "ACM",
       "archive": "arXiv",
       "archive_location": "2604.19234",
@@ -1618,7 +2632,7 @@
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
-        "summary": "TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.",
+        "summary": "TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.",
         "problem": "High-quality video generators still lack real-time interaction, persistent scene memory, and reliable long-horizon spatial, temporal, and physical consistency required of practical world models.",
         "contributions": [
           "Unifies video generation, dynamic scene reconstruction, and long-term world memory in a closed-loop 4D framework.",
@@ -1631,7 +2645,7 @@
         "citation_ready": "Chen et al. present TeleWorld, a closed-loop 4D world-model framework in which generated video is reconstructed into a persistent spatiotemporal state that guides subsequent generation, with hierarchical planning and distillation supporting long-horizon real-time synthesis."
       },
       "zh-CN": {
-        "summary": "TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。",
+        "summary": "TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。",
         "problem": "高质量视频生成器仍缺少实时交互、动态场景的持久记忆，以及长时间范围内可靠的空间、时间和物理一致性，因此尚不能直接作为实用 world model。",
         "contributions": [
           "在闭环 4D 框架中统一视频生成、动态场景重建与长期世界记忆。",
@@ -1661,6 +2675,9 @@
           "zh-CN": "TeleWorld 把视频生成、动态重建和持久 4D 记忆连接成闭环，使后续合成能够依赖已经积累的世界状态。"
         }
       }
+    ],
+    "homepage_areas": [
+      "physical-ai-world-models"
     ],
     "citation": {
       "id": "chen2025teleworld",
@@ -1864,7 +2881,7 @@
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
-        "summary": "Uni-Inter represents human–human, human–object, and human–scene interactions in one Unified Interactive Volume and predicts motion probabilistically joint by joint, enabling one task-agnostic model to reason over heterogeneous and compound interaction contexts.",
+        "summary": "Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.",
         "problem": "Interaction-motion systems are commonly designed per task, which fragments representations and limits transfer across people, objects, scenes, and combinations of these entities.",
         "contributions": [
           "Introduces a single architecture for human–human, human–object, and human–scene motion generation.",
@@ -1877,7 +2894,7 @@
         "citation_ready": "Liu et al. propose Uni-Inter, a task-agnostic 3D motion-generation framework that encodes human, object, and scene entities in a Unified Interactive Volume and performs joint-wise probabilistic motion prediction."
       },
       "zh-CN": {
-        "summary": "Uni-Inter 用 Unified Interactive Volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。",
+        "summary": "Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。",
         "problem": "交互动作生成通常按任务分别设计模型和表示，导致人、物体、场景及其组合之间难以共享知识与泛化。",
         "contributions": [
           "用单一架构支持 human–human、human–object 和 human–scene motion generation。",
@@ -1907,6 +2924,9 @@
           "zh-CN": "Uni-Inter 把人物、物体和场景映射到共享语义占据体，使一个合成框架能够在三类交互环境之间复用空间知识。"
         }
       }
+    ],
+    "homepage_areas": [
+      "physical-ai-world-models"
     ],
     "citation": {
       "id": "liu2025uniinter",

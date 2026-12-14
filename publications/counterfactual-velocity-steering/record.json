@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "slug": "counterfactual-velocity-steering",
+  "canonical_url": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+  "language_urls": {
+    "en": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+    "zh-CN": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"
+  },
+  "title": "Counterfactual Velocity Steering for World Action Models",
+  "short_title": "Counterfactual Velocity Steering",
+  "authors": [
+    "Xufeng Zhan",
+    "Yuanzhi Liang",
+    "Ye Lu",
+    "Haibin Huang",
+    "Chi Zhang",
+    "Xuelong Li"
+  ],
+  "publication": {
+    "kind": "preprint",
+    "venue": "arXiv",
+    "citation_container_title": "arXiv",
+    "status": "preprint",
+    "year": 2026,
+    "publication_date": "2026-11-23"
+  },
+  "identifiers": {
+    "arxiv": "2611.30204",
+    "arxiv_primary_class": "cs.RO"
+  },
+  "arxiv_dates": {
+    "first_posted": "2026-11-23",
+    "last_revised": "2026-11-23"
+  },
+  "keywords": [
+    "world action models",
+    "robot learning",
+    "flow-based policy",
+    "counterfactual control",
+    "action debiasing",
+    "RoboTwin",
+    "world action model",
+    "counterfactual velocity correction",
+    "geometry-calibrated action debiasing",
+    "RoboTwin 2.0"
+  ],
+  "official_abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+  "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+  "primary_source": {
+    "label": "arXiv record",
+    "url": "https://arxiv.org/abs/2611.30204",
+    "version": "arXiv:2611.30204v1",
+    "method_locator": "Abstract; same-state diagnostic, shrinkage analysis, and geometry-calibrated action debiasing",
+    "evidence_locator": "Abstract; Fast-WAM and RoboTwin 2.0 experiments"
+  },
+  "source_checked": "2026-12-11",
+  "verification_status": "author-verified",
+  "author_verified_on": "2026-12-11",
+  "commentary": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "en": {
+      "summary": "Counterfactual Velocity Steering diagnoses shared transport in flow-based world action models and applies geometry-calibrated correction to task-irrelevant action velocity.",
+      "problem": "Subtracting a task-agnostic velocity from a task-conditioned action can remove useful shared motion because reference states contain transport components in addition to harmful bias.",
+      "contributions": [
+        "Introduces a same-state diagnostic and shrinkage analysis for reference-signal quality.",
+        "Uses orthogonal action debiasing rather than aggressive full-vector subtraction.",
+        "Predicts a small task-dependent correction scale from instruction geometry and evaluates it on RoboTwin tasks."
+      ],
+      "evidence": "The paper reports controlled Fast-WAM and RoboTwin results, including cases where instruction corruption and dynamic visual corruption behave differently. Reported percentages and sweeps are tied to the stated tasks and runs.",
+      "limitations": "The gains are non-monotonic and some differences remain within run-to-run variation. The method targets flow-based action policies and depends on state matching, reference quality, and geometry estimates.",
+      "positioning": "This work is a diagnostic and correction study for world action models. Its central lesson is that counterfactual references must be separated into shared transport and task-relevant bias before steering.",
+      "citation_ready": "Zhan et al. study counterfactual velocity correction in world action models and propose geometry-calibrated orthogonal debiasing that preserves shared transport while reducing task-irrelevant components."
+    },
+    "zh-CN": {
+      "summary": "Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。",
+      "problem": "直接从 task-conditioned action 中减去 task-agnostic velocity，可能同时移除有用的物体运动。若参考状态与指令几何关系不匹配，transport 分量的估计就会产生偏差。",
+      "contributions": [
+        "通过 same-state diagnostic 和 shrinkage analysis 分析 reference signal 的偏差来源。",
+        "使用反事实去偏控制非目标动作的校正强度。",
+        "利用 instruction geometry 预测收缩系数，并在 RoboTwin 任务中评估。"
+      ],
+      "evidence": "论文在 Fast-WAM 和 RoboTwin 2.0 上进行受控实验，分别检验 instruction corruption 与 dynamic visual corruption 的影响，并通过比例和 sweep 实验研究修正强度。",
+      "limitations": "方法假设非任务速度可以从动作表示中估计，适用范围受 flow-based action policy、状态匹配、参考构造和几何估计质量限制。",
+      "positioning": "这项工作从 world action model 的共享动力学观点分析动作偏差，目标是抑制 transport 中与任务无关的方向，而不是把所有动作误差归因于同一种噪声。",
+      "citation_ready": "Zhan 等人研究 world action model 中的 counterfactual velocity correction，通过几何校准的收缩控制动作去偏，同时保留与任务相关的 transport。"
+    }
+  },
+  "research_paths": [
+    {
+      "slug": "video-generation-world-models",
+      "role": "bridge",
+      "urls": {
+        "en": "https://akira-l.github.io/research/video-generation-world-models/",
+        "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+      },
+      "names": {
+        "en": "Video Generation and World Models",
+        "zh-CN": "视频生成与世界模型"
+      },
+      "relationship": {
+        "en": "Counterfactual Velocity Steering studies how a world action model should correct flow-based actions without removing shared transport that remains useful for execution.",
+        "zh-CN": "Counterfactual Velocity Steering 研究 world action model 如何修正 flow-based action，同时保留对执行仍有用的共享 transport。"
+      }
+    }
+  ],
+  "citation": {
+    "id": "zhan2026counterfactualvelocity",
+    "type": "article",
+    "title": "Counterfactual Velocity Steering for World Action Models",
+    "author": [
+      {
+        "given": "Xufeng",
+        "family": "Zhan"
+      },
+      {
+        "given": "Yuanzhi",
+        "family": "Liang"
+      },
+      {
+        "given": "Ye",
+        "family": "Lu"
+      },
+      {
+        "given": "Haibin",
+        "family": "Huang"
+      },
+      {
+        "given": "Chi",
+        "family": "Zhang"
+      },
+      {
+        "given": "Xuelong",
+        "family": "Li"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2611.30204",
+    "abstract": "Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.",
+    "keyword": "world action models, robot learning, flow-based policy, counterfactual control, action debiasing, RoboTwin, world action model, counterfactual velocity correction, geometry-calibrated action debiasing, RoboTwin 2.0",
+    "archive": "arXiv",
+    "archive_location": "2611.30204",
+    "genre": "Preprint"
+  },
+  "resources": [
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2611.30204"
+    },
+    {
+      "label": "PDF",
+      "url": "https://arxiv.org/pdf/2611.30204"
+    }
+  ]
+}

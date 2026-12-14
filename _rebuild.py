@@ -55,6 +55,57 @@ def esc(value: Any, quote: bool = True) -> str:
     return html.escape(str(value), quote=quote)
 
 
+def meta_description(value: str, limit: int = 180) -> str:
+    """Create a concise, clause-complete search snippet without changing visible copy."""
+    text = re.sub(r"\s+", " ", value).strip()
+    if len(text) <= limit:
+        return text
+    strong_marks = ".。!！?？;；:："
+    strong_end = max(
+        (text.rfind(mark, 0, limit) for mark in strong_marks),
+        default=-1,
+    )
+    if strong_end >= max(60, limit // 3):
+        return text[: strong_end + 1]
+    soft_end = text.rfind(",", 0, limit)
+    if soft_end >= 60:
+        return text[: min(soft_end, limit - 1)].rstrip(" ,，") + "."
+    for marker in (" by ", " while ", " with ", " and ", " for "):
+        boundary = text.rfind(marker, 60, limit)
+        if boundary >= 60:
+            return text[: min(boundary, limit - 1)].rstrip(" ,;:，；：") + "."
+    word_end = text.rfind(" ", 0, limit - 1)
+    if word_end < 80:
+        word_end = limit - 2
+    return text[:word_end].rstrip(" ,;:，；：") + "."
+
+
+def paper_page_title(paper: dict[str, Any], language: str) -> str:
+    """Keep paper titles descriptive while preserving a compact search snippet."""
+    if language != "en":
+        return f"{paper['short_title']} | 论文解读 | 梁远智"
+    suffix = " | Paper overview | Yuanzhi Liang"
+    label_budget = 100 - len(suffix)
+    full_title = paper["title"]
+    short_title = paper["short_title"]
+    if len(full_title) <= label_budget and short_title.lower() in full_title.lower():
+        label = full_title
+    else:
+        descriptor = " · ".join(paper["keywords"][:2])
+        label = f"{short_title}: {descriptor}"
+        if len(label) > label_budget:
+            label = label[:label_budget].rsplit(" ", 1)[0].rstrip(" ,:;·")
+    return f"{label}{suffix}"
+
+
+def paper_discovery_label(paper: dict[str, Any]) -> str:
+    """Expose an acronym or project name when it is absent from the formal title."""
+    short_title = paper["short_title"]
+    if short_title.lower() in paper["title"].lower():
+        return paper["title"]
+    return f"{short_title}: {paper['title']}"
+
+
 def json_script(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
@@ -261,7 +312,15 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
             {
                 "@type": "Person",
                 "name": author,
-                **({"sameAs": "https://orcid.org/0009-0008-2746-5947"} if author == "Yuanzhi Liang" else {}),
+                **(
+                    {
+                        "@id": PERSON_ID,
+                        "url": f"{BASE_URL}/",
+                        "sameAs": "https://orcid.org/0009-0008-2746-5947",
+                    }
+                    if author == "Yuanzhi Liang"
+                    else {}
+                ),
             }
             for author in paper["authors"]
         ],
@@ -271,6 +330,11 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
         "identifier": paper_identifiers(paper),
         "sameAs": same_as,
         "url": primary_url(paper),
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": f"{url}#webpage",
+            "url": url,
+        },
         "isPartOf": {
             "@type": "Periodical" if paper["kind"] == "journal" else "PublicationVolume",
             "name": citation_container(paper),
@@ -304,9 +368,10 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
             else f"论文解读：{paper['title']}"
         ),
         "description": content["summary"],
+        "keywords": paper["keywords"],
         "inLanguage": "en" if language == "en" else "zh-CN",
         "dateModified": paper["source_checked"],
-        "author": {"@id": PERSON_ID},
+        "author": {"@id": PERSON_ID, "url": f"{BASE_URL}/"},
         "copyrightHolder": {"@id": PERSON_ID},
         "license": CC_BY_URL,
         "isBasedOn": primary_url(paper),
@@ -341,7 +406,18 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
             },
         ],
     }
-    return {"@context": "https://schema.org", "@graph": [note, scholarly, breadcrumbs]}
+    webpage = {
+        "@type": "WebPage",
+        "@id": f"{url}#webpage",
+        "url": url,
+        "name": paper["title"],
+        "description": content["summary"],
+        "inLanguage": "en" if language == "en" else "zh-CN",
+        "isPartOf": {"@id": WEBSITE_ID},
+        "about": {"@id": paper_id},
+        "mainEntity": {"@id": paper_id},
+    }
+    return {"@context": "https://schema.org", "@graph": [webpage, note, scholarly, breadcrumbs]}
 
 
 def highwire_meta(paper: dict[str, Any]) -> str:
@@ -434,8 +510,8 @@ def render_paper_page(
     url = page_url(paper, language)
     alternate = page_url(paper, "zh" if is_en else "en")
     title = paper["title"]
-    page_title = f"{title} — Paper Explainer | Yuanzhi Liang" if is_en else f"{title} 中文解读 | 梁远智"
-    description = content["summary"]
+    page_title = paper_page_title(paper, language)
+    description = meta_description(content["summary"])
     og_image = f"{BASE_URL}/{paper.get('og_image', 'img/liangyzh.jpg')}"
     links_html = "".join(
         f'<a{" class=\"primary\"" if i == 0 else ""} href="{esc(link["url"])}" '
@@ -806,6 +882,14 @@ def render_paper_page(
 def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, Any]:
     prefix = "" if language == "en" else "/zh"
     url = f"{BASE_URL}{prefix}/publications/"
+    home_label = "Home" if language == "en" else "主页"
+    collection_label = "Publications" if language == "en" else "论文"
+    description = (
+        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning."
+        if language == "en"
+        else "梁远智关于物理智能、世界模型、视频扩散后训练、虚拟人合成、三维动作和多模态学习的论文与解读。"
+    )
+    latest = max(paper["source_checked"] for paper in papers)
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -814,6 +898,8 @@ def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, 
                 "@id": f"{url}#collection",
                 "url": url,
                 "name": "Publications by Yuanzhi Liang" if language == "en" else "梁远智的论文与解读",
+                "description": description,
+                "dateModified": latest,
                 "inLanguage": "en" if language == "en" else "zh-CN",
                 "isPartOf": {"@id": WEBSITE_ID},
                 "about": {"@id": PERSON_ID},
@@ -822,7 +908,9 @@ def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, 
             {
                 "@type": "ItemList",
                 "@id": f"{url}#papers",
+                "url": f"{url}#papers",
                 "numberOfItems": len(papers),
+                "itemListOrder": "https://schema.org/ItemListOrderDescending",
                 "itemListElement": [
                     {
                         "@type": "ListItem",
@@ -831,6 +919,24 @@ def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, 
                         "name": paper["title"],
                     }
                     for i, paper in enumerate(papers, 1)
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{url}#breadcrumbs",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": home_label,
+                        "item": f"{BASE_URL}/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": collection_label,
+                        "item": url,
+                    },
                 ],
             },
         ],
@@ -850,12 +956,17 @@ def render_collection(
     other_url = f"{BASE_URL}{'/zh' if is_en else ''}/publications/"
     self_lang = "en" if is_en else "zh-CN"
     other_lang = "zh-CN" if is_en else "en"
-    title = "Publications | Yuanzhi Liang" if is_en else "论文与解读 | 梁远智"
-    desc = (
-        "Publications by Yuanzhi Liang, with paper abstracts, concise summaries, related-work context, and BibTeX/RIS/CSL citation downloads."
+    title = (
+        "Publications | Physical AI, World Models & Video Diffusion | Yuanzhi Liang"
         if is_en
-        else "梁远智的论文目录与中文解读，包含论文摘要、简要介绍、Related Work 定位和 BibTeX/RIS/CSL 引用下载。"
+        else "论文与解读 | 物理智能、世界模型与视频扩散后训练 | 梁远智"
     )
+    desc = (
+        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning."
+        if is_en
+        else "梁远智关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作和多模态学习的论文目录与中文解读，包含摘要和引用。"
+    )
+    desc = meta_description(desc)
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for paper in papers:
         grouped[int(paper["year"])].append(paper)
@@ -905,9 +1016,9 @@ def render_collection(
     labels = {
         "heading": "Publications" if is_en else "论文与解读",
         "intro": (
-            "Browse publications by year. Each paper page includes the abstract, a concise overview, related-work context, sources, and citation downloads."
+            "Browse publications on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning. Every page includes sources and citations."
             if is_en
-            else "按年份浏览论文。每篇论文页面包含摘要、简要解读、Related Work 定位、参考来源和引用下载。"
+            else "按年份浏览物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、多模态学习和三维人体动作论文。每篇页面包含摘要、解读、来源和引用下载。"
         ),
         "search": "Search title, author, venue, or topic" if is_en else "搜索标题、作者、会议或主题",
         "count": f"{len(papers)} records" if is_en else f"共 {len(papers)} 条",
@@ -1013,7 +1124,20 @@ def research_note_schema(
         "name": paper["title"],
         "headline": paper["title"],
         "author": [
-            {"@type": "Person", "name": name} for name in paper["authors"]
+            {
+                "@type": "Person",
+                "name": name,
+                **(
+                    {
+                        "@id": PERSON_ID,
+                        "url": f"{BASE_URL}/",
+                        "sameAs": "https://orcid.org/0009-0008-2746-5947",
+                    }
+                    if name == "Yuanzhi Liang"
+                    else {}
+                ),
+            }
+            for name in paper["authors"]
         ],
         "datePublished": source_scholarly["datePublished"],
         "inLanguage": "en",
@@ -1032,7 +1156,7 @@ def research_note_schema(
         "headline": note["title"],
         "description": note["dek"],
         "inLanguage": "en",
-        "author": {"@id": PERSON_ID},
+        "author": {"@id": PERSON_ID, "url": f"{BASE_URL}/"},
         "isPartOf": {"@id": WEBSITE_ID},
         "mainEntityOfPage": {"@id": f"{url}#webpage"},
         "about": {"@id": paper_entity_id},
@@ -1162,27 +1286,29 @@ def render_research_note(
         + "</ol></nav>"
     )
     paper_authors = ", ".join(paper["authors"])
+    note_description = meta_description(note["dek"])
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(note['title'])} | Research Notes — Yuanzhi Liang</title>
-  <meta name="description" content="{esc(note['dek'])}">
+  <title>{esc(note['title'])} | Yuanzhi Liang</title>
+  <meta name="description" content="{esc(note_description)}">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{url}">
   <link rel="license" href="{CC_BY_URL}">
   <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/{paper['slug']}/citation.bib">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="{esc(note['title'])}">
-  <meta property="og:description" content="{esc(note['dek'])}">
+  <meta property="og:title" content="{esc(note['title'])} | Yuanzhi Liang">
+  <meta property="og:description" content="{esc(note_description)}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{esc(note['title'])}">
-  <meta name="twitter:description" content="{esc(note['dek'])}">
+  <meta name="twitter:title" content="{esc(note['title'])} | Yuanzhi Liang">
+  <meta name="twitter:description" content="{esc(note_description)}">
+  <meta name="twitter:image" content="{BASE_URL}/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {json_script(schema)}
@@ -1255,7 +1381,7 @@ def research_notes_collection_schema(
                 "@id": f"{url}#collection",
                 "url": url,
                 "name": "Research Notes by Yuanzhi Liang",
-                "description": "Long-form, source-linked explanations of selected research papers.",
+                "description": "Source-linked Research Notes on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.",
                 "inLanguage": "en",
                 "isPartOf": {"@id": WEBSITE_ID},
                 "about": {"@id": PERSON_ID},
@@ -1264,7 +1390,9 @@ def research_notes_collection_schema(
             {
                 "@type": "ItemList",
                 "@id": f"{url}#notes",
+                "url": f"{url}#notes",
                 "numberOfItems": len(notes),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
                     {
                         "@type": "ListItem",
@@ -1273,6 +1401,24 @@ def research_notes_collection_schema(
                         "name": note["title"],
                     }
                     for index, note in enumerate(notes, 1)
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{url}#breadcrumbs",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": f"{BASE_URL}/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Research Notes",
+                        "item": url,
+                    },
                 ],
             },
         ],
@@ -1315,16 +1461,20 @@ def render_research_notes_collection(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Notes | Yuanzhi Liang</title>
-  <meta name="description" content="Long-form, source-linked explanations of selected research papers by Yuanzhi Liang and collaborators.">
+  <meta name="description" content="Source-linked Research Notes by Yuanzhi Liang on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.">
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{url}">
   <link rel="license" href="{CC_BY_URL}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research Notes | Yuanzhi Liang">
-  <meta property="og:description" content="Long-form, source-linked explanations of selected research papers.">
+  <meta property="og:description" content="Source-linked Research Notes on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research Notes | Yuanzhi Liang">
+  <meta name="twitter:description" content="Source-linked Research Notes by Yuanzhi Liang on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.">
+  <meta name="twitter:image" content="{BASE_URL}/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {json_script(schema)}
@@ -1337,7 +1487,7 @@ def render_research_notes_collection(
     {home_return('en')}
     <header class="pub-page-header">
       <h1>Research Notes</h1>
-      <p>Long-form explanations for readers who want the intuition quickly and the research boundary accurately. Each note links back to the primary paper, evidence locations, and citation exports.</p>
+      <p>Long-form explanations of world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction. Each note links back to the primary paper, evidence locations, and citation exports.</p>
       <p class="collection-tools"><a href="/research/">Explore the broader research paths</a></p>
     </header>
     <div class="pub-list research-notes-list">{''.join(cards)}</div>
@@ -1356,6 +1506,8 @@ def research_hub_schema(
     prefix = "" if language == "en" else "/zh"
     url = f"{BASE_URL}{prefix}/research/"
     content = hub[language] if hub else None
+    home_label = "Home" if language == "en" else "主页"
+    hub_label = "Research" if language == "en" else "研究方向"
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -1364,11 +1516,12 @@ def research_hub_schema(
                 "@id": f"{url}#collection",
                 "url": url,
                 "name": content["title"] if content else ("Research" if language == "en" else "研究方向"),
-                "description": content["dek"] if content else (
+                "description": content.get("meta_description", content["dek"]) if content else (
                     "Research paths by Yuanzhi Liang."
                     if language == "en"
                     else "梁远智的研究方向。"
                 ),
+                **({"dateModified": hub["published_on"]} if hub and hub.get("published_on") else {}),
                 "inLanguage": "en" if language == "en" else "zh-CN",
                 "isPartOf": {"@id": WEBSITE_ID},
                 "about": {"@id": PERSON_ID},
@@ -1386,6 +1539,24 @@ def research_hub_schema(
                         "name": path[language]["title"],
                     }
                     for index, path in enumerate(sorted(paths, key=lambda item: item["order"]), 1)
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{url}#breadcrumbs",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": home_label,
+                        "item": f"{BASE_URL}/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": hub_label,
+                        "item": url,
+                    },
                 ],
             },
         ],
@@ -1471,6 +1642,7 @@ def render_research_hub(
                 f'<article class="adjacent-item"><h3><a href="{prefix}/publications/{paper["slug"]}/">'
                 f'{esc(paper["title"])}</a></h3><p>{esc(item[language])}</p></article>'
             )
+        profile = "".join(f"<p>{esc(value)}</p>" for value in content["profile_paragraphs"])
         intro = "".join(f"<p>{esc(value)}</p>" for value in content["intro"])
         closing = "".join(f"<p>{esc(value)}</p>" for value in content["closing"])
         status = (
@@ -1498,6 +1670,7 @@ def render_research_hub(
   {notes_nav}
   <a href="{prefix}/publications/"><span>{'All Publications' if is_en else '全部论文'}</span><small>{'Records, abstracts, and citations' if is_en else '论文记录、摘要与引用'}</small></a>
 </nav>
+<section class="research-intro" id="research-position">{profile}</section>
 <section class="research-intro">{intro}</section>
 <section class="research-arc-section" id="research-arc">
   <div class="section-heading"><p class="eyebrow">{'A longer arc' if is_en else '一条更长的脉络'}</p><h2>{esc(content['arc_title'])}</h2><p>{esc(content['arc_intro'])}</p></div>
@@ -1521,8 +1694,8 @@ def render_research_hub(
   <div class="adjacent-grid">{''.join(adjacent_items)}</div>
 </section>
 <section class="research-closing">{closing}</section>"""
-        title = f"{content['title']} | Yuanzhi Liang"
-        description = content["dek"]
+        title = content.get("meta_title", f"{content['title']} | Yuanzhi Liang")
+        description = meta_description(content.get("meta_description", content["dek"]))
     else:
         title = "Research | Yuanzhi Liang" if is_en else "研究方向 | 梁远智"
         description = "Research paths by Yuanzhi Liang." if is_en else "梁远智的研究方向。"
@@ -1553,6 +1726,10 @@ def render_research_hub(
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/img/liangyzh.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{BASE_URL}/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {json_script(schema)}
@@ -1585,7 +1762,22 @@ def research_path_schema(
                 "@id": f"{page_url(paper, language)}#scholarly-article",
                 "url": page_url(paper, language),
                 "name": paper["title"],
-                "author": [{"@type": "Person", "name": author} for author in paper["authors"]],
+                "author": [
+                    {
+                        "@type": "Person",
+                        "name": author,
+                        **(
+                            {
+                                "@id": PERSON_ID,
+                                "url": f"{BASE_URL}/",
+                                "sameAs": "https://orcid.org/0009-0008-2746-5947",
+                            }
+                            if author == "Yuanzhi Liang"
+                            else {}
+                        ),
+                    }
+                    for author in paper["authors"]
+                ],
                 "datePublished": paper["publication_date"],
             }
         )
@@ -1598,6 +1790,7 @@ def research_path_schema(
                 "url": url,
                 "name": local["title"],
                 "description": local["dek"],
+                "dateModified": path["published_on"],
                 "inLanguage": "en" if language == "en" else "zh-CN",
                 "isPartOf": {"@id": WEBSITE_ID},
                 "about": {"@type": "Thing", "name": local["title"]},
@@ -1606,7 +1799,9 @@ def research_path_schema(
             {
                 "@type": "ItemList",
                 "@id": f"{url}#papers",
+                "url": f"{url}#papers",
                 "numberOfItems": len(path["members"]),
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
                 "itemListElement": [
                     {
                         "@type": "ListItem",
@@ -1641,6 +1836,7 @@ def render_research_path(
 ) -> str:
     is_en = language == "en"
     local = path[language]
+    path_description = meta_description(local["dek"])
     prefix = "" if is_en else "/zh"
     lang_code = "en" if is_en else "zh-CN"
     other_code = "zh-CN" if is_en else "en"
@@ -1700,7 +1896,7 @@ def render_research_path(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(local['title'])} | Yuanzhi Liang</title>
-  <meta name="description" content="{esc(local['dek'])}">
+  <meta name="description" content="{esc(path_description)}">
   <meta name="robots" content="{robots}">
   <link rel="canonical" href="{url}">
   <link rel="alternate" hreflang="{lang_code}" href="{url}">
@@ -1710,9 +1906,13 @@ def render_research_path(
   <link rel="license" href="{CC_BY_URL}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{esc(local['title'])} | Yuanzhi Liang">
-  <meta property="og:description" content="{esc(local['dek'])}">
+  <meta property="og:description" content="{esc(path_description)}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/img/liangyzh.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{esc(local['title'])} | Yuanzhi Liang">
+  <meta name="twitter:description" content="{esc(path_description)}">
+  <meta name="twitter:image" content="{BASE_URL}/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {json_script(schema)}
@@ -1753,6 +1953,32 @@ def public_research_paths_record(
     *,
     include_review: bool = False,
 ) -> dict[str, Any]:
+    homepage_record = None
+    if hub and hub.get("homepage"):
+        homepage_record = {}
+        for language in ("en", "zh"):
+            local = hub["homepage"][language]
+            homepage_record["zh-CN" if language == "zh" else "en"] = {
+                key: value
+                for key, value in local.items()
+                if key != "areas"
+            }
+            homepage_record["zh-CN" if language == "zh" else "en"]["areas"] = [
+                {
+                    **area,
+                    "papers": [
+                        {
+                            "paper_slug": slug,
+                            "paper_urls": {
+                                "en": page_url(papers_by_slug[slug], "en"),
+                                "zh-CN": page_url(papers_by_slug[slug], "zh"),
+                            },
+                        }
+                        for slug in area["paper_slugs"]
+                    ],
+                }
+                for area in local["areas"]
+            ]
     return {
         "schema_version": 1,
         "canonical_url": f"{BASE_URL}/research/",
@@ -1762,6 +1988,7 @@ def public_research_paths_record(
                 "status": hub["status"],
                 **({"published_on": hub["published_on"]} if hub.get("published_on") else {}),
                 "content": {"en": hub["en"], "zh-CN": hub["zh"]},
+                **({"homepage": homepage_record} if homepage_record else {}),
                 "arc": hub["arc"],
                 "horizon": hub["horizon"],
                 "methodology": hub["methodology"],
@@ -1977,6 +2204,7 @@ def csl_item(paper: dict[str, Any]) -> dict[str, Any]:
 def public_record(
     paper: dict[str, Any],
     paper_paths: list[tuple[dict[str, Any], dict[str, Any]]] | None = None,
+    homepage_areas: list[str] | None = None,
 ) -> dict[str, Any]:
     paper_paths = paper_paths or []
     return {
@@ -2068,6 +2296,7 @@ def public_record(
             }
             for path, member in paper_paths
         ],
+        **({"homepage_areas": homepage_areas} if homepage_areas else {}),
         "citation": csl_item(paper),
         "resources": paper["links"],
     }
@@ -2106,6 +2335,14 @@ def llms_txt(
                 f"- [研究方向]({BASE_URL}/zh/research/): {hub['zh']['dek']}",
                 f"- [Research path data]({BASE_URL}/research/paths.json): bilingual path-to-paper relationships.",
                 "",
+                "## Research profile",
+                "",
+                *hub["en"]["profile_paragraphs"],
+                "",
+                "## 中文研究简介",
+                "",
+                *hub["zh"]["profile_paragraphs"],
+                "",
                 "## Research paths",
                 "",
             ]
@@ -2115,6 +2352,24 @@ def llms_txt(
                 f"- [{path['en']['title']}]({research_path_url(path, 'en')}) — {path['en']['dek']}"
             )
         lines.append("")
+        if hub.get("homepage"):
+            lines.extend(["## Selected research areas", ""])
+            for area in hub["homepage"]["en"]["areas"]:
+                lines.extend(
+                    [
+                        f"### {area['title']}",
+                        "",
+                        area["dek"],
+                        "",
+                    ]
+                )
+                for slug in area["paper_slugs"]:
+                    paper = papers_by_slug[slug]
+                    lines.append(
+                        f"- [{paper_discovery_label(paper)}]({page_url(paper, 'en')}) — "
+                        f"{paper['en']['summary']} Keywords: {', '.join(paper['keywords'][:5])}."
+                    )
+                lines.append("")
     public_notes = published_notes(notes)
     if public_notes:
         lines.extend(
@@ -2142,7 +2397,10 @@ def llms_txt(
         suffix = f" — {paper['venue']} {paper['year']}"
         if identifiers:
             suffix += f"; {', '.join(identifiers)}"
-        lines.append(f"- [{paper['title']}]({page_url(paper, 'en')}){suffix}.")
+        lines.append(
+            f"- [{paper_discovery_label(paper)}]({page_url(paper, 'en')}){suffix} — "
+            f"{paper['en']['summary']} Keywords: {', '.join(paper['keywords'][:5])}."
+        )
     lines.extend(
         [
             "",
@@ -2191,7 +2449,12 @@ def llms_full_txt(
                 f"- Chinese page: {BASE_URL}/zh/research/",
                 "",
                 local["dek"],
+                *local["profile_paragraphs"],
                 *local["intro"],
+                "",
+                "### Chinese research profile",
+                "",
+                *hub["zh"]["profile_paragraphs"],
                 "",
                 f"### {local['methodology_title']}",
                 "",
@@ -2200,6 +2463,17 @@ def llms_full_txt(
         )
         for item in hub["methodology"]:
             lines.extend([f"#### {item['en']['heading']}", "", item["en"]["text"], ""])
+        if hub.get("homepage"):
+            lines.extend(["### Selected research areas", ""])
+            for area in hub["homepage"]["en"]["areas"]:
+                lines.extend([f"#### {area['title']}", "", area["dek"], ""])
+                for slug in area["paper_slugs"]:
+                    paper = papers_by_slug[slug]
+                    lines.append(
+                        f"- [{paper_discovery_label(paper)}]({page_url(paper, 'en')}) — "
+                        f"{paper['en']['summary']} Keywords: {', '.join(paper['keywords'][:5])}."
+                    )
+                lines.append("")
         lines.extend([f"### {local['adjacent_title']}", "", local["adjacent_intro"], ""])
         for item in hub["adjacent"]:
             paper = papers_by_slug[item["paper_slug"]]
@@ -2273,7 +2547,7 @@ def llms_full_txt(
         )
         lines.extend(
             [
-                f"## {paper['title']}",
+                f"## {paper_discovery_label(paper)}",
                 "",
                 f"- Canonical record: {page_url(paper, 'en')}",
                 f"- Chinese record: {page_url(paper, 'zh')}",
@@ -2346,11 +2620,11 @@ def atom_feed(
     <summary>{xml_escape(note['dek'])} Based on: {xml_escape(paper['title'])}.</summary>
   </entry>"""
         )
-    for paper in papers[:20]:
+    for paper in papers:
         url = page_url(paper, "en")
         entries.append(
             f"""  <entry>
-    <title>{xml_escape(paper['title'])}</title>
+    <title>{xml_escape(paper_discovery_label(paper))}</title>
     <id>{url}</id>
     <link href="{url}"/>
     <updated>{paper['source_checked']}T00:00:00+08:00</updated>
@@ -2378,10 +2652,13 @@ def sitemap(
     hub: dict[str, Any] | None,
     paths: list[dict[str, Any]],
 ) -> str:
+    homepage_modified = max(p["source_checked"] for p in papers)
+    if hub and hub["status"] == "published":
+        homepage_modified = max(homepage_modified, hub["published_on"])
     rows = [
         (
             f"{BASE_URL}/",
-            max(p["source_checked"] for p in papers),
+            homepage_modified,
             None,
             None,
         ),
@@ -2529,6 +2806,8 @@ def render_homepage_research(
     source: str,
     hub: dict[str, Any] | None,
     paths: list[dict[str, Any]],
+    papers: list[dict[str, Any]],
+    notes: list[dict[str, Any]],
     *,
     preview: bool = False,
 ) -> str:
@@ -2536,7 +2815,8 @@ def render_homepage_research(
     source = link_homepage_publication_titles(source)
     source = normalize_homepage_publication_venues(source)
     if not hub:
-        return replace_homepage_block(source, "RESEARCH_PATHS", "")
+        source = replace_homepage_block(source, "RESEARCH_PATHS", "")
+        return replace_homepage_block(source, "HOMEPAGE_SELECTED", None)
     if preview or hub["status"] == "ready_for_review":
         public_robots = (
             '<meta name="robots" '
@@ -2553,7 +2833,113 @@ def render_homepage_research(
         f'\t\t\t<p>{esc(paragraph)}</p>' for paragraph in hub["en"]["profile_paragraphs"]
     )
     source = replace_homepage_block(source, "RESEARCH_PROFILE", profile)
-    return replace_homepage_block(source, "RESEARCH_PATHS", "")
+    source = replace_homepage_block(source, "RESEARCH_PATHS", "")
+    homepage = hub.get("homepage")
+    if not homepage:
+        return replace_homepage_block(source, "HOMEPAGE_SELECTED", None)
+
+    papers_by_slug = {paper["slug"]: paper for paper in papers}
+    notes_by_slug = {note["paper_slug"]: note for note in notes}
+    memberships = path_memberships(paths)
+    areas = []
+    item_lists = []
+    for area in homepage["en"]["areas"]:
+        cards = []
+        item_elements = []
+        for position, slug in enumerate(area["paper_slugs"], 1):
+            paper = papers_by_slug[slug]
+            note = notes_by_slug.get(slug)
+            path_links = "".join(
+                f'<a class="homepage-paper-path" href="{research_path_url(path, "en")}">'
+                f'{esc(path["en"]["short_title"])}</a>'
+                for path, _member in memberships.get(slug, [])
+            )
+            note_link = (
+                f'<a class="homepage-paper-note" href="{research_note_url(note)}">Research Note</a>'
+                if note
+                else ""
+            )
+            primary_link = primary_url(paper)
+            project_link = next(
+                (
+                    link["url"]
+                    for link in paper.get("links", [])
+                    if link.get("label", "").lower() in {"project", "homepage"}
+                ),
+                None,
+            )
+            project_anchor = (
+                f'<a href="{esc(project_link)}" target="_blank" rel="noopener noreferrer">Project page</a>'
+                if project_link
+                else ""
+            )
+            cards.append(
+                f'''<article class="homepage-paper-card">
+  <h4><a href="{page_url(paper, "en")}">{esc(paper["title"])}</a></h4>
+  <p class="homepage-paper-meta">{esc(venue_line(paper, "en"))}</p>
+  <p>{esc(paper["en"]["summary"])}</p>
+  <p class="homepage-paper-links"><a class="homepage-paper-overview" href="{page_url(paper, "en")}">Paper overview</a>{project_anchor}<a href="{esc(primary_link)}" target="_blank" rel="noopener noreferrer">Primary paper</a>{note_link}{path_links}</p>
+</article>'''
+            )
+            item_elements.append(
+                {
+                    "@type": "ListItem",
+                    "position": position,
+                    "url": page_url(paper, "en"),
+                    "name": paper["title"],
+                }
+            )
+        areas.append(
+            f'''<section class="homepage-research-area" id="{esc(area["key"])}" data-homepage-area="{esc(area["key"])}" role="region" aria-labelledby="{esc(area["key"])}-title">
+  <h3 id="{esc(area["key"])}-title">{esc(area["title"])}</h3>
+  <p>{esc(area["dek"])}</p>
+  <div class="homepage-paper-grid">{"".join(cards)}</div>
+</section>'''
+        )
+        item_lists.append(
+            {
+                "@type": "ItemList",
+                "@id": f"{BASE_URL}/#{area['key']}",
+                "url": f"{BASE_URL}/#{area['key']}",
+                "name": area["title"],
+                "description": area["dek"],
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": item_elements,
+            }
+        )
+    filter_buttons = (
+        '<button type="button" class="homepage-filter-button is-active" '
+        'data-homepage-filter="all" aria-pressed="true">All selected research</button>'
+        + "".join(
+        f'<button type="button" class="homepage-filter-button" '
+        f'data-homepage-filter="{esc(area["key"])}" aria-pressed="false">{esc(area["title"])}</button>'
+        for index, area in enumerate(homepage["en"]["areas"])
+        )
+    )
+    selected = f'''<section id="selected-research" class="homepage-selected-research" aria-labelledby="selected-research-title">
+  <div class="homepage-section-heading">
+    <h2 id="selected-research-title">{esc(homepage["en"]["title"])}</h2>
+    <p>{esc(homepage["en"]["dek"])}</p>
+  </div>
+  <div class="homepage-filter" role="group" aria-label="Filter selected research">{filter_buttons}</div>
+  {"".join(areas)}
+  <div class="homepage-research-actions"><a class="primary" href="https://akira-l.github.io/publications/">{esc(homepage["en"]["all_label"])}</a><a href="https://scholar.google.com/citations?user=YUjR-z8AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">{esc(homepage["en"]["scholar_label"])}</a></div>
+</section>'''
+    source = replace_homepage_block(source, "HOMEPAGE_SELECTED", selected)
+    item_schema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": f"{BASE_URL}/#selected-research",
+        "url": f"{BASE_URL}/#selected-research",
+        "name": homepage["en"]["title"],
+        "description": homepage["en"]["dek"],
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "isPartOf": {"@id": WEBSITE_ID},
+        "mainEntityOfPage": {"@id": f"{BASE_URL}/#webpage"},
+        "itemListElement": item_lists,
+    }
+    schema_html = f'<script type="application/ld+json">{json.dumps(item_schema, ensure_ascii=False)}</script>'
+    return replace_homepage_block(source, "HOMEPAGE_SELECTED_SCHEMA", schema_html)
 
 
 def author_review(papers: list[dict[str, Any]]) -> str:
@@ -2824,8 +3210,8 @@ def validate_research_notes(
     notes = data.get("notes")
     if data.get("schema_version") != 1 or not isinstance(notes, list):
         raise ValueError("data/research-notes.json must use schema_version 1 and contain notes")
-    if len(notes) > 13:
-        raise ValueError(f"expected at most 13 Research Notes, found {len(notes)}")
+    if len(notes) > 19:
+        raise ValueError(f"expected at most 19 Research Notes, found {len(notes)}")
     if expected_count is not None and len(notes) != expected_count:
         raise ValueError(f"expected {expected_count} Research Notes, found {len(notes)}")
     required = {
@@ -2995,6 +3381,35 @@ def validate_research_paths(
             for slug in slugs:
                 if slug not in papers_by_slug:
                     raise ValueError(f"Research hub references unknown paper {slug}")
+        homepage = hub.get("homepage")
+        if homepage is not None:
+            if set(homepage) != {"en", "zh"}:
+                raise ValueError("Research hub homepage must contain en and zh")
+            area_keys: dict[str, set[str]] = {}
+            for language in ("en", "zh"):
+                local = homepage.get(language, {})
+                if not isinstance(local.get("areas"), list) or len(local["areas"]) != 2:
+                    raise ValueError(f"Research hub homepage {language} must contain two areas")
+                if not local.get("title") or not local.get("dek"):
+                    raise ValueError(f"Research hub homepage {language} is missing title or dek")
+                if not local.get("all_label") or not local.get("scholar_label"):
+                    raise ValueError(f"Research hub homepage {language} is missing action labels")
+                keys: set[str] = set()
+                for area in local["areas"]:
+                    key = area.get("key")
+                    slugs = area.get("paper_slugs")
+                    if not key or key in keys or not isinstance(slugs, list) or not slugs:
+                        raise ValueError(f"Research hub homepage {language} has an invalid area")
+                    keys.add(key)
+                    for slug in slugs:
+                        if slug not in papers_by_slug:
+                            raise ValueError(f"Research hub homepage references unknown paper {slug}")
+                area_keys[language] = keys
+            if area_keys["en"] != area_keys["zh"]:
+                raise ValueError("Research hub homepage English and Chinese area keys differ")
+            english_slugs = [slug for area in homepage["en"]["areas"] for slug in area["paper_slugs"]]
+            if len(english_slugs) != len(set(english_slugs)):
+                raise ValueError("Research hub homepage repeats a paper slug")
         count = research_hub_word_count(hub)
         if not 850 <= count <= 1300:
             raise ValueError(f"Research hub has {count} English words; expected 850–1300")
@@ -3070,11 +3485,18 @@ def build_outputs(
     papers_by_slug = {paper["slug"]: paper for paper in papers}
     notes_by_slug = {note["paper_slug"]: note for note in notes}
     memberships = path_memberships(paths)
+    homepage_areas_by_slug: dict[str, list[str]] = defaultdict(list)
+    if hub and hub.get("homepage"):
+        for area in hub["homepage"]["en"]["areas"]:
+            for slug in area["paper_slugs"]:
+                homepage_areas_by_slug[slug].append(area["key"])
     outputs: dict[Path, str] = {
         Path("index.html"): render_homepage_research(
             homepage_source,
             hub,
             paths,
+            papers,
+            notes,
             preview=preview,
         ),
         Path("publications/index.html"): render_collection(papers, "en", notes_by_slug, memberships),
@@ -3102,7 +3524,14 @@ def build_outputs(
         )
         + "\n",
         Path("publications/records.json"): json.dumps(
-            [public_record(paper, memberships.get(paper["slug"], [])) for paper in papers],
+            [
+                public_record(
+                    paper,
+                    memberships.get(paper["slug"], []),
+                    homepage_areas_by_slug.get(paper["slug"]),
+                )
+                for paper in papers
+            ],
             ensure_ascii=False,
             indent=2,
         )
@@ -3135,7 +3564,15 @@ def build_outputs(
             json.dumps(csl_item(paper), ensure_ascii=False, indent=2) + "\n"
         )
         outputs[citation_dir / "record.json"] = (
-            json.dumps(public_record(paper, paper_path_items), ensure_ascii=False, indent=2)
+            json.dumps(
+                public_record(
+                    paper,
+                    paper_path_items,
+                    homepage_areas_by_slug.get(paper["slug"]),
+                ),
+                ensure_ascii=False,
+                indent=2,
+            )
             + "\n"
         )
     for note in notes:
@@ -3267,21 +3704,22 @@ def main() -> int:
         notes = validate_research_notes(
             {"schema_version": 1, "notes": merge_unique_records(public_notes, review_notes, "paper_slug", "Research Note")},
             papers_by_slug,
-            expected_count=13,
+            expected_count=19,
         )
-        review_path_data = json.loads(REVIEW_PATHS_PATH.read_text(encoding="utf-8"))
-        review_hub, review_paths = validate_research_paths(
-            review_path_data, papers_by_slug, allowed_statuses={"ready_for_review"}
-        )
-        if public_hub is not None and review_hub is not None:
-            raise ValueError("Research hub exists in both public and review data")
-        hub = public_hub or review_hub
-        combined_paths = merge_unique_records(public_paths, review_paths, "slug", "Research Path")
-        hub, paths = validate_research_paths(
-            {"schema_version": 1, "hub": hub, "paths": combined_paths},
-            papers_by_slug,
-            expected_count=3,
-        )
+        if REVIEW_PATHS_PATH.exists():
+            review_path_data = json.loads(REVIEW_PATHS_PATH.read_text(encoding="utf-8"))
+            review_hub, review_paths = validate_research_paths(
+                review_path_data, papers_by_slug, allowed_statuses={"ready_for_review"}
+            )
+            hub = review_hub or public_hub
+            combined_paths = merge_unique_records(public_paths, review_paths, "slug", "Research Path")
+            hub, paths = validate_research_paths(
+                {"schema_version": 1, "hub": hub, "paths": combined_paths},
+                papers_by_slug,
+                expected_count=3,
+            )
+        else:
+            hub, paths = public_hub, public_paths
     homepage_source = (ROOT / "index.html").read_text(encoding="utf-8")
     outputs = build_outputs(
         papers,

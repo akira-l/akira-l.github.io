@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Yuanzhi Liang</title>
-  <meta name="description" content="What information must an AI system represent to generalize beyond its training distribution, and how should new evidence update the system after pre-training?">
+  <title>Research | Physical AI, World Models &amp; Video Diffusion Post-Training | Yuanzhi Liang</title>
+  <meta name="description" content="Research on physical AI, world models, video diffusion post-training, visual preference optimization, reward modeling, process-level credit assignment, unified multimodal models.">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/research/">
   <link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/">
@@ -13,10 +13,14 @@
   <link rel="alternate" type="application/json" title="Research path data" href="/research/paths.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Research | Yuanzhi Liang">
-  <meta property="og:description" content="What information must an AI system represent to generalize beyond its training distribution, and how should new evidence update the system after pre-training?">
+  <meta property="og:title" content="Research | Physical AI, World Models &amp; Video Diffusion Post-Training | Yuanzhi Liang">
+  <meta property="og:description" content="Research on physical AI, world models, video diffusion post-training, visual preference optimization, reward modeling, process-level credit assignment, unified multimodal models.">
   <meta property="og:url" content="https://akira-l.github.io/research/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research | Physical AI, World Models &amp; Video Diffusion Post-Training | Yuanzhi Liang">
+  <meta name="twitter:description" content="Research on physical AI, world models, video diffusion post-training, visual preference optimization, reward modeling, process-level credit assignment, unified multimodal models.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {
@@ -27,7 +31,8 @@
       "@id": "https://akira-l.github.io/research/#collection",
       "url": "https://akira-l.github.io/research/",
       "name": "Research",
-      "description": "What information must an AI system represent to generalize beyond its training distribution, and how should new evidence update the system after pre-training?",
+      "description": "Research on physical AI, world models, video diffusion post-training, visual preference optimization, reward modeling, process-level credit assignment, unified multimodal models.",
+      "dateModified": "2026-12-14",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -63,6 +68,24 @@
           "name": "Semantic Motion and Embodied Interaction"
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://akira-l.github.io/research/"
+        }
+      ]
     }
   ]
 }
@@ -77,7 +100,7 @@
   <main id="main" class="research-container"><nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav><header class="research-hero">
   <p class="eyebrow">Research map</p>
   <h1>Research</h1>
-  <p class="research-dek">What information must an AI system represent to generalize beyond its training distribution, and how should new evidence update the system after pre-training?</p>
+  <p class="research-dek">How can visual systems model the physical world, generate coherent futures, and improve through reliable feedback?</p>
 
   <p class="language-switch"><a href="https://akira-l.github.io/zh/research/" hreflang="zh-CN">中文</a></p>
 </header>
@@ -86,6 +109,7 @@
   <a href="/research-notes/"><span>Research Notes</span><small>Long-form paper explanations</small></a>
   <a href="/publications/"><span>All Publications</span><small>Records, abstracts, and citations</small></a>
 </nav>
+<section class="research-intro" id="research-position"><p>My research lies at the intersection of computer vision, generative modeling, and physical AI. I study how visual and multimodal models learn representations of objects, scenes, motion, and interactions that remain consistent over time and support prediction. My current work spans world models, video diffusion, 3D scene reconstruction, human motion generation, virtual human synthesis, and multimodal representation learning, with emphasis on spatial structure, affordances, and action-conditioned dynamics. The goal is to move visual generation beyond appearance matching toward models that predict how the world changes.</p><p>I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from verified interaction.</p></section>
 <section class="research-intro"><p>Modern visual models derive much of their breadth from scaling data, model capacity, and computation. This paradigm is powerful, but learning remains bounded by information collected before deployment. A model may generalize beyond individual examples, yet offline training does not specify what new evidence it should collect when its predictions fail. My research is motivated by this gap between offline generalization and continued adaptation. Across my work, the question develops in stages: whether representations generalize beyond training samples; whether they capture task-relevant relationships and temporal state; and whether a model can improve from imperfect reward or preference feedback after pre-training.</p><p>Post-training lets a model learn from evaluations of its own outputs, but it is not yet interactive learning: prompts and evaluators are predefined, and outputs do not change an external environment. My longer-term goal is to close the loop between prediction, action, and observation. An agent should evaluate candidate actions, observe the resulting state transition, and use the outcome to update its model or policy. Digital environments support scalable studies of memory, tools, exploration, and continual adaptation; physical environments introduce geometry, dynamics, uncertainty, and safety constraints. The three paths below study requirements for learning from experience, not components of one architecture.</p></section>
 <section class="research-arc-section" id="research-arc">
   <div class="section-heading"><p class="eyebrow">A longer arc</p><h2>From fixed datasets to feedback-driven learning</h2><p>The first three themes broaden what a model represents: discriminative features, task-relevant semantics, and persistent scene state. The fourth changes the optimization setting by learning from evaluations of model-generated outputs. This progression connects research questions, not architectures, and does not imply direct technical inheritance.</p></div>
@@ -102,14 +126,14 @@
   <p class="path-number">01</p>
   <h2><a href="/research/video-generation-world-models/">Video Generation and World Models</a></h2>
   <p class="path-question">What separates a video generator that produces plausible clips from a world model that maintains state and predicts future observations consistently?</p>
-  <p>Studying the requirements that connect video generation to world modeling: spatial control, long-range temporal consistency, persistent state, and action-conditioned prediction.</p>
+  <p>How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.</p>
   <p class="path-paper-line">IcoCap · VAST 1.0 · FreeLong · TeleWorld · TeleBoost · TaRoS · …</p>
   <a class="path-arrow" href="/research/video-generation-world-models/">Follow this path <span aria-hidden="true">→</span></a>
 </article><article class="research-path-card path-card-2">
   <p class="path-number">02</p>
   <h2><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a></h2>
   <p class="path-question">How should a visual generative model be updated when the available reward is incomplete, uncertain, or too coarse to identify which parts of the generation process should change?</p>
-  <p>Studying how reward validity, uncertainty, and credit assignment determine the reliability of post-training for visual generative models.</p>
+  <p>Studying how reward validity, uncertainty, visual preference optimization, reward modeling, and process-level credit assignment shape reliable video diffusion post-training.</p>
   <p class="path-paper-line">VrR-VG · ELP · MHEM · IcoCap · ViPO · BPGO · …</p>
   <a class="path-arrow" href="/research/trustworthy-visual-post-training/">Follow this path <span aria-hidden="true">→</span></a>
 </article><article class="research-path-card path-card-3">

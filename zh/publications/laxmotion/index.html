@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation 中文解读 | 梁远智</title>
+  <title>LaxMotion | 论文解读 | 梁远智</title>
   <meta name="description" content="LaxMotion 不使用直接 3D pose 监督，而是把 3D motion 学习为对全局轨迹与单目 2D 运动学线索的一致解释，再以视角一致、朝向连贯和结构稳定的正则进行约束。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/laxmotion/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation 中文解读 | 梁远智">
+  <meta property="og:title" content="LaxMotion | 论文解读 | 梁远智">
   <meta property="og:description" content="LaxMotion 不使用直接 3D pose 监督，而是把 3D motion 学习为对全局轨迹与单目 2D 运动学线索的一致解释，再以视角一致、朝向连贯和结构稳定的正则进行约束。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/laxmotion/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation 中文解读 | 梁远智">
+  <meta name="twitter:title" content="LaxMotion | 论文解读 | 梁远智">
   <meta name="twitter:description" content="LaxMotion 不使用直接 3D pose 监督，而是把 3D motion 学习为对全局轨迹与单目 2D 运动学线索的一致解释，再以视角一致、朝向连贯和结构稳定的正则进行约束。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
@@ -36,15 +36,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/laxmotion/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/laxmotion/",
+      "name": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
+      "description": "LaxMotion 不使用直接 3D pose 监督，而是把 3D motion 学习为对全局轨迹与单目 2D 运动学线索的一致解释，再以视角一致、朝向连贯和结构稳定的正则进行约束。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/laxmotion/#explainer",
       "url": "https://akira-l.github.io/zh/publications/laxmotion/",
       "headline": "论文解读：LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
       "description": "LaxMotion 不使用直接 3D pose 监督，而是把 3D motion 学习为对全局轨迹与单目 2D 运动学线索的一致解释，再以视角一致、朝向连贯和结构稳定的正则进行约束。",
+      "keywords": [
+        "3D human motion",
+        "relaxed supervision",
+        "motion generation",
+        "structural consistency",
+        "generalization"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -78,6 +103,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -107,6 +134,11 @@
         "https://arxiv.org/pdf/2511.11368"
       ],
       "url": "https://arxiv.org/abs/2511.11368",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/laxmotion/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/laxmotion/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "European Conference on Computer Vision (ECCV 2026)"

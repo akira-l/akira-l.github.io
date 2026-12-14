@@ -1,10 +1,83 @@
 # Author verification checklist
 
-Generated from `data/publications.json`. **23 of 23 records are author-verified.**
+Generated from `data/publications.json`. **29 of 29 records are author-verified.**
 
 For each paper, confirm: exact title and author order; venue/status/date; abstract version; method names; evaluation wording; limitations; and the citation-ready sentence. Scientific claims must cite the paper, not the explainer.
 
 Known corrections already incorporated include the current AntEval title and metrics, TaRoS v4 method description, InterSyn INS/REC formulation, VAST StoryForge/VisionForge stages, IcoCap ICS/VGC components, Rain-One-Go CCN/RainDS design, MHEM expansion and final issue metadata, and `Haibin Huang` spelling.
+
+## [x] SURE — Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training
+
+- Authors: Rui Li, Yuanzhi Liang, Ke Hao, Ziqiao Weng, Haibin Huang, Chi Zhang, and XueLong Li
+- Publication: AAAI 2027 (accepted) · 2027 · forthcoming
+- Citation status/version: forthcoming; Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)
+- Identifiers: arXiv `2608.06125`
+- Checked source: [arXiv record](https://arxiv.org/abs/2608.06125) (arXiv:2608.06125v1)
+- Author verification: approved 2026-12-11.
+- Bibliographic note to approve: The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.
+- English summary: SURE models latent rewards as distributions and uses uncertainty to weight dense feedback along denoising transitions in image and video diffusion post-training.
+- 中文摘要：SURE 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。
+- Citation-ready sentence: Li et al. propose SURE, a latent-space diffusion post-training framework that learns reward distributions and uses uncertainty-guided feedback to weight local denoising updates for image and video generation.
+
+## [x] Counterfactual Velocity Steering — Counterfactual Velocity Steering for World Action Models
+
+- Authors: Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li
+- Publication: arXiv · 2026
+- Citation status/version: preprint; arXiv
+- Identifiers: arXiv `2611.30204`
+- Checked source: [arXiv record](https://arxiv.org/abs/2611.30204) (arXiv:2611.30204v1)
+- Author verification: approved 2026-12-11.
+- English summary: Counterfactual Velocity Steering diagnoses shared transport in flow-based world action models and applies geometry-calibrated correction to task-irrelevant action velocity.
+- 中文摘要：Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。
+- Citation-ready sentence: Zhan et al. study counterfactual velocity correction in world action models and propose geometry-calibrated orthogonal debiasing that preserves shared transport while reducing task-irrelevant components.
+
+## [x] TelePhysica — TelePhysica: Agentic Reconstruction of Physically Interactive Scenes
+
+- Authors: Ruiqi Shu, Xufeng Zhan, Yuanzhi Liang, Haibin Huang, Chi Zhang, and Xuelong Li
+- Publication: arXiv · 2026
+- Citation status/version: preprint; arXiv
+- Identifiers: arXiv `2611.18078`
+- Checked source: [arXiv record](https://arxiv.org/abs/2611.18078) (arXiv:2611.18078v1)
+- Author verification: approved 2026-12-11.
+- English summary: TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.
+- 中文摘要：TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。
+- Citation-ready sentence: Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation.
+
+## [x] MotionCore — MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics
+
+- Authors: Zheng Wang, Zhengwei Gong, Yuanzhi Liang, Haibin Huang, and Chi Zhang
+- Publication: arXiv · 2026
+- Citation status/version: preprint; arXiv
+- Identifiers: arXiv `2611.08904`
+- Checked source: [arXiv record](https://arxiv.org/abs/2611.08904) (arXiv:2611.08904v3)
+- Author verification: approved 2026-12-11.
+- English summary: MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.
+- 中文摘要：MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。
+- Citation-ready sentence: Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation.
+
+## [x] GenTA — Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation
+
+- Authors: Ziqiao Weng, Yuanzhi Liang, Haibin Huang, Weidong Cai, and Xuelong Li
+- Publication: arXiv · 2026
+- Citation status/version: preprint; arXiv
+- Identifiers: arXiv `2611.07648`
+- Checked source: [arXiv record](https://arxiv.org/abs/2611.07648) (arXiv:2611.07648v3)
+- Author verification: approved 2026-12-11.
+- English summary: GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.
+- 中文摘要：GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。
+- Citation-ready sentence: Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following.
+
+## [x] BiSe — Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models
+
+- Authors: Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li
+- Publication: arXiv · 2026
+- Citation status/version: preprint; arXiv
+- Identifiers: arXiv `2609.08282`
+- Checked source: [arXiv record](https://arxiv.org/abs/2609.08282) (arXiv:2609.08282v2)
+- Author verification: approved 2026-12-11.
+- English summary: BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.
+- 中文摘要：BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。
+- Citation-ready sentence: Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data.
 
 ## [x] Embodied Brains Roadmap — From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence
 
@@ -26,8 +99,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2602.07595`
 - Checked source: [arXiv record](https://arxiv.org/abs/2602.07595) (arXiv:2602.07595v1)
 - Author verification: approved 2026-07-31.
-- English summary: TeleBoost treats video post-training as a staged, stability-constrained system that connects supervised policy shaping, reward-driven reinforcement learning, and preference-based refinement while diagnosing costly rollouts, compounding temporal failures, and uncertain feedback.
-- 中文摘要：TeleBoost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven RL 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。
+- English summary: TeleBoost organizes video diffusion post-training into supervised shaping, reward-driven reinforcement learning, and preference refinement with stability diagnostics.
+- 中文摘要：TeleBoost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。
 - Citation-ready sentence: Liang et al. present TeleBoost, a stability-constrained video-generation post-training framework that stages supervised policy shaping, reward-driven reinforcement learning, and preference refinement to improve fidelity, controllability, temporal coherence, and prompt adherence.
 
 ## [x] RL for Visual Generative Models — Integrating reinforcement learning with visual generative models: foundations and advances
@@ -51,8 +124,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2511.18719`
 - Checked source: [CVF open-access paper](https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Seeing_What_Matters_Visual_Preference_Policy_Optimization_for_Visual_Generation_CVPR_2026_paper.html) (CVPR 2026 open-access version; arXiv:2511.18719v4 checked for revision date)
 - Author verification: approved 2026-07-31.
-- English summary: ViPO turns one scalar reward per generated sample into spatially and temporally structured, pixel-level advantage maps, using pretrained vision features to focus GRPO updates on perceptually important regions while retaining the standard training pipeline.
-- 中文摘要：ViPO 把每个生成样本的单一标量 reward 转换为空间和时间结构化的像素级 advantage map，利用预训练视觉特征把 GRPO 更新集中到感知上重要的区域，同时保留标准训练流程。
+- English summary: ViPO turns sample-level visual preference rewards into spatial and temporal advantage maps, focusing GRPO updates on perceptually important regions.
+- 中文摘要：ViPO 将样本级视觉偏好奖励转化为空间和时间优势图，使 GRPO 更新集中到感知上重要的区域。
 - Citation-ready sentence: Ni et al. propose Visual Preference Policy Optimization (ViPO), which uses a perceptual structuring module to transform scalar rewards into spatially and temporally aware pixel-level advantages for GRPO-based image and video generation.
 
 ## [x] RATS — Reward-Aware Trajectory Shaping for Few-step Visual Generation
@@ -90,8 +163,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Checked source: [arXiv record](https://arxiv.org/abs/2604.19234) (arXiv:2604.19234v2)
 - Author verification: approved 2026-07-31.
 - Bibliographic note to approve: The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.
-- English summary: OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.
-- 中文摘要：OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。
+- English summary: OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.
+- 中文摘要：OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。
 - Citation-ready sentence: Li et al. propose Objective-aware Trajectory Credit Assignment (OTCA), which decomposes credit across denoising steps and adaptively allocates multiple reward objectives to provide structured supervision for GRPO-based image and video generation.
 
 ## [x] BPGO — Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation
@@ -127,8 +200,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2601.00051`
 - Checked source: [arXiv record](https://arxiv.org/abs/2601.00051) (arXiv:2601.00051v1)
 - Author verification: approved 2026-07-31.
-- English summary: TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.
-- 中文摘要：TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。
+- English summary: TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.
+- 中文摘要：TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。
 - Citation-ready sentence: Chen et al. present TeleWorld, a closed-loop 4D world-model framework in which generated video is reconstructed into a persistent spatiotemporal state that guides subsequent generation, with hierarchical planning and distillation supporting long-horizon real-time synthesis.
 
 ## [x] Uni-Inter — Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts
@@ -139,8 +212,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: DOI `10.1145/3757377.3763954`, arXiv `2511.13032`
 - Checked source: [ACM version of record](https://dl.acm.org/doi/10.1145/3757377.3763954) (SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract)
 - Author verification: approved 2026-07-31.
-- English summary: Uni-Inter represents human–human, human–object, and human–scene interactions in one Unified Interactive Volume and predicts motion probabilistically joint by joint, enabling one task-agnostic model to reason over heterogeneous and compound interaction contexts.
-- 中文摘要：Uni-Inter 用 Unified Interactive Volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。
+- English summary: Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.
+- 中文摘要：Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。
 - Citation-ready sentence: Liu et al. propose Uni-Inter, a task-agnostic 3D motion-generation framework that encodes human, object, and scene entities in a Unified Interactive Volume and performs joint-wise probabilistic motion prediction.
 
 ## [x] InterSyn — InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild

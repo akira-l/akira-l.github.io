@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>论文与解读 | 梁远智</title>
-  <meta name="description" content="梁远智的论文目录与中文解读，包含论文摘要、简要介绍、Related Work 定位和 BibTeX/RIS/CSL 引用下载。">
+  <title>论文与解读 | 物理智能、世界模型与视频扩散后训练 | 梁远智</title>
+  <meta name="description" content="梁远智关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作和多模态学习的论文目录与中文解读，包含摘要和引用。">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/">
   <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/">
@@ -16,16 +16,16 @@
   <link rel="alternate" type="text/plain" title="Plain-text publication index" href="/llms.txt">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="论文与解读 | 梁远智">
-  <meta property="og:description" content="梁远智的论文目录与中文解读，包含论文摘要、简要介绍、Related Work 定位和 BibTeX/RIS/CSL 引用下载。">
+  <meta property="og:title" content="论文与解读 | 物理智能、世界模型与视频扩散后训练 | 梁远智">
+  <meta property="og:description" content="梁远智关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作和多模态学习的论文目录与中文解读，包含摘要和引用。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
   <meta property="og:image:width" content="1080">
   <meta property="og:image:height" content="1359">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="论文与解读 | 梁远智">
-  <meta name="twitter:description" content="梁远智的论文目录与中文解读，包含论文摘要、简要介绍、Related Work 定位和 BibTeX/RIS/CSL 引用下载。">
+  <meta name="twitter:title" content="论文与解读 | 物理智能、世界模型与视频扩散后训练 | 梁远智">
+  <meta name="twitter:description" content="梁远智关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作和多模态学习的论文目录与中文解读，包含摘要和引用。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -37,6 +37,8 @@
       "@id": "https://akira-l.github.io/zh/publications/#collection",
       "url": "https://akira-l.github.io/zh/publications/",
       "name": "梁远智的论文与解读",
+      "description": "梁远智关于物理智能、世界模型、视频扩散后训练、虚拟人合成、三维动作和多模态学习的论文与解读。",
+      "dateModified": "2026-12-11",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -51,145 +53,201 @@
     {
       "@type": "ItemList",
       "@id": "https://akira-l.github.io/zh/publications/#papers",
-      "numberOfItems": 23,
+      "url": "https://akira-l.github.io/zh/publications/#papers",
+      "numberOfItems": 29,
+      "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://akira-l.github.io/zh/publications/sure/",
+          "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/",
+          "name": "Counterfactual Velocity Steering for World Action Models"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://akira-l.github.io/zh/publications/telephysica/",
+          "name": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://akira-l.github.io/zh/publications/motioncore/",
+          "name": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://akira-l.github.io/zh/publications/genta/",
+          "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://akira-l.github.io/zh/publications/bise/",
+          "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
           "url": "https://akira-l.github.io/zh/publications/embodied-brains/",
           "name": "From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 8,
           "url": "https://akira-l.github.io/zh/publications/teleboost/",
           "name": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 9,
           "url": "https://akira-l.github.io/zh/publications/rl-vgm/",
           "name": "Integrating reinforcement learning with visual generative models: foundations and advances"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 10,
           "url": "https://akira-l.github.io/zh/publications/vipo/",
           "name": "Seeing What Matters: Visual Preference Policy Optimization for Visual Generation"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 11,
           "url": "https://akira-l.github.io/zh/publications/rats/",
           "name": "Reward-Aware Trajectory Shaping for Few-step Visual Generation"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 12,
           "url": "https://akira-l.github.io/zh/publications/taros/",
           "name": "Rethinking Reward Signals in Video GRPO: When Scores Become Targets"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 13,
           "url": "https://akira-l.github.io/zh/publications/otca/",
           "name": "Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 14,
           "url": "https://akira-l.github.io/zh/publications/bpgo/",
           "name": "Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 15,
           "url": "https://akira-l.github.io/zh/publications/laxmotion/",
           "name": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 16,
           "url": "https://akira-l.github.io/zh/publications/teleworld/",
           "name": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 17,
           "url": "https://akira-l.github.io/zh/publications/uni-inter/",
           "name": "Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 18,
           "url": "https://akira-l.github.io/zh/publications/intersyn/",
           "name": "InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 19,
           "url": "https://akira-l.github.io/zh/publications/vast/",
           "name": "VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 20,
           "url": "https://akira-l.github.io/zh/publications/mhem/",
           "name": "Penalizing the Hard Example But Not Too Much: A Strong Baseline for Fine-Grained Visual Classification"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 21,
           "url": "https://akira-l.github.io/zh/publications/anteval/",
           "name": "AntEval: Evaluation of Social Interaction Competencies in LLM-Driven Agents"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 22,
           "url": "https://akira-l.github.io/zh/publications/icocap/",
           "name": "IcoCap: Improving Video Captioning by Compounding Images"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 23,
           "url": "https://akira-l.github.io/zh/publications/freelong/",
           "name": "FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 24,
           "url": "https://akira-l.github.io/zh/publications/maal/",
           "name": "MAAL: Multimodality-Aware Autoencoder-based Affordance Learning for 3D Articulated Objects"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 25,
           "url": "https://akira-l.github.io/zh/publications/seeg/",
           "name": "SEEG: Semantic Energized Co-speech Gesture Generation"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 26,
           "url": "https://akira-l.github.io/zh/publications/elp/",
           "name": "A Simple Episodic Linear Probe Improves Visual Recognition in the Wild"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 27,
           "url": "https://akira-l.github.io/zh/publications/food-ingredient/",
           "name": "Food and Ingredient Joint Learning for Fine-Grained Recognition"
         },
         {
           "@type": "ListItem",
-          "position": 22,
+          "position": 28,
           "url": "https://akira-l.github.io/zh/publications/rain-one-go/",
           "name": "Removing Raindrops and Rain Streaks in One Go"
         },
         {
           "@type": "ListItem",
-          "position": 23,
+          "position": 29,
           "url": "https://akira-l.github.io/zh/publications/vrr-vg/",
           "name": "VrR-VG: Refocusing Visually-Relevant Relationships"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/zh/publications/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "主页",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "论文",
+          "item": "https://akira-l.github.io/zh/publications/"
         }
       ]
     }
@@ -207,7 +265,7 @@
     <nav class="page-home-return" aria-label="返回主页"><a href="/"><span aria-hidden="true">←</span>返回主页</a></nav>
     <header class="pub-page-header">
       <h1>论文与解读</h1>
-      <p>按年份浏览论文。每篇论文页面包含摘要、简要解读、Related Work 定位、参考来源和引用下载。</p>
+      <p>按年份浏览物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、多模态学习和三维人体动作论文。每篇页面包含摘要、解读、来源和引用下载。</p>
       <p class="collection-tools"><a href="/zh/research/">按研究路径浏览</a></p>
       <p class="collection-tools"><a href="https://akira-l.github.io/publications/" hreflang="en">English catalog</a></p>
     </header>
@@ -215,20 +273,59 @@
     <div class="pub-search-bar">
       <label class="sr-only" for="pub-search">搜索标题、作者、会议或主题</label>
       <input id="pub-search" class="pub-search-input" type="search" placeholder="搜索标题、作者、会议或主题" autocomplete="off">
-      <span id="pub-count" class="pub-search-count" aria-live="polite">共 23 条</span>
+      <span id="pub-count" class="pub-search-count" aria-live="polite">共 29 条</span>
     </div>
-    <section class="pub-year-section" id="year-2026">
-  <h2 class="pub-year-title">2026 <span class="badge">9</span></h2>
-  <div class="pub-list"><article class="pub-item" data-search="from world action models to embodied brains: a roadmap for open-world physical intelligence yuanzhi liang xufeng zhan haibin huang chi zhang xuelong li arxiv world action models embodied intelligence physical intelligence world models robotics 这篇路线图把 world action models 放入更完整的物理智能系统：embodied brain 比较候选干预，physical harness 通过工具和控制器将请求落地，共享 contracts 连接异构组件，经过验证的交互再转化为后训练经验。">
+    <section class="pub-year-section" id="year-2027">
+  <h2 class="pub-year-title">2027 <span class="badge">1</span></h2>
+  <div class="pub-list"><article class="pub-item" data-search="sample-adaptive latent rewards for uncertainty-guided diffusion post-training rui li yuanzhi liang ke hao ziqiao weng haibin huang chi zhang xuelong li aaai 2027 (accepted) diffusion post-training latent reward model uncertainty estimation video generation preference optimization reward reliability uncertainty-guided diffusion post-training latent reward uncertainty sure 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。">
+  <h3><a href="/zh/publications/sure/">Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training</a></h3>
+  <p class="meta">Rui Li, Yuanzhi Liang, et al. · AAAI 2027 (accepted) · 2027 · 待正式出版</p>
+  <p class="pub-summary">SURE 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/sure/">论文解读</a><a href="https://arxiv.org/abs/2608.06125" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2608.06125" target="_blank" rel="noopener noreferrer">PDF</a></div>
+</article></div>
+</section><section class="pub-year-section" id="year-2026">
+  <h2 class="pub-year-title">2026 <span class="badge">14</span></h2>
+  <div class="pub-list"><article class="pub-item" data-search="counterfactual velocity steering for world action models xufeng zhan yuanzhi liang ye lu haibin huang chi zhang xuelong li arxiv world action models robot learning flow-based policy counterfactual control action debiasing robotwin world action model counterfactual velocity correction geometry-calibrated action debiasing robotwin 2.0 counterfactual velocity steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。">
+  <h3><a href="/zh/publications/counterfactual-velocity-steering/">Counterfactual Velocity Steering for World Action Models</a></h3>
+  <p class="meta">Xufeng Zhan, Yuanzhi Liang, et al. · arXiv · 2026</p>
+  <p class="pub-summary">Counterfactual Velocity Steering 诊断 flow-based world action model 中的共享 transport，并以几何校准方式修正与任务无关的动作速度。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/counterfactual-velocity-steering/">论文解读</a><a href="https://arxiv.org/abs/2611.30204" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.30204" target="_blank" rel="noopener noreferrer">PDF</a></div>
+</article><article class="pub-item" data-search="telephysica: agentic reconstruction of physically interactive scenes ruiqi shu xufeng zhan yuanzhi liang haibin huang chi zhang xuelong li arxiv physical ai interactive 3d scenes world models physics simulation video generation embodied interaction scene reconstruction executable scene reconstruction physical verification trajectory-grounded video synthesis rigid-body dynamics telephysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。">
+  <h3><a href="/zh/publications/telephysica/">TelePhysica: Agentic Reconstruction of Physically Interactive Scenes</a></h3>
+  <p class="meta">Ruiqi Shu, Xufeng Zhan, et al. · arXiv · 2026</p>
+  <p class="pub-summary">TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/telephysica/">论文解读</a><a href="https://interactive4d.vercel.app/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/abs/2611.18078" target="_blank" rel="noopener noreferrer">arXiv</a></div>
+</article><article class="pub-item" data-search="motioncore: a latent neural simulator for video generation with rigid-body dynamics zheng wang zhengwei gong yuanzhi liang haibin huang chi zhang arxiv physical ai neural simulator rigid-body dynamics video generation latent dynamics physics-aware generation video diffusion physical state prediction trajectory control motioncore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。">
+  <h3><a href="/zh/publications/motioncore/">MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics</a></h3>
+  <p class="meta">Zheng Wang, Zhengwei Gong, et al. · arXiv · 2026</p>
+  <p class="pub-summary">MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/motioncore/">论文解读</a><a href="https://arxiv.org/abs/2611.08904" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.08904" target="_blank" rel="noopener noreferrer">PDF</a></div>
+</article><article class="pub-item" data-search="generator-aligned reward modeling with target-aware bounded optimization for visual generation ziqiao weng yuanzhi liang haibin huang weidong cai xuelong li arxiv reward modeling visual generation video generation instruction following bounded optimization post-training generator-aligned reward modeling target-aware bounded optimization genta 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。">
+  <h3><a href="/zh/publications/genta/">Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</a></h3>
+  <p class="meta">Ziqiao Weng, Yuanzhi Liang, et al. · arXiv · 2026</p>
+  <p class="pub-summary">GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/genta/">论文解读</a><a href="https://arxiv.org/abs/2611.07648" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.07648" target="_blank" rel="noopener noreferrer">PDF</a></div>
+</article><article class="pub-item" data-search="dreaming in flow: bidirectional self-refinement for unified multimodal models ke hao yuanzhi liang tingxi chen rui li haibin huang chi zhang yun gu xuelong li arxiv unified multimodal models self-refinement flow matching semantic replay image generation visual understanding bidirectional self-refinement flow-direction feedback bise 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。">
+  <h3><a href="/zh/publications/bise/">Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</a></h3>
+  <p class="meta">Ke Hao, Yuanzhi Liang, et al. · arXiv · 2026</p>
+  <p class="pub-summary">BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。</p>
+  <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/bise/">论文解读</a><a href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.08282" target="_blank" rel="noopener noreferrer">PDF</a></div>
+</article><article class="pub-item" data-search="from world action models to embodied brains: a roadmap for open-world physical intelligence yuanzhi liang xufeng zhan haibin huang chi zhang xuelong li arxiv world action models embodied intelligence physical intelligence world models robotics 这篇路线图把 world action models 放入更完整的物理智能系统：embodied brain 比较候选干预，physical harness 通过工具和控制器将请求落地，共享 contracts 连接异构组件，经过验证的交互再转化为后训练经验。">
   <h3><a href="/zh/publications/embodied-brains/">From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence</a></h3>
   <p class="meta">Yuanzhi Liang, Xufeng Zhan, et al. · arXiv · 2026</p>
   <p class="pub-summary">这篇路线图把 World Action Models 放入更完整的物理智能系统：embodied brain 比较候选干预，physical harness 通过工具和控制器将请求落地，共享 contracts 连接异构组件，经过验证的交互再转化为后训练经验。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a><a class="path-chip" href="/zh/research/semantic-motion-embodied-interaction/">语义与具身交互</a></div>
   <div class="links"><a class="primary" href="/zh/publications/embodied-brains/">论文解读</a><a href="https://arxiv.org/abs/2607.11689" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/html/2607.11689v1" target="_blank" rel="noopener noreferrer">HTML</a></div>
-</article><article class="pub-item" data-search="teleboost: a systematic alignment framework for high-fidelity, controllable, and robust video generation yuanzhi liang xuan&#x27;er wu yirui liu yijie fang yizhen fan ke hao rui li ruiying liu ziqi ni peng yu yanbo wang haibin huang qizhen weng chi zhang xuelong li arxiv video generation post-training alignment reinforcement learning preference optimization teleboost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven rl 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。">
+</article><article class="pub-item" data-search="teleboost: a systematic alignment framework for high-fidelity, controllable, and robust video generation yuanzhi liang xuan&#x27;er wu yirui liu yijie fang yizhen fan ke hao rui li ruiying liu ziqi ni peng yu yanbo wang haibin huang qizhen weng chi zhang xuelong li arxiv video generation post-training alignment reinforcement learning preference optimization video diffusion video diffusion post-training reward modeling grpo temporal consistency teleboost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。">
   <h3><a href="/zh/publications/teleboost/">TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation</a></h3>
   <p class="meta">Yuanzhi Liang, Xuan&#x27;er Wu, et al. · arXiv · 2026</p>
-  <p class="pub-summary">TeleBoost 把视频后训练视为分阶段、受稳定性约束的系统：串联 supervised policy shaping、reward-driven RL 与 preference refinement，并针对高昂 rollout、时间累积错误和不确定反馈进行诊断。</p>
+  <p class="pub-summary">TeleBoost 将视频 diffusion 后训练组织为监督塑形、奖励驱动强化学习和偏好细化，并用稳定性诊断支持训练。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
   <div class="links"><a class="primary" href="/zh/publications/teleboost/">论文解读</a><a href="/research-notes/teleboost/">Research Note</a><a href="https://tele-ai.github.io/TeleBoost/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/abs/2602.07595" target="_blank" rel="noopener noreferrer">arXiv</a></div>
 </article><article class="pub-item" data-search="integrating reinforcement learning with visual generative models: foundations and advances yuanzhi liang yijie fang rui li ziqi ni ruijie su chi zhang vicinagearth reinforcement learning visual generative models image generation video generation 3d and 4d generation survey 这篇综述系统整理图像、视频与 3d/4d 生成中的 reinforcement learning，并把 rl 视为连接不可微目标、偏好反馈、时间结构和高层目标的通用优化接口，而不仅是某种 fine-tuning 算法。">
@@ -236,10 +333,10 @@
   <p class="meta">Yuanzhi Liang, Yijie Fang, et al. · Vicinagearth · 2026 · 卷 3(1) · 文章编号 2</p>
   <p class="pub-summary">这篇综述系统整理图像、视频与 3D/4D 生成中的 reinforcement learning，并把 RL 视为连接不可微目标、偏好反馈、时间结构和高层目标的通用优化接口，而不仅是某种 fine-tuning 算法。</p>
   <div class="links"><a class="primary" href="/zh/publications/rl-vgm/">论文解读</a><a href="https://link.springer.com/article/10.1007/s44336-025-00030-z" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://visgenrlsurvey.liangyzh18.workers.dev/" target="_blank" rel="noopener noreferrer">Project</a></div>
-</article><article class="pub-item" data-search="seeing what matters: visual preference policy optimization for visual generation ziqi ni yuanzhi liang rui li yi zhou haibin huang chi zhang xuelong li ieee/cvf conference on computer vision and pattern recognition (cvpr 2026) visual generation grpo pixel-level advantage preference optimization structured feedback vipo 把每个生成样本的单一标量 reward 转换为空间和时间结构化的像素级 advantage map，利用预训练视觉特征把 grpo 更新集中到感知上重要的区域，同时保留标准训练流程。">
+</article><article class="pub-item" data-search="seeing what matters: visual preference policy optimization for visual generation ziqi ni yuanzhi liang rui li yi zhou haibin huang chi zhang xuelong li ieee/cvf conference on computer vision and pattern recognition (cvpr 2026) visual generation grpo pixel-level advantage preference optimization structured feedback visual preference optimization visual alignment pixel-level advantage maps perceptual structuring module vipo 将样本级视觉偏好奖励转化为空间和时间优势图，使 grpo 更新集中到感知上重要的区域。">
   <h3><a href="/zh/publications/vipo/">Seeing What Matters: Visual Preference Policy Optimization for Visual Generation</a></h3>
   <p class="meta">Ziqi Ni, Yuanzhi Liang, et al. · IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026) · 2026 · 页 27260-27269</p>
-  <p class="pub-summary">ViPO 把每个生成样本的单一标量 reward 转换为空间和时间结构化的像素级 advantage map，利用预训练视觉特征把 GRPO 更新集中到感知上重要的区域，同时保留标准训练流程。</p>
+  <p class="pub-summary">ViPO 将样本级视觉偏好奖励转化为空间和时间优势图，使 GRPO 更新集中到感知上重要的区域。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
   <div class="links"><a class="primary" href="/zh/publications/vipo/">论文解读</a><a href="/research-notes/vipo/">Research Note</a><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ni_Seeing_What_Matters_Visual_Preference_Policy_Optimization_for_Visual_Generation_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2511.18719" target="_blank" rel="noopener noreferrer">arXiv</a></div>
 </article><article class="pub-item" data-search="reward-aware trajectory shaping for few-step visual generation rui li bingyu li yuanzhi liang haibin huang chi zhang xuelong li acm multimedia 2026 (accepted) few-step generation trajectory distillation preference alignment reward-aware gating diffusion models rats 把轨迹蒸馏与偏好反馈结合起来：horizon matching 在关键去噪阶段对齐 teacher 与 student，reward-aware gate 只在 teacher 的奖励表现更好时加强指导。">
@@ -254,10 +351,10 @@
   <p class="pub-summary">TaRoS v4 针对 video GRPO 中的 reward hacking 与饱和：用 component-level performance assessment 和 intra-group sparsity 组织多维反馈，并自适应降低已经饱和的 reward component 权重。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
   <div class="links"><a class="primary" href="/zh/publications/taros/">论文解读</a><a href="/research-notes/taros/">Research Note</a><a href="https://arxiv.org/abs/2511.19356" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2511.19356" target="_blank" rel="noopener noreferrer">PDF</a></div>
-</article><article class="pub-item" data-search="learning to credit the right steps: objective-aware process optimization for visual generation rui li ke hao yuanzhi liang haibin huang chi zhang yun gu xuelong li acm multimedia 2026 (accepted) visual generation grpo credit assignment multi-objective optimization diffusion models otca 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。">
+</article><article class="pub-item" data-search="learning to credit the right steps: objective-aware process optimization for visual generation rui li ke hao yuanzhi liang haibin huang chi zhang yun gu xuelong li acm multimedia 2026 (accepted) visual generation grpo credit assignment multi-objective optimization diffusion models process-level credit assignment denoising timestep credit assignment video diffusion post-training trajectory-level credit otca 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。">
   <h3><a href="/zh/publications/otca/">Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation</a></h3>
   <p class="meta">Rui Li, Ke Hao, et al. · ACM Multimedia 2026 (accepted) · 2026 · 待正式出版</p>
-  <p class="pub-summary">OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。</p>
+  <p class="pub-summary">OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a><a class="path-chip" href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练</a></div>
   <div class="links"><a class="primary" href="/zh/publications/otca/">论文解读</a><a href="/research-notes/otca/">Research Note</a><a href="https://arxiv.org/abs/2604.19234" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2604.19234" target="_blank" rel="noopener noreferrer">PDF</a></div>
 </article><article class="pub-item" data-search="learning what to trust: bayesian prior-guided optimization for visual generation ruiying liu yuanzhi liang haibin huang tianshu yu chi zhang ieee/cvf conference on computer vision and pattern recognition (cvpr 2026) visual generation grpo reward uncertainty bayesian prior semantic alignment bpgo 不把所有视觉 reward score 视为同样可信，而是用 semantic prior 同时锚定组间 trust allocation 与组内 renormalization，使 grpo 强调置信反馈并抑制歧义信号。">
@@ -275,16 +372,16 @@
 </article></div>
 </section><section class="pub-year-section" id="year-2025">
   <h2 class="pub-year-title">2025 <span class="badge">3</span></h2>
-  <div class="pub-list"><article class="pub-item" data-search="teleworld: towards dynamic multimodal synthesis with a 4d world model yabo chen yuanzhi liang jiepeng wang tingxi chen junfei cheng zixiao gu yuyang huang zicheng jiang wei li tian li weichen li zuoxin li guangce liu jialun liu junqi liu haoyuan wang qizhen weng xuan&#x27;er wu xunzhi xiang xiaoyan yang xin zhang shiwen zhang junyu zhou chengcheng zhou haibin huang chi zhang xuelong li arxiv 4d world model video generation dynamic reconstruction long-term memory real-time synthesis teleworld 在视频生成和 4d 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；macro-from-micro planning 与蒸馏用于支持长时和低延迟合成。">
+  <div class="pub-list"><article class="pub-item" data-search="teleworld: towards dynamic multimodal synthesis with a 4d world model yabo chen yuanzhi liang jiepeng wang tingxi chen junfei cheng zixiao gu yuyang huang zicheng jiang wei li tian li weichen li zuoxin li guangce liu jialun liu junqi liu haoyuan wang qizhen weng xuan&#x27;er wu xunzhi xiang xiaoyan yang xin zhang shiwen zhang junyu zhou chengcheng zhou haibin huang chi zhang xuelong li arxiv 4d world model video generation dynamic reconstruction long-term memory real-time synthesis teleworld 将视频生成与持久 4d 世界重建连接起来，利用累积的场景状态引导长时多模态合成。">
   <h3><a href="/zh/publications/teleworld/">TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model</a></h3>
   <p class="meta">Yabo Chen, Yuanzhi Liang, et al. · arXiv · 2025</p>
-  <p class="pub-summary">TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。</p>
+  <p class="pub-summary">TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/video-generation-world-models/">视频与世界模型</a></div>
   <div class="links"><a class="primary" href="/zh/publications/teleworld/">论文解读</a><a href="https://arxiv.org/abs/2601.00051" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2601.00051" target="_blank" rel="noopener noreferrer">PDF</a></div>
-</article><article class="pub-item" data-search="uni-inter: unifying 3d human motion synthesis across diverse interaction contexts sheng liu yuanzhi liang jiepeng wang sidan du chi zhang xuelong li siggraph asia 2025 conference papers 3d human motion human-object interaction human-human interaction human-scene interaction unified representation uni-inter 用 unified interactive volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。">
+</article><article class="pub-item" data-search="uni-inter: unifying 3d human motion synthesis across diverse interaction contexts sheng liu yuanzhi liang jiepeng wang sidan du chi zhang xuelong li siggraph asia 2025 conference papers 3d human motion human-object interaction human-human interaction human-scene interaction unified representation uni-inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。">
   <h3><a href="/zh/publications/uni-inter/">Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts</a></h3>
   <p class="meta">Sheng Liu, Yuanzhi Liang, et al. · SIGGRAPH Asia 2025 Conference Papers · 2025 · 页 1-11</p>
-  <p class="pub-summary">Uni-Inter 用 Unified Interactive Volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。</p>
+  <p class="pub-summary">Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。</p>
   <div class="path-chips" aria-label="Research paths"><a class="path-chip" href="/zh/research/semantic-motion-embodied-interaction/">语义与具身交互</a></div>
   <div class="links"><a class="primary" href="/zh/publications/uni-inter/">论文解读</a><a href="/research-notes/uni-inter/">Research Note</a><a href="https://dl.acm.org/doi/10.1145/3757377.3763954" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://arxiv.org/abs/2511.13032" target="_blank" rel="noopener noreferrer">arXiv</a></div>
 </article><article class="pub-item" data-search="intersyn: interleaved learning for dynamic motion synthesis in the wild yiyi ma yuanzhi liang xiu li chi zhang xuelong li ieee/cvf international conference on computer vision (iccv 2025) 3d human motion multi-person interaction interleaved learning motion synthesis coordination refinement intersyn 不把单人动作与多人交互视为彼此独立的任务：ins 从第一人称交互视角联合合成两类行为，rec 再细化角色之间的相对协调与同步。">

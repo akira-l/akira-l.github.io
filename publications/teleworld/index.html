@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model — Paper Explainer | Yuanzhi Liang</title>
-  <meta name="description" content="TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.">
+  <title>TeleWorld: 4D world model · video generation | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/teleworld/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/teleworld/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model — Paper Explainer | Yuanzhi Liang">
-  <meta property="og:description" content="TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.">
+  <meta property="og:title" content="TeleWorld: 4D world model · video generation | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.">
   <meta property="og:url" content="https://akira-l.github.io/publications/teleworld/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model — Paper Explainer | Yuanzhi Liang">
-  <meta name="twitter:description" content="TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.">
+  <meta name="twitter:title" content="TeleWorld: 4D world model · video generation | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model">
   <meta name="citation_author" content="Yabo Chen">
@@ -69,15 +69,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/teleworld/#webpage",
+      "url": "https://akira-l.github.io/publications/teleworld/",
+      "name": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
+      "description": "TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/publications/teleworld/#explainer",
       "url": "https://akira-l.github.io/publications/teleworld/",
       "headline": "Paper explainer: TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
-      "description": "TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.",
+      "description": "TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.",
+      "keywords": [
+        "4D world model",
+        "video generation",
+        "dynamic reconstruction",
+        "long-term memory",
+        "real-time synthesis"
+      ],
       "inLanguage": "en",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -111,6 +136,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -236,6 +263,11 @@
         "https://arxiv.org/pdf/2601.00051"
       ],
       "url": "https://arxiv.org/abs/2601.00051",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/teleworld/#webpage",
+        "url": "https://akira-l.github.io/publications/teleworld/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "arXiv"
@@ -313,7 +345,7 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>TeleWorld closes a loop between video generation and 4D reconstruction: generated streams update a persistent spatiotemporal representation that guides later generation, while Macro-from-Micro Planning and distillation target long horizons and real-time latency.</p>
+        <p>TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.</p>
       </section>
 
 

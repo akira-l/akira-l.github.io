@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation 中文解读 | 梁远智</title>
+  <title>VAST 1.0 | 论文解读 | 梁远智</title>
   <meta name="description" content="VAST 是两阶段的 Video-As-Storyboard-from-Text 框架：StoryForge 将文本变成人体姿态与物体布局明确的 storyboard，VisionForge 再把这一结构规划生成视频。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/vast/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation 中文解读 | 梁远智">
+  <meta property="og:title" content="VAST 1.0 | 论文解读 | 梁远智">
   <meta property="og:description" content="VAST 是两阶段的 Video-As-Storyboard-from-Text 框架：StoryForge 将文本变成人体姿态与物体布局明确的 storyboard，VisionForge 再把这一结构规划生成视频。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/vast/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation 中文解读 | 梁远智">
+  <meta name="twitter:title" content="VAST 1.0 | 论文解读 | 梁远智">
   <meta name="twitter:description" content="VAST 是两阶段的 Video-As-Storyboard-from-Text 框架：StoryForge 将文本变成人体姿态与物体布局明确的 storyboard，VisionForge 再把这一结构规划生成视频。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
@@ -36,15 +36,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/vast/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/vast/",
+      "name": "VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation",
+      "description": "VAST 是两阶段的 Video-As-Storyboard-from-Text 框架：StoryForge 将文本变成人体姿态与物体布局明确的 storyboard，VisionForge 再把这一结构规划生成视频。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/vast/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/vast/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/vast/#explainer",
       "url": "https://akira-l.github.io/zh/publications/vast/",
       "headline": "论文解读：VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation",
       "description": "VAST 是两阶段的 Video-As-Storyboard-from-Text 框架：StoryForge 将文本变成人体姿态与物体布局明确的 storyboard，VisionForge 再把这一结构规划生成视频。",
+      "keywords": [
+        "video generation",
+        "storyboard",
+        "controllable generation",
+        "temporal consistency",
+        "scene composition"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -78,6 +103,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -115,6 +142,11 @@
         "https://arxiv.org/pdf/2412.16677"
       ],
       "url": "https://arxiv.org/abs/2412.16677",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/vast/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/vast/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "arXiv"

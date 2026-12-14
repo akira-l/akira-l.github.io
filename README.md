@@ -16,8 +16,8 @@ python _rebuild.py --check
 
 The build uses only Python's standard library and generates:
 
-- `/publications/` and 23 English research records;
-- `/zh/publications/` and 23 Chinese research records;
+- `/publications/` and 29 English research records;
+- `/zh/publications/` and 29 Chinese research records;
 - per-paper BibTeX, RIS, and CSL-JSON;
 - bibliographic catalogs, update feeds, a sitemap, and discovery files; and
 - `AUTHOR_REVIEW.md` and the record-by-record `CITATION_AUDIT.md`.
@@ -103,7 +103,7 @@ paper version. Keep the official English abstract exact, distinguish arXiv
 first-posted/revised dates from final venue metadata, and do not copy numerical
 claims unless the data record also identifies their table or figure.
 
-All 23 current publication records were author-verified on 2026-07-31. For
+All 29 current publication records were author-verified through 2026-12-11. For
 future additions or material metadata/content changes, review the affected
 items in `AUTHOR_REVIEW.md` before setting a record to:
 

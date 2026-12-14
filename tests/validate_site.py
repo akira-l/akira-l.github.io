@@ -128,8 +128,8 @@ def main() -> int:
                 errors.append(f"dist/js/file-preview.js: missing guard {required}")
     data = json.loads((ROOT / "data" / "publications.json").read_text(encoding="utf-8"))
     papers = data["papers"]
-    if len(papers) != 23:
-        errors.append(f"expected 23 publication records, found {len(papers)}")
+    if len(papers) != 29:
+        errors.append(f"expected 29 publication records, found {len(papers)}")
 
     html_files = sorted(
         path
@@ -139,6 +139,33 @@ def main() -> int:
     for path in html_files:
         text, page = parse_page(path)
         relative = path.relative_to(ROOT).as_posix()
+        title_matches = re.findall(r"<title>\s*(.*?)\s*</title>", text, flags=re.I | re.S)
+        if len(title_matches) != 1:
+            errors.append(f"{relative}: expected exactly one title element")
+        else:
+            title_text = " ".join(title_matches[0].split())
+            if not title_text:
+                errors.append(f"{relative}: title element is empty")
+            elif len(title_text) > 100:
+                errors.append(f"{relative}: title is longer than the 100-character search budget")
+        descriptions = page.meta_values("description")
+        if len(descriptions) != 1 or not descriptions[0].strip():
+            errors.append(f"{relative}: expected one non-empty meta description")
+        elif len(descriptions[0]) > 180:
+            errors.append(f"{relative}: meta description is longer than the 180-character search budget")
+        robots_values = page.meta_values("robots")
+        noindex = any("noindex" in value.lower() for value in robots_values)
+        if not noindex:
+            canonical_links = [
+                link.get("href", "")
+                for link in page.links
+                if "canonical" in link.get("rel", "").split()
+            ]
+            if len(canonical_links) != 1 or not canonical_links[0].startswith(f"{BASE_URL}/"):
+                errors.append(f"{relative}: indexable page has an invalid canonical URL")
+            for social_key in ("twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+                if not page.meta_values(social_key):
+                    errors.append(f"{relative}: missing {social_key} metadata")
         depth = len(path.relative_to(ROOT).parent.parts)
         expected_preview_script = f'{"../" * depth}dist/js/file-preview.js'
         if (
@@ -364,21 +391,37 @@ def main() -> int:
         if homepage_navigation.find(">Publications</b></a>") > homepage_navigation.find(">Research</b></a>"):
             errors.append("index.html: Research navigation item must follow Publications")
     overview_links = re.findall(
-        r'class="badge-tldr" href="([^"]+)">Overview</a>',
+        r'class="homepage-paper-overview" href="([^"]+)">Paper overview</a>',
         homepage_text,
     )
-    if not overview_links or any(
-        not url.startswith(f"{BASE_URL}/publications/") for url in overview_links
-    ):
-        errors.append("index.html: publication Overview links are not production-safe")
-    title_links = re.findall(
-        r'class="publication-title" href="([^"]+)">([^<]+)</a>',
-        homepage_text,
-    )
-    if len(title_links) != len(overview_links):
-        errors.append("index.html: every featured publication title must link to its record")
-    elif [url for url, _ in title_links] != overview_links:
-        errors.append("index.html: title and Overview links disagree")
+    if overview_links:
+        if any(not url.startswith(f"{BASE_URL}/publications/") for url in overview_links):
+            errors.append("index.html: selected research overview links are not production-safe")
+        title_links = re.findall(
+            r'<h4><a href="([^"]+)">([^<]+)</a></h4>',
+            homepage_text,
+        )
+        if len(title_links) != len(overview_links):
+            errors.append("index.html: every selected paper title must link to its record")
+        elif [url for url, _ in title_links] != overview_links:
+            errors.append("index.html: selected paper titles and overview links disagree")
+    else:
+        overview_links = re.findall(
+            r'class="badge-tldr" href="([^"]+)">Overview</a>',
+            homepage_text,
+        )
+        if not overview_links or any(
+            not url.startswith(f"{BASE_URL}/publications/") for url in overview_links
+        ):
+            errors.append("index.html: publication Overview links are not production-safe")
+        title_links = re.findall(
+            r'class="publication-title" href="([^"]+)">([^<]+)</a>',
+            homepage_text,
+        )
+        if len(title_links) != len(overview_links):
+            errors.append("index.html: every featured publication title must link to its record")
+        elif [url for url, _ in title_links] != overview_links:
+            errors.append("index.html: title and Overview links disagree")
 
     sitemap_root = ET.parse(ROOT / "sitemap.xml").getroot()
     sitemap_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenTA: reward modeling · visual generation | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/publications/genta/">
+  <link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/genta/">
+  <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/genta/">
+  <link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/genta/">
+  <link rel="alternate" type="application/vnd.citationstyles.csl+json" title="CSL-JSON citation" href="/publications/genta/citation.json">
+  <link rel="alternate" type="application/x-bibtex" title="BibTeX citation" href="/publications/genta/citation.bib">
+  <link rel="alternate" type="application/x-research-info-systems" title="RIS citation" href="/publications/genta/citation.ris">
+  <link rel="alternate" type="application/json" title="Full research record" href="/publications/genta/record.json">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GenTA: reward modeling · visual generation | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.">
+  <meta property="og:url" content="https://akira-l.github.io/publications/genta/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Yuanzhi Liang">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1359">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GenTA: reward modeling · visual generation | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta name="citation_title" content="Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation">
+  <meta name="citation_author" content="Ziqiao Weng">
+  <meta name="citation_author" content="Yuanzhi Liang">
+  <meta name="citation_author" content="Haibin Huang">
+  <meta name="citation_author" content="Weidong Cai">
+  <meta name="citation_author" content="Xuelong Li">
+  <meta name="citation_publication_date" content="2026-11-05">
+  <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/genta/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="reward modeling; visual generation; video generation; instruction following; bounded optimization; post-training; generator-aligned reward modeling; target-aware bounded optimization">
+  <meta name="citation_abstract" content="Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator&#x27;s capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator&#x27;s output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.">
+  <meta name="citation_arxiv_id" content="2611.07648">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/genta/#webpage",
+      "url": "https://akira-l.github.io/publications/genta/",
+      "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "description": "GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/genta/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/genta/#paper"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://akira-l.github.io/publications/genta/#explainer",
+      "url": "https://akira-l.github.io/publications/genta/",
+      "headline": "Paper explainer: Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "description": "GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.",
+      "keywords": [
+        "reward modeling",
+        "visual generation",
+        "video generation",
+        "instruction following",
+        "bounded optimization",
+        "post-training",
+        "generator-aligned reward modeling",
+        "target-aware bounded optimization"
+      ],
+      "inLanguage": "en",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "copyrightHolder": {
+        "@id": "https://akira-l.github.io/#person"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": "https://arxiv.org/abs/2611.07648",
+      "about": {
+        "@id": "https://akira-l.github.io/publications/genta/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/genta/#paper"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "reviewedBy": {
+        "@id": "https://akira-l.github.io/#person"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/genta/#paper",
+      "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "headline": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
+      "abstract": "Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ziqiao Weng"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Weidong Cai"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-11-05",
+      "inLanguage": "en",
+      "keywords": [
+        "reward modeling",
+        "visual generation",
+        "video generation",
+        "instruction following",
+        "bounded optimization",
+        "post-training",
+        "generator-aligned reward modeling",
+        "target-aware bounded optimization"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "arXiv",
+          "value": "2611.07648",
+          "url": "https://arxiv.org/abs/2611.07648"
+        }
+      ],
+      "sameAs": [
+        "https://arxiv.org/abs/2611.07648",
+        "https://arxiv.org/pdf/2611.07648"
+      ],
+      "url": "https://arxiv.org/abs/2611.07648",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/genta/#webpage",
+        "url": "https://akira-l.github.io/publications/genta/"
+      },
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "name": "arXiv"
+      },
+      "dateModified": "2026-12-02"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/publications/genta/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publications",
+          "item": "https://akira-l.github.io/publications/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GenTA",
+          "item": "https://akira-l.github.io/publications/genta/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a class="active" href="/publications/">Publications</a></li><li><a href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/publications/">All publications</a><span aria-hidden="true">/</span>
+      <span aria-current="page">GenTA</span>
+    </nav>
+
+    <header class="note-header">
+      <div class="kicker">Paper overview · author-verified</div>
+      <h1>Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</h1>
+      <p class="paper-authors"><strong>Authors:</strong> Ziqiao Weng, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Weidong Cai, Xuelong Li</p>
+      <p class="paper-venue">arXiv · 2026</p>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">reward modeling</span><span class="tag">visual generation</span><span class="tag">video generation</span><span class="tag">instruction following</span><span class="tag">bounded optimization</span><span class="tag">post-training</span><span class="tag">generator-aligned reward modeling</span><span class="tag">target-aware bounded optimization</span></div>
+      <div class="record-actions">
+        <a href="https://akira-l.github.io/zh/publications/genta/" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="primary" href="https://arxiv.org/abs/2611.07648" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.07648" target="_blank" rel="noopener noreferrer">PDF</a>
+      </div>
+    </header>
+
+    <section class="record-grid" aria-label="Publication details">
+      <div>
+        <h2>Publication details</h2>
+        <dl>
+          <dt>Authors</dt><dd>Ziqiao Weng, Yuanzhi Liang, Haibin Huang, Weidong Cai, and Xuelong Li</dd>
+          <dt>Recommended paper citation</dt><dd>Ziqiao Weng, Yuanzhi Liang, Haibin Huang, Weidong Cai, and Xuelong Li. “Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation.” arXiv (2026). arXiv:2611.07648.</dd>
+
+        </dl>
+      </div>
+      <div>
+        <h2>Version dates</h2>
+        <dl><dt>arXiv first posted</dt><dd>2026-11-05</dd><dt>arXiv last revised</dt><dd>2026-12-02</dd><dt>Source checked</dt><dd>2026-12-11</dd><dt>Verification status</dt><dd>Author-verified on 2026-12-11</dd></dl>
+      </div>
+    </section>
+
+    <article class="note-body" aria-labelledby="interpretation-heading">
+      <section class="note-callout">
+        <h2 id="interpretation-heading">Summary</h2>
+        <p>GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.</p>
+      </section>
+
+
+
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Core work</span><p>GenTA aligns reward modeling with the generator distribution and bounds optimization around positive targets, reducing the risk of optimizing a visual proxy beyond its useful range.</p></li></ul></section>
+
+      <section>
+        <h2>Research question</h2>
+        <p>Reward models can miss subtle attribute differences when their comparisons are unrelated to the generator&#x27;s actual outputs. Unbounded reward maximization can also overoptimize a proxy and reduce generation quality.</p>
+      </section>
+
+      <section>
+        <h2>What the paper contributes</h2>
+        <ul><li>Uses Generator-guided Discriminative Reward Modeling to select relevant real examples and content-matched comparisons.</li><li>Introduces Target-Anchored Reward Optimization with a smooth upper-bounded objective.</li><li>Supports both direct reward-gradient and policy-based post-training for image and video generation.</li></ul>
+      </section>
+
+      <section>
+        <h2>Evidence and evaluation scope</h2>
+        <p>The paper reports improved fine-grained attribute instruction following while maintaining competitive visual quality. Exact datasets, rewards, and effect sizes should be checked in the current experimental tables.</p>
+      </section>
+
+      <section>
+        <h2>Scope and limitations</h2>
+        <p>GenTA depends on generator-relevant comparison data, the selected positive targets, and the reward model&#x27;s coverage of visual attributes. Bounded objectives reduce excessive optimization but do not guarantee semantic completeness.</p>
+      </section>
+
+      <section>
+        <h2>Positioning for related work</h2>
+        <p>GenTA connects reward-model design with optimization control. It is especially relevant to post-training systems that need feedback aligned with a generator&#x27;s reachable output distribution.</p>
+      </section>
+
+      <section class="citation-ready">
+        <h2>Related-work context</h2>
+        <blockquote>Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following.</blockquote>
+        <p class="fine-print">A concise, neutral description of how this paper can be situated in related work.</p>
+      </section>
+
+      <section>
+        <h2>Official abstract</h2>
+        <p lang="en">Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator&#x27;s capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator&#x27;s output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.</p>
+        <p class="rights-note">The abstract is reproduced for scholarly identification and remains under the paper publisher/authors’ original copyright; it is not covered by this page’s CC BY license.</p>
+      </section>
+
+      <section>
+        <h2>Evidence references</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What to verify</th><th>Location in the paper</th></tr></thead>
+            <tbody><tr><td>Problem statement</td><td>Abstract</td></tr><tr><td>Method and contributions</td><td>Abstract; GDRM and TARO method sections</td></tr><tr><td>Evaluation statement</td><td>Abstract; image and video instruction-following experiments</td></tr></tbody>
+          </table>
+        </div>
+        <p><strong>Primary source:</strong> <a href="https://arxiv.org/abs/2611.07648" target="_blank" rel="noopener noreferrer">arXiv record</a> (arXiv:2611.07648v3).</p>
+      </section>
+
+      <section>
+        <h2>How to cite</h2>
+        <p>Cite the paper—not this explainer—for scientific claims. Cite this page only when reusing its original commentary.</p>
+        <pre class="paper-citation">Ziqiao Weng, Yuanzhi Liang, Haibin Huang, Weidong Cai, and Xuelong Li. “Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation.” arXiv (2026). arXiv:2611.07648.</pre>
+        <div class="citation-downloads" aria-label="Download citation"><a href="/publications/genta/citation.bib">BibTeX</a><a href="/publications/genta/citation.ris">RIS</a><a href="/publications/genta/citation.json">CSL-JSON</a></div>
+      </section>
+
+      <section>
+        <h2>Reuse policy</h2>
+        <p>Original explanatory text on this page is licensed under CC BY 4.0 with attribution and a link to this page. Paper title, abstract, figures, and bibliographic metadata are excluded and retain their original rights. <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>.</p>
+      </section>
+
+      <section>
+        <h2>Primary sources and resources</h2>
+        <div class="note-links"><a class="primary" href="https://arxiv.org/abs/2611.07648" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.07648" target="_blank" rel="noopener noreferrer">PDF</a><a href="/publications/">All publications</a></div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p>
+  </footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

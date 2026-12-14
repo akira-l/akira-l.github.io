@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "slug": "sure",
+  "canonical_url": "https://akira-l.github.io/publications/sure/",
+  "language_urls": {
+    "en": "https://akira-l.github.io/publications/sure/",
+    "zh-CN": "https://akira-l.github.io/zh/publications/sure/"
+  },
+  "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+  "short_title": "SURE",
+  "authors": [
+    "Rui Li",
+    "Yuanzhi Liang",
+    "Ke Hao",
+    "Ziqiao Weng",
+    "Haibin Huang",
+    "Chi Zhang",
+    "XueLong Li"
+  ],
+  "publication": {
+    "kind": "conference",
+    "venue": "AAAI 2027 (accepted)",
+    "citation_container_title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+    "status": "forthcoming",
+    "year": 2027,
+    "publication_date": "2027",
+    "publisher": "AAAI"
+  },
+  "identifiers": {
+    "arxiv": "2608.06125",
+    "arxiv_primary_class": "cs.CV"
+  },
+  "arxiv_dates": {
+    "first_posted": "2026-08-06",
+    "last_revised": "2026-08-06"
+  },
+  "keywords": [
+    "diffusion post-training",
+    "latent reward model",
+    "uncertainty estimation",
+    "video generation",
+    "preference optimization",
+    "reward reliability",
+    "uncertainty-guided diffusion post-training",
+    "latent reward uncertainty"
+  ],
+  "official_abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+  "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+  "primary_source": {
+    "label": "arXiv record",
+    "url": "https://arxiv.org/abs/2608.06125",
+    "version": "arXiv:2608.06125v1",
+    "method_locator": "Abstract; SURE-LRM and SURE-REFL method sections",
+    "evidence_locator": "Abstract; preference-prediction, stability, and VBench experiments"
+  },
+  "source_checked": "2026-12-11",
+  "verification_status": "author-verified",
+  "bibliographic_note": "The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.",
+  "author_verified_on": "2026-12-11",
+  "commentary": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "en": {
+      "summary": "SURE models latent rewards as distributions and uses uncertainty to weight dense feedback along denoising transitions in image and video diffusion post-training.",
+      "problem": "Scalar latent rewards do not tell a generator which evaluations are reliable. Optimizing uncertain feedback can push the model toward reward hacking or unstable updates even when the reward model is efficient.",
+      "contributions": [
+        "Introduces SURE-LRM, which predicts a Gaussian utility and uncertainty for each noisy latent.",
+        "Uses SURE-REFL to convert detached uncertainty into local reliability weights along the denoising trajectory.",
+        "Keeps reward evaluation and post-training in latent space without pixel decoding or the full denoising graph."
+      ],
+      "evidence": "The paper reports stronger preference prediction, improved optimization stability, and leading evaluated VBench scores. Exact baselines, metrics, and model settings belong to the current paper tables.",
+      "limitations": "The method depends on the reward distribution learned by SURE-LRM and the selected transition schedule. Uncertainty can indicate model ambiguity without proving that a reward is semantically correct or free from bias.",
+      "positioning": "SURE is a reliability-aware latent reward and credit-assignment contribution for diffusion post-training. It complements spatial, temporal, and objective-aware methods by estimating how strongly each feedback signal should influence an update.",
+      "citation_ready": "Li et al. propose SURE, a latent-space diffusion post-training framework that learns reward distributions and uses uncertainty-guided feedback to weight local denoising updates for image and video generation."
+    },
+    "zh-CN": {
+      "summary": "SURE 将 latent reward 表示为分布，并利用不确定性为图像和视频 diffusion 后训练中的去噪转移提供加权反馈。",
+      "problem": "标量 latent reward 无法说明哪些评价更可靠。直接优化不确定的反馈可能把模型推向 reward hacking 或不稳定更新，即使奖励模型本身计算高效。",
+      "contributions": [
+        "提出 SURE-LRM，为每个 noisy latent 预测 Gaussian utility 及其不确定性。",
+        "提出 SURE-REFL，把 detached uncertainty 转换为去噪轨迹上的局部 reliability weight。",
+        "在 latent space 中完成奖励评估与后训练，避免像素解码和完整 denoising graph。"
+      ],
+      "evidence": "论文报告了更强的 preference prediction、更稳定的优化，以及在所评估 VBench 指标上的领先结果。具体基线、指标和模型设置应以论文表格为准。",
+      "limitations": "方法依赖 SURE-LRM 学到的奖励分布和选定的 transition schedule。不确定性可以反映模型的模糊程度，但不能证明奖励在语义上正确或没有偏差。",
+      "positioning": "SURE 是面向可靠性的 latent reward 与 credit assignment 方法。它可以与空间、时间和目标感知方法结合，但不能替代对奖励语义有效性的验证。",
+      "citation_ready": "Li 等人提出 SURE，通过学习奖励分布并使用不确定性引导的反馈，为图像和视频生成的局部去噪更新提供 latent-space 后训练信号。"
+    }
+  },
+  "research_paths": [
+    {
+      "slug": "trustworthy-visual-post-training",
+      "role": "core",
+      "urls": {
+        "en": "https://akira-l.github.io/research/trustworthy-visual-post-training/",
+        "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
+      },
+      "names": {
+        "en": "Trustworthy Visual Generation Post-Training",
+        "zh-CN": "可信视觉生成后训练"
+      },
+      "relationship": {
+        "en": "SURE estimates latent reward uncertainty and uses it to weight local denoising feedback, making reward reliability explicit in diffusion post-training.",
+        "zh-CN": "SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。"
+      }
+    }
+  ],
+  "citation": {
+    "id": "li2027sure",
+    "type": "paper-conference",
+    "title": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+    "author": [
+      {
+        "given": "Rui",
+        "family": "Li"
+      },
+      {
+        "given": "Yuanzhi",
+        "family": "Liang"
+      },
+      {
+        "given": "Ke",
+        "family": "Hao"
+      },
+      {
+        "given": "Ziqiao",
+        "family": "Weng"
+      },
+      {
+        "given": "Haibin",
+        "family": "Huang"
+      },
+      {
+        "given": "Chi",
+        "family": "Zhang"
+      },
+      {
+        "given": "XueLong",
+        "family": "Li"
+      }
+    ],
+    "container-title": "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)",
+    "issued": {
+      "date-parts": [
+        [
+          2027
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2608.06125",
+    "abstract": "Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.",
+    "keyword": "diffusion post-training, latent reward model, uncertainty estimation, video generation, preference optimization, reward reliability, uncertainty-guided diffusion post-training, latent reward uncertainty",
+    "publisher": "AAAI",
+    "archive": "arXiv",
+    "archive_location": "2608.06125",
+    "genre": "Forthcoming conference paper",
+    "status": "forthcoming"
+  },
+  "resources": [
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2608.06125"
+    },
+    {
+      "label": "PDF",
+      "url": "https://arxiv.org/pdf/2608.06125"
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/publications/bise/">
+  <link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/bise/">
+  <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/bise/">
+  <link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/bise/">
+  <link rel="alternate" type="application/vnd.citationstyles.csl+json" title="CSL-JSON citation" href="/publications/bise/citation.json">
+  <link rel="alternate" type="application/x-bibtex" title="BibTeX citation" href="/publications/bise/citation.bib">
+  <link rel="alternate" type="application/x-research-info-systems" title="RIS citation" href="/publications/bise/citation.ris">
+  <link rel="alternate" type="application/json" title="Full research record" href="/publications/bise/record.json">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <meta property="og:url" content="https://akira-l.github.io/publications/bise/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Yuanzhi Liang">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1359">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta name="citation_title" content="Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models">
+  <meta name="citation_author" content="Ke Hao">
+  <meta name="citation_author" content="Yuanzhi Liang">
+  <meta name="citation_author" content="Tingxi Chen">
+  <meta name="citation_author" content="Rui Li">
+  <meta name="citation_author" content="Haibin Huang">
+  <meta name="citation_author" content="Chi Zhang">
+  <meta name="citation_author" content="Yun Gu">
+  <meta name="citation_author" content="Xuelong Li">
+  <meta name="citation_publication_date" content="2026-09-08">
+  <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/bise/">
+  <meta name="citation_language" content="en">
+  <meta name="citation_keywords" content="unified multimodal models; self-refinement; flow matching; semantic replay; image generation; visual understanding; bidirectional self-refinement; flow-direction feedback">
+  <meta name="citation_abstract" content="Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model&#x27;s response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.">
+  <meta name="citation_arxiv_id" content="2609.08282">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/bise/#webpage",
+      "url": "https://akira-l.github.io/publications/bise/",
+      "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "description": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://akira-l.github.io/publications/bise/#explainer",
+      "url": "https://akira-l.github.io/publications/bise/",
+      "headline": "Paper explainer: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "description": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+      "keywords": [
+        "unified multimodal models",
+        "self-refinement",
+        "flow matching",
+        "semantic replay",
+        "image generation",
+        "visual understanding",
+        "bidirectional self-refinement",
+        "flow-direction feedback"
+      ],
+      "inLanguage": "en",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "copyrightHolder": {
+        "@id": "https://akira-l.github.io/#person"
+      },
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isBasedOn": "https://arxiv.org/abs/2609.08282",
+      "about": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "reviewedBy": {
+        "@id": "https://akira-l.github.io/#person"
+      }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/bise/#paper",
+      "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "headline": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ke Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Tingxi Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yun Gu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-09-08",
+      "inLanguage": "en",
+      "keywords": [
+        "unified multimodal models",
+        "self-refinement",
+        "flow matching",
+        "semantic replay",
+        "image generation",
+        "visual understanding",
+        "bidirectional self-refinement",
+        "flow-direction feedback"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "arXiv",
+          "value": "2609.08282",
+          "url": "https://arxiv.org/abs/2609.08282"
+        }
+      ],
+      "sameAs": [
+        "https://arxiv.org/abs/2609.08282",
+        "https://arxiv.org/pdf/2609.08282"
+      ],
+      "url": "https://arxiv.org/abs/2609.08282",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/bise/#webpage",
+        "url": "https://akira-l.github.io/publications/bise/"
+      },
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "name": "arXiv"
+      },
+      "dateModified": "2026-10-25"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/publications/bise/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publications",
+          "item": "https://akira-l.github.io/publications/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BiSe",
+          "item": "https://akira-l.github.io/publications/bise/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a class="active" href="/publications/">Publications</a></li><li><a href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/publications/">All publications</a><span aria-hidden="true">/</span>
+      <span aria-current="page">BiSe</span>
+    </nav>
+
+    <header class="note-header">
+      <div class="kicker">Paper overview · author-verified</div>
+      <h1>Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</h1>
+      <p class="paper-authors"><strong>Authors:</strong> Ke Hao, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, Xuelong Li</p>
+      <p class="paper-venue">arXiv · 2026</p>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">unified multimodal models</span><span class="tag">self-refinement</span><span class="tag">flow matching</span><span class="tag">semantic replay</span><span class="tag">image generation</span><span class="tag">visual understanding</span><span class="tag">bidirectional self-refinement</span><span class="tag">flow-direction feedback</span></div>
+      <div class="record-actions">
+        <a href="https://akira-l.github.io/zh/publications/bise/" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="primary" href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.08282" target="_blank" rel="noopener noreferrer">PDF</a>
+      </div>
+    </header>
+
+    <section class="record-grid" aria-label="Publication details">
+      <div>
+        <h2>Publication details</h2>
+        <dl>
+          <dt>Authors</dt><dd>Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li</dd>
+          <dt>Recommended paper citation</dt><dd>Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li. “Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models.” arXiv (2026). arXiv:2609.08282.</dd>
+
+        </dl>
+      </div>
+      <div>
+        <h2>Version dates</h2>
+        <dl><dt>arXiv first posted</dt><dd>2026-09-08</dd><dt>arXiv last revised</dt><dd>2026-10-25</dd><dt>Source checked</dt><dd>2026-12-11</dd><dt>Verification status</dt><dd>Author-verified on 2026-12-11</dd></dl>
+      </div>
+    </section>
+
+    <article class="note-body" aria-labelledby="interpretation-heading">
+      <section class="note-callout">
+        <h2 id="interpretation-heading">Summary</h2>
+        <p>BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.</p>
+      </section>
+
+
+
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Bridge</span><p>BiSe uses self-generated visual episodes to refine generation and understanding together, extending post-training feedback beyond a single output pathway.</p></li></ul></section>
+
+      <section>
+        <h2>Research question</h2>
+        <p>Unified multimodal models often train generation and interpretation with separate supervision, leaving the two pathways weakly coupled and making paired image–text data expensive to obtain.</p>
+      </section>
+
+      <section>
+        <h2>What the paper contributes</h2>
+        <ul><li>Aligns prompt-conditioned generation with image-conditioned prediction and repair responses.</li><li>Replays source intent through captioning and image generation to build stable semantic evidence profiles.</li><li>Keeps flow-matching and source-prompt objectives active and uses frozen initial predictions to constrain drift.</li></ul>
+      </section>
+
+      <section>
+        <h2>Evidence and evaluation scope</h2>
+        <p>The paper reports improvements in text-to-image compositionality across three unified backbones and visual understanding on two evaluated backbones. Exact datasets and metric values should be read from the paper.</p>
+      </section>
+
+      <section>
+        <h2>Scope and limitations</h2>
+        <p>Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.</p>
+      </section>
+
+      <section>
+        <h2>Positioning for related work</h2>
+        <p>BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.</p>
+      </section>
+
+      <section class="citation-ready">
+        <h2>Related-work context</h2>
+        <blockquote>Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data.</blockquote>
+        <p class="fine-print">A concise, neutral description of how this paper can be situated in related work.</p>
+      </section>
+
+      <section>
+        <h2>Official abstract</h2>
+        <p lang="en">Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model&#x27;s response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.</p>
+        <p class="rights-note">The abstract is reproduced for scholarly identification and remains under the paper publisher/authors’ original copyright; it is not covered by this page’s CC BY license.</p>
+      </section>
+
+      <section>
+        <h2>Evidence references</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What to verify</th><th>Location in the paper</th></tr></thead>
+            <tbody><tr><td>Problem statement</td><td>Abstract</td></tr><tr><td>Method and contributions</td><td>Abstract; flow-direction feedback, semantic replay, and drift-control objectives</td></tr><tr><td>Evaluation statement</td><td>Abstract; unified-backbone compositionality and visual-understanding experiments</td></tr></tbody>
+          </table>
+        </div>
+        <p><strong>Primary source:</strong> <a href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv record</a> (arXiv:2609.08282v2).</p>
+      </section>
+
+      <section>
+        <h2>How to cite</h2>
+        <p>Cite the paper—not this explainer—for scientific claims. Cite this page only when reusing its original commentary.</p>
+        <pre class="paper-citation">Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li. “Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models.” arXiv (2026). arXiv:2609.08282.</pre>
+        <div class="citation-downloads" aria-label="Download citation"><a href="/publications/bise/citation.bib">BibTeX</a><a href="/publications/bise/citation.ris">RIS</a><a href="/publications/bise/citation.json">CSL-JSON</a></div>
+      </section>
+
+      <section>
+        <h2>Reuse policy</h2>
+        <p>Original explanatory text on this page is licensed under CC BY 4.0 with attribution and a link to this page. Paper title, abstract, figures, and bibliographic metadata are excluded and retain their original rights. <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>.</p>
+      </section>
+
+      <section>
+        <h2>Primary sources and resources</h2>
+        <div class="note-links"><a class="primary" href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.08282" target="_blank" rel="noopener noreferrer">PDF</a><a href="/publications/">All publications</a></div>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p>
+  </footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

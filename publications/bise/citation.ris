@@ -1,0 +1,19 @@
+TY  - RPRT
+TI  - Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models
+AU  - Hao, Ke
+AU  - Liang, Yuanzhi
+AU  - Chen, Tingxi
+AU  - Li, Rui
+AU  - Huang, Haibin
+AU  - Zhang, Chi
+AU  - Gu, Yun
+AU  - Li, Xuelong
+PY  - 2026
+DA  - 2026/09/08
+T2  - arXiv
+AN  - arXiv:2609.08282
+DB  - arXiv
+M3  - Preprint
+UR  - https://arxiv.org/abs/2609.08282
+AB  - Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.
+ER  -

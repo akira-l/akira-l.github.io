@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model 中文解读 | 梁远智</title>
-  <meta name="description" content="TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。">
+  <title>TeleWorld | 论文解读 | 梁远智</title>
+  <meta name="description" content="TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/teleworld/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/teleworld/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model 中文解读 | 梁远智">
-  <meta property="og:description" content="TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。">
+  <meta property="og:title" content="TeleWorld | 论文解读 | 梁远智">
+  <meta property="og:description" content="TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/teleworld/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model 中文解读 | 梁远智">
-  <meta name="twitter:description" content="TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。">
+  <meta name="twitter:title" content="TeleWorld | 论文解读 | 梁远智">
+  <meta name="twitter:description" content="TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -36,15 +36,40 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/teleworld/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/teleworld/",
+      "name": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
+      "description": "TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/teleworld/#explainer",
       "url": "https://akira-l.github.io/zh/publications/teleworld/",
       "headline": "论文解读：TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
-      "description": "TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。",
+      "description": "TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。",
+      "keywords": [
+        "4D world model",
+        "video generation",
+        "dynamic reconstruction",
+        "long-term memory",
+        "real-time synthesis"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -78,6 +103,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -203,6 +230,11 @@
         "https://arxiv.org/pdf/2601.00051"
       ],
       "url": "https://arxiv.org/abs/2601.00051",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/teleworld/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/teleworld/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "arXiv"
@@ -280,7 +312,7 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>TeleWorld 在视频生成和 4D 重建之间形成闭环：生成流持续写入时空表示，这个持久状态再指导后续生成；Macro-from-Micro Planning 与蒸馏用于支持长时和低延迟合成。</p>
+        <p>TeleWorld 将视频生成与持久 4D 世界重建连接起来，利用累积的场景状态引导长时多模态合成。</p>
       </section>
 
 

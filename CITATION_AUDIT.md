@@ -1,13 +1,13 @@
 # Citation metadata audit
 
-Generated from `data/publications.json`. Last full source check: 2026-07-31.
+Generated from `data/publications.json`. Last full source check: 2026-12-11.
 
-Coverage: **23 records** — 14 published, 4 forthcoming, and 5 preprint records.
+Coverage: **29 records** — 14 published, 5 forthcoming, and 10 preprint records.
 
 ## Audit method
 
 - 12 DOI records were resolved and compared with registrant/Crossref metadata for exact title, author order, container, volume/issue, pagination or article number, and publication date.
-- 16 arXiv records were compared with their official abstract pages for title, author order, first-posted/revised dates, and primary subject class.
+- 22 arXiv records were compared with their official abstract pages for title, author order, first-posted/revised dates, and primary subject class.
 - Official CVF, NeurIPS, ACM, Springer, and IEEE records were used where applicable; no aggregator was allowed to override publisher metadata.
 - The four 2026 forthcoming venue acceptances are clearly labeled author-supplied because their paper-level final proceedings records were not public at the audit date.
 
@@ -19,6 +19,61 @@ Coverage: **23 records** — 14 published, 4 forthcoming, and 5 preprint records
 - Where IEEE/CVF version-of-record and CVF open-access copies carry different printed pagination, the IEEE version-of-record pagination is cited and the CVF pagination is recorded as an alternate copy.
 
 ## Record-by-record results
+
+### SURE — Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training
+
+- Result: checked; citation status `forthcoming`.
+- Exact author order: Rui Li, Yuanzhi Liang, Ke Hao, Ziqiao Weng, Haibin Huang, Chi Zhang, and XueLong Li.
+- Cited version: forthcoming conference paper; arXiv is the stable public document.
+- Container/date: Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027); 2027.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2608.06125) (arXiv:2608.06125v1).
+- Identifiers in the full record: arXiv `2608.06125`.
+- Note: The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.
+
+### Counterfactual Velocity Steering — Counterfactual Velocity Steering for World Action Models
+
+- Result: checked; citation status `preprint`.
+- Exact author order: Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li.
+- Cited version: arXiv preprint.
+- Container/date: arXiv; 2026-11-23.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2611.30204) (arXiv:2611.30204v1).
+- Identifiers in the full record: arXiv `2611.30204`.
+
+### TelePhysica — TelePhysica: Agentic Reconstruction of Physically Interactive Scenes
+
+- Result: checked; citation status `preprint`.
+- Exact author order: Ruiqi Shu, Xufeng Zhan, Yuanzhi Liang, Haibin Huang, Chi Zhang, and Xuelong Li.
+- Cited version: arXiv preprint.
+- Container/date: arXiv; 2026-11-13.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2611.18078) (arXiv:2611.18078v1).
+- Identifiers in the full record: arXiv `2611.18078`.
+
+### MotionCore — MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics
+
+- Result: checked; citation status `preprint`.
+- Exact author order: Zheng Wang, Zhengwei Gong, Yuanzhi Liang, Haibin Huang, and Chi Zhang.
+- Cited version: arXiv preprint.
+- Container/date: arXiv; 2026-11-06.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2611.08904) (arXiv:2611.08904v3).
+- Identifiers in the full record: arXiv `2611.08904`.
+
+### GenTA — Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation
+
+- Result: checked; citation status `preprint`.
+- Exact author order: Ziqiao Weng, Yuanzhi Liang, Haibin Huang, Weidong Cai, and Xuelong Li.
+- Cited version: arXiv preprint.
+- Container/date: arXiv; 2026-11-05.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2611.07648) (arXiv:2611.07648v3).
+- Identifiers in the full record: arXiv `2611.07648`.
+
+### BiSe — Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models
+
+- Result: checked; citation status `preprint`.
+- Exact author order: Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li.
+- Cited version: arXiv preprint.
+- Container/date: arXiv; 2026-09-08.
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2609.08282) (arXiv:2609.08282v2).
+- Identifiers in the full record: arXiv `2609.08282`.
 
 ### Embodied Brains Roadmap — From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence
 

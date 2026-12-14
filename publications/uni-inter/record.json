@@ -58,7 +58,7 @@
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {
-      "summary": "Uni-Inter represents human–human, human–object, and human–scene interactions in one Unified Interactive Volume and predicts motion probabilistically joint by joint, enabling one task-agnostic model to reason over heterogeneous and compound interaction contexts.",
+      "summary": "Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.",
       "problem": "Interaction-motion systems are commonly designed per task, which fragments representations and limits transfer across people, objects, scenes, and combinations of these entities.",
       "contributions": [
         "Introduces a single architecture for human–human, human–object, and human–scene motion generation.",
@@ -71,7 +71,7 @@
       "citation_ready": "Liu et al. propose Uni-Inter, a task-agnostic 3D motion-generation framework that encodes human, object, and scene entities in a Unified Interactive Volume and performs joint-wise probabilistic motion prediction."
     },
     "zh-CN": {
-      "summary": "Uni-Inter 用 Unified Interactive Volume 统一表示人—人、人—物和人—场景交互，并逐关节进行概率式动作预测，让一个 task-agnostic 模型能够推理异构和复合交互上下文。",
+      "summary": "Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。",
       "problem": "交互动作生成通常按任务分别设计模型和表示，导致人、物体、场景及其组合之间难以共享知识与泛化。",
       "contributions": [
         "用单一架构支持 human–human、human–object 和 human–scene motion generation。",
@@ -101,6 +101,9 @@
         "zh-CN": "Uni-Inter 把人物、物体和场景映射到共享语义占据体，使一个合成框架能够在三类交互环境之间复用空间知识。"
       }
     }
+  ],
+  "homepage_areas": [
+    "physical-ai-world-models"
   ],
   "citation": {
     "id": "liu2025uniinter",

@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "slug": "bise",
+  "canonical_url": "https://akira-l.github.io/publications/bise/",
+  "language_urls": {
+    "en": "https://akira-l.github.io/publications/bise/",
+    "zh-CN": "https://akira-l.github.io/zh/publications/bise/"
+  },
+  "title": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+  "short_title": "BiSe",
+  "authors": [
+    "Ke Hao",
+    "Yuanzhi Liang",
+    "Tingxi Chen",
+    "Rui Li",
+    "Haibin Huang",
+    "Chi Zhang",
+    "Yun Gu",
+    "Xuelong Li"
+  ],
+  "publication": {
+    "kind": "preprint",
+    "venue": "arXiv",
+    "citation_container_title": "arXiv",
+    "status": "preprint",
+    "year": 2026,
+    "publication_date": "2026-09-08"
+  },
+  "identifiers": {
+    "arxiv": "2609.08282",
+    "arxiv_primary_class": "cs.CV"
+  },
+  "arxiv_dates": {
+    "first_posted": "2026-09-08",
+    "last_revised": "2026-10-25"
+  },
+  "keywords": [
+    "unified multimodal models",
+    "self-refinement",
+    "flow matching",
+    "semantic replay",
+    "image generation",
+    "visual understanding",
+    "bidirectional self-refinement",
+    "flow-direction feedback"
+  ],
+  "official_abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+  "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+  "primary_source": {
+    "label": "arXiv record",
+    "url": "https://arxiv.org/abs/2609.08282",
+    "version": "arXiv:2609.08282v2",
+    "method_locator": "Abstract; flow-direction feedback, semantic replay, and drift-control objectives",
+    "evidence_locator": "Abstract; unified-backbone compositionality and visual-understanding experiments"
+  },
+  "source_checked": "2026-12-11",
+  "verification_status": "author-verified",
+  "author_verified_on": "2026-12-11",
+  "commentary": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "en": {
+      "summary": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+      "problem": "Unified multimodal models often train generation and interpretation with separate supervision, leaving the two pathways weakly coupled and making paired image–text data expensive to obtain.",
+      "contributions": [
+        "Aligns prompt-conditioned generation with image-conditioned prediction and repair responses.",
+        "Replays source intent through captioning and image generation to build stable semantic evidence profiles.",
+        "Keeps flow-matching and source-prompt objectives active and uses frozen initial predictions to constrain drift."
+      ],
+      "evidence": "The paper reports improvements in text-to-image compositionality across three unified backbones and visual understanding on two evaluated backbones. Exact datasets and metric values should be read from the paper.",
+      "limitations": "Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.",
+      "positioning": "BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.",
+      "citation_ready": "Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data."
+    },
+    "zh-CN": {
+      "summary": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+      "problem": "统一多模态模型通常依赖异构监督来覆盖生成与理解能力，但为每条模态路径获取高质量数据的成本很高，单向训练也可能在能力之间产生不平衡。",
+      "contributions": [
+        "把 prompt-conditioned generation、image-conditioned prediction 与 repair response 组织为可重放的 episode。",
+        "通过 captioning 与 image generation 回放 source intent，形成跨任务的一致性检查。",
+        "结合 flow-matching 与 source-prompt 目标，并用 frozen initial prediction 约束漂移。"
+      ],
+      "evidence": "论文在统一 backbone 上报告了 text-to-image compositionality 的改进，并在视觉理解任务上进行评估。数据集、指标和 backbone 选择应结合论文实验表格解释。",
+      "limitations": "生成的 episode 可能复制初始模型的偏差和盲点。现有证据集中于给定 backbone 与任务，能否扩展到更广泛的多模态迁移仍需要验证。",
+      "positioning": "BiSe 属于统一多模态模型的 self-training 与 representation alignment 方法，核心特点是把自生成视觉 episode 同时作为生成和理解的反馈来源。",
+      "citation_ready": "Hao 等人提出 BiSe，将 flow-direction feedback 与 semantic replay 结合，通过双向自我改进扩展统一多模态模型在图像生成和视觉理解中的训练信号。"
+    }
+  },
+  "research_paths": [
+    {
+      "slug": "trustworthy-visual-post-training",
+      "role": "bridge",
+      "urls": {
+        "en": "https://akira-l.github.io/research/trustworthy-visual-post-training/",
+        "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
+      },
+      "names": {
+        "en": "Trustworthy Visual Generation Post-Training",
+        "zh-CN": "可信视觉生成后训练"
+      },
+      "relationship": {
+        "en": "BiSe uses self-generated visual episodes to refine generation and understanding together, extending post-training feedback beyond a single output pathway.",
+        "zh-CN": "BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。"
+      }
+    }
+  ],
+  "homepage_areas": [
+    "video-post-training-unified-multimodal"
+  ],
+  "citation": {
+    "id": "hao2026bise",
+    "type": "article",
+    "title": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+    "author": [
+      {
+        "given": "Ke",
+        "family": "Hao"
+      },
+      {
+        "given": "Yuanzhi",
+        "family": "Liang"
+      },
+      {
+        "given": "Tingxi",
+        "family": "Chen"
+      },
+      {
+        "given": "Rui",
+        "family": "Li"
+      },
+      {
+        "given": "Haibin",
+        "family": "Huang"
+      },
+      {
+        "given": "Chi",
+        "family": "Zhang"
+      },
+      {
+        "given": "Yun",
+        "family": "Gu"
+      },
+      {
+        "given": "Xuelong",
+        "family": "Li"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          8
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2609.08282",
+    "abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
+    "keyword": "unified multimodal models, self-refinement, flow matching, semantic replay, image generation, visual understanding, bidirectional self-refinement, flow-direction feedback",
+    "archive": "arXiv",
+    "archive_location": "2609.08282",
+    "genre": "Preprint"
+  },
+  "resources": [
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2609.08282"
+    },
+    {
+      "label": "PDF",
+      "url": "https://arxiv.org/pdf/2609.08282"
+    }
+  ]
+}

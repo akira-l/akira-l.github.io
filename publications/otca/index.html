@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation — Paper Explainer | Yuanzhi Liang</title>
-  <meta name="description" content="OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.">
+  <title>OTCA: visual generation · GRPO | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/otca/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/otca/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation — Paper Explainer | Yuanzhi Liang">
-  <meta property="og:description" content="OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.">
+  <meta property="og:title" content="OTCA: visual generation · GRPO | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.">
   <meta property="og:url" content="https://akira-l.github.io/publications/otca/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation — Paper Explainer | Yuanzhi Liang">
-  <meta name="twitter:description" content="OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.">
+  <meta name="twitter:title" content="OTCA: visual generation · GRPO | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation">
   <meta name="citation_author" content="Rui Li">
@@ -40,7 +40,7 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/otca/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="visual generation; GRPO; credit assignment; multi-objective optimization; diffusion models">
+  <meta name="citation_keywords" content="visual generation; GRPO; credit assignment; multi-objective optimization; diffusion models; process-level credit assignment; denoising timestep credit assignment; video diffusion post-training; trajectory-level credit">
   <meta name="citation_abstract" content="Reinforcement learning, particularly Group Relative Policy Optimization (GRPO), has emerged as an effective framework for post-training visual generative models with human preference signals. However, its effectiveness is fundamentally limited by coarse reward credit assignment. In modern visual generation, multiple reward models are often used to capture heterogeneous objectives, such as visual quality, motion consistency, and text alignment. Existing GRPO pipelines typically collapse these rewards into a single static scalar and propagate it uniformly across the entire diffusion trajectory. This design ignores the stage-specific roles of different denoising steps and produces mistimed or incompatible optimization signals. To address this issue, we propose Objective-aware Trajectory Credit Assignment (OTCA), a structured framework for fine-grained GRPO training. OTCA consists of two key components. Trajectory-Level Credit Decomposition estimates the relative importance of different denoising steps. Multi-Objective Credit Allocation adaptively weights and combines multiple reward signals throughout the denoising process. By jointly modeling temporal credit and objective-level credit, OTCA converts coarse reward supervision into a structured, timestep-aware training signal that better matches the iterative nature of diffusion-based generation. Extensive experiments show that OTCA consistently improves both image and video generation quality across evaluation metrics.">
   <meta name="citation_conference_title" content="34th ACM International Conference on Multimedia (ACM Multimedia 2026)">
   <meta name="citation_publisher" content="ACM">
@@ -51,15 +51,44 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/publications/otca/#webpage",
+      "url": "https://akira-l.github.io/publications/otca/",
+      "name": "Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation",
+      "description": "OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/otca/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/otca/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/publications/otca/#explainer",
       "url": "https://akira-l.github.io/publications/otca/",
       "headline": "Paper explainer: Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation",
-      "description": "OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.",
+      "description": "OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.",
+      "keywords": [
+        "visual generation",
+        "GRPO",
+        "credit assignment",
+        "multi-objective optimization",
+        "diffusion models",
+        "process-level credit assignment",
+        "denoising timestep credit assignment",
+        "video diffusion post-training",
+        "trajectory-level credit"
+      ],
       "inLanguage": "en",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -97,6 +126,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -123,7 +154,11 @@
         "GRPO",
         "credit assignment",
         "multi-objective optimization",
-        "diffusion models"
+        "diffusion models",
+        "process-level credit assignment",
+        "denoising timestep credit assignment",
+        "video diffusion post-training",
+        "trajectory-level credit"
       ],
       "identifier": [
         {
@@ -138,6 +173,11 @@
         "https://arxiv.org/pdf/2604.19234"
       ],
       "url": "https://arxiv.org/abs/2604.19234",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/publications/otca/#webpage",
+        "url": "https://akira-l.github.io/publications/otca/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "34th ACM International Conference on Multimedia (ACM Multimedia 2026)"
@@ -195,7 +235,7 @@
       <h1>Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation</h1>
       <p class="paper-authors"><strong>Authors:</strong> Rui Li, Ke Hao, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang, Yun Gu, XueLong Li</p>
       <p class="paper-venue">ACM Multimedia 2026 (accepted) · 2026 · forthcoming</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">visual generation</span><span class="tag">GRPO</span><span class="tag">credit assignment</span><span class="tag">multi-objective optimization</span><span class="tag">diffusion models</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">visual generation</span><span class="tag">GRPO</span><span class="tag">credit assignment</span><span class="tag">multi-objective optimization</span><span class="tag">diffusion models</span><span class="tag">process-level credit assignment</span><span class="tag">denoising timestep credit assignment</span><span class="tag">video diffusion post-training</span><span class="tag">trajectory-level credit</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/zh/publications/otca/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <a class="primary" href="https://arxiv.org/abs/2604.19234" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2604.19234" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -220,7 +260,7 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>OTCA replaces uniform, scalar reward propagation in visual GRPO with structured credit assignment along two axes: which denoising steps matter and which reward objectives should matter at each point in the trajectory.</p>
+        <p>OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.</p>
       </section>
 
 <section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/otca/">Read the long-form Research Note: OTCA: Assigning Final Rewards to the Generation Steps That Matter</a></p></section>

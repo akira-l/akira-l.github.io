@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "slug": "motioncore",
+  "canonical_url": "https://akira-l.github.io/publications/motioncore/",
+  "language_urls": {
+    "en": "https://akira-l.github.io/publications/motioncore/",
+    "zh-CN": "https://akira-l.github.io/zh/publications/motioncore/"
+  },
+  "title": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
+  "short_title": "MotionCore",
+  "authors": [
+    "Zheng Wang",
+    "Zhengwei Gong",
+    "Yuanzhi Liang",
+    "Haibin Huang",
+    "Chi Zhang"
+  ],
+  "publication": {
+    "kind": "preprint",
+    "venue": "arXiv",
+    "citation_container_title": "arXiv",
+    "status": "preprint",
+    "year": 2026,
+    "publication_date": "2026-11-06"
+  },
+  "identifiers": {
+    "arxiv": "2611.08904",
+    "arxiv_primary_class": "cs.CV"
+  },
+  "arxiv_dates": {
+    "first_posted": "2026-11-06",
+    "last_revised": "2026-11-25"
+  },
+  "keywords": [
+    "physical AI",
+    "neural simulator",
+    "rigid-body dynamics",
+    "video generation",
+    "latent dynamics",
+    "physics-aware generation",
+    "video diffusion",
+    "physical state prediction",
+    "trajectory control"
+  ],
+  "official_abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
+  "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
+  "primary_source": {
+    "label": "arXiv record",
+    "url": "https://arxiv.org/abs/2611.08904",
+    "version": "arXiv:2611.08904v3",
+    "method_locator": "Abstract; latent neural simulator, spatially aligned latent controls, and dataset construction sections",
+    "evidence_locator": "Abstract; physical video generation benchmarks and controlled ablations"
+  },
+  "source_checked": "2026-12-11",
+  "verification_status": "author-verified",
+  "author_verified_on": "2026-12-11",
+  "commentary": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "en": {
+      "summary": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+      "problem": "Video generators can produce realistic appearance while violating rigid-body motion. Visual fidelity alone does not provide a transferable representation of physical dynamics or trajectory obedience.",
+      "contributions": [
+        "Learns a latent neural simulator for object-level physical state evolution.",
+        "Converts simulator predictions into spatially aligned latent controls for video diffusion.",
+        "Builds an annotated multi-object video dataset and evaluates learned dynamics through controlled physical-consistency studies."
+      ],
+      "evidence": "The paper reports improved physical consistency and trajectory obedience in evaluated rigid-body settings with comparable visual quality. Exact benchmark protocols and comparisons should be taken from the paper.",
+      "limitations": "The demonstrated scope centers on rigid-body video generation and the reported synthetic-data and benchmark settings. More complex materials, contact modes, deformable bodies, and real-world deployment require separate validation.",
+      "positioning": "MotionCore is a physical-dynamics interface for video generation. Its contribution lies in separating state evolution from appearance synthesis rather than treating physics as an unstructured visual prior.",
+      "citation_ready": "Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation."
+    },
+    "zh-CN": {
+      "summary": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+      "problem": "视频生成器可以产生外观连贯的画面，却可能违反物体运动规律。仅靠视觉重建损失难以提供可迁移的动力学表示，也无法稳定约束长时轨迹。",
+      "contributions": [
+        "学习物体级状态演化的 latent neural simulator。",
+        "把模拟器预测的状态转换为空间对齐的 latent control，并用于视频 diffusion。",
+        "构建带有较丰富物理标注的合成视频数据，并通过受控实验检查动力学一致性。"
+      ],
+      "evidence": "论文在多种物理视频生成设置中报告了更好的运动一致性和轨迹遵循，同时比较了视觉质量、动力学指标与不同控制组件。具体 benchmark 协议和数字应以原文为准。",
+      "limitations": "研究范围主要由合成视频数据和 benchmark 设置决定。材料、接触模式、相机变化和真实部署中的传感器噪声仍可能带来未覆盖的误差。",
+      "positioning": "MotionCore 连接了神经模拟与视频生成，重点是将状态演化编码为可控生成信号，而不是把视频生成器直接宣称为完整物理模拟器。",
+      "citation_ready": "Wang 等人提出 MotionCore，通过 latent neural simulator 预测物体状态演化，并将其转化为空间对齐的控制信号以生成更符合动力学的视频。"
+    }
+  },
+  "research_paths": [
+    {
+      "slug": "video-generation-world-models",
+      "role": "core",
+      "urls": {
+        "en": "https://akira-l.github.io/research/video-generation-world-models/",
+        "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
+      },
+      "names": {
+        "en": "Video Generation and World Models",
+        "zh-CN": "视频生成与世界模型"
+      },
+      "relationship": {
+        "en": "MotionCore separates latent physical state evolution from appearance synthesis, giving video generation a neural simulator for rigid-body dynamics and trajectory control.",
+        "zh-CN": "MotionCore 将 latent physical state evolution 与外观合成分开，为视频生成提供面向刚体动力学和轨迹控制的神经模拟器。"
+      }
+    }
+  ],
+  "homepage_areas": [
+    "physical-ai-world-models"
+  ],
+  "citation": {
+    "id": "wang2026motioncore",
+    "type": "article",
+    "title": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
+    "author": [
+      {
+        "given": "Zheng",
+        "family": "Wang"
+      },
+      {
+        "given": "Zhengwei",
+        "family": "Gong"
+      },
+      {
+        "given": "Yuanzhi",
+        "family": "Liang"
+      },
+      {
+        "given": "Haibin",
+        "family": "Huang"
+      },
+      {
+        "given": "Chi",
+        "family": "Zhang"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          6
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2611.08904",
+    "abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
+    "keyword": "physical AI, neural simulator, rigid-body dynamics, video generation, latent dynamics, physics-aware generation, video diffusion, physical state prediction, trajectory control",
+    "archive": "arXiv",
+    "archive_location": "2611.08904",
+    "genre": "Preprint"
+  },
+  "resources": [
+    {
+      "label": "arXiv",
+      "url": "https://arxiv.org/abs/2611.08904"
+    },
+    {
+      "label": "PDF",
+      "url": "https://arxiv.org/pdf/2611.08904"
+    }
+  ]
+}

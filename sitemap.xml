@@ -3,21 +3,105 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://akira-l.github.io/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://akira-l.github.io/publications/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/zh/publications/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/sure/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/sure/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/sure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/sure/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/sure/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/sure/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/sure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/sure/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/counterfactual-velocity-steering/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/counterfactual-velocity-steering/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/counterfactual-velocity-steering/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/telephysica/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/telephysica/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/telephysica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/telephysica/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/telephysica/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/telephysica/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/telephysica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/telephysica/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/motioncore/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/motioncore/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/motioncore/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/motioncore/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/motioncore/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/motioncore/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/motioncore/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/motioncore/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/genta/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/genta/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/genta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/genta/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/genta/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/genta/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/genta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/genta/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/publications/bise/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/bise/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/bise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/bise/"/>
+  </url>
+  <url>
+    <loc>https://akira-l.github.io/zh/publications/bise/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/publications/bise/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/publications/bise/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/publications/bise/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/publications/embodied-brains/</loc>
@@ -343,42 +427,42 @@
   </url>
   <url>
     <loc>https://akira-l.github.io/research/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/zh/research/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/research/video-generation-world-models/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/video-generation-world-models/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/video-generation-world-models/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/video-generation-world-models/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/zh/research/video-generation-world-models/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/video-generation-world-models/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/video-generation-world-models/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/video-generation-world-models/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/research/trustworthy-visual-post-training/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/trustworthy-visual-post-training/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/trustworthy-visual-post-training/"/>
   </url>
   <url>
     <loc>https://akira-l.github.io/zh/research/trustworthy-visual-post-training/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/trustworthy-visual-post-training/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://akira-l.github.io/research/trustworthy-visual-post-training/"/>

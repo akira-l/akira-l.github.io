@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation 中文解读 | 梁远智</title>
-  <meta name="description" content="OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。">
+  <title>OTCA | 论文解读 | 梁远智</title>
+  <meta name="description" content="OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/otca/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/otca/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation 中文解读 | 梁远智">
-  <meta property="og:description" content="OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。">
+  <meta property="og:title" content="OTCA | 论文解读 | 梁远智">
+  <meta property="og:description" content="OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/otca/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-07-31">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation 中文解读 | 梁远智">
-  <meta name="twitter:description" content="OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。">
+  <meta name="twitter:title" content="OTCA | 论文解读 | 梁远智">
+  <meta name="twitter:description" content="OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -36,15 +36,44 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/zh/publications/otca/#webpage",
+      "url": "https://akira-l.github.io/zh/publications/otca/",
+      "name": "Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation",
+      "description": "OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/otca/#paper"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/publications/otca/#paper"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://akira-l.github.io/zh/publications/otca/#explainer",
       "url": "https://akira-l.github.io/zh/publications/otca/",
       "headline": "论文解读：Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation",
-      "description": "OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。",
+      "description": "OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。",
+      "keywords": [
+        "visual generation",
+        "GRPO",
+        "credit assignment",
+        "multi-objective optimization",
+        "diffusion models",
+        "process-level credit assignment",
+        "denoising timestep credit assignment",
+        "video diffusion post-training",
+        "trajectory-level credit"
+      ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-07-31",
       "author": {
-        "@id": "https://akira-l.github.io/#person"
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
       },
       "copyrightHolder": {
         "@id": "https://akira-l.github.io/#person"
@@ -82,6 +111,8 @@
         {
           "@type": "Person",
           "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
           "sameAs": "https://orcid.org/0009-0008-2746-5947"
         },
         {
@@ -108,7 +139,11 @@
         "GRPO",
         "credit assignment",
         "multi-objective optimization",
-        "diffusion models"
+        "diffusion models",
+        "process-level credit assignment",
+        "denoising timestep credit assignment",
+        "video diffusion post-training",
+        "trajectory-level credit"
       ],
       "identifier": [
         {
@@ -123,6 +158,11 @@
         "https://arxiv.org/pdf/2604.19234"
       ],
       "url": "https://arxiv.org/abs/2604.19234",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://akira-l.github.io/zh/publications/otca/#webpage",
+        "url": "https://akira-l.github.io/zh/publications/otca/"
+      },
       "isPartOf": {
         "@type": "PublicationVolume",
         "name": "34th ACM International Conference on Multimedia (ACM Multimedia 2026)"
@@ -180,7 +220,7 @@
       <h1>Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation</h1>
       <p class="paper-authors"><strong>作者:</strong> Rui Li, Ke Hao, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang, Yun Gu, XueLong Li</p>
       <p class="paper-venue">ACM Multimedia 2026 (accepted) · 2026 · 待正式出版</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">visual generation</span><span class="tag">GRPO</span><span class="tag">credit assignment</span><span class="tag">multi-objective optimization</span><span class="tag">diffusion models</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">visual generation</span><span class="tag">GRPO</span><span class="tag">credit assignment</span><span class="tag">multi-objective optimization</span><span class="tag">diffusion models</span><span class="tag">process-level credit assignment</span><span class="tag">denoising timestep credit assignment</span><span class="tag">video diffusion post-training</span><span class="tag">trajectory-level credit</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/publications/otca/" lang="en" hreflang="en">English</a>
         <a class="primary" href="https://arxiv.org/abs/2604.19234" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2604.19234" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -205,7 +245,7 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>OTCA 不再把一个标量 reward 平均传给所有去噪步，而是同时回答两个问题：轨迹中的哪些 step 更重要，以及每个阶段应该强调哪些 reward objective。</p>
+        <p>OTCA 将视觉生成奖励信用分配到去噪时间步和不同目标，而不是沿 diffusion 轨迹均匀传播一个标量。</p>
       </section>
 
 <section class="related-note"><h2>英文 Research Note</h2><p><a class="primary" href="/research-notes/otca/">阅读英文 Research Note 长文: OTCA: Assigning Final Rewards to the Generation Steps That Matter</a></p></section>
