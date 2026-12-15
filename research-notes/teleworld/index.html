@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis | Yuanzhi Liang</title>
+  <meta name="description" content="A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/teleworld/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/teleworld/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis | Yuanzhi Liang">
+  <meta property="og:description" content="A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/teleworld/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis | Yuanzhi Liang">
+  <meta name="twitter:description" content="A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/teleworld/#webpage",
+      "url": "https://akira-l.github.io/research-notes/teleworld/",
+      "name": "TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis",
+      "description": "A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory, and coherent future observations.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/teleworld/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/teleworld/#article",
+      "url": "https://akira-l.github.io/research-notes/teleworld/",
+      "headline": "TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis",
+      "description": "A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory, and coherent future observations.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/teleworld/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/teleworld/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/teleworld/",
+      "dateModified": "2026-12-15",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "4D world model",
+        "persistent world memory",
+        "dynamic scene reconstruction",
+        "long-horizon video generation",
+        "multimodal synthesis",
+        "real-time generation"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/teleworld/#paper",
+      "url": "https://akira-l.github.io/publications/teleworld/",
+      "name": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
+      "headline": "TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Yabo Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Jiepeng Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Tingxi Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Junfei Cheng"
+        },
+        {
+          "@type": "Person",
+          "name": "Zixiao Gu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuyang Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Zicheng Jiang"
+        },
+        {
+          "@type": "Person",
+          "name": "Wei Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Tian Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Weichen Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Zuoxin Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Guangce Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Jialun Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Junqi Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Haoyuan Wang"
+        },
+        {
+          "@type": "Person",
+          "name": "Qizhen Weng"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuan'er Wu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xunzhi Xiang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiaoyan Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xin Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Shiwen Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Junyu Zhou"
+        },
+        {
+          "@type": "Person",
+          "name": "Chengcheng Zhou"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2025-12-31",
+      "inLanguage": "en",
+      "keywords": [
+        "4D world model",
+        "persistent world memory",
+        "dynamic scene reconstruction",
+        "long-horizon video generation",
+        "multimodal synthesis",
+        "real-time generation"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "arXiv · 2025"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/teleworld/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis",
+          "item": "https://akira-l.github.io/research-notes/teleworld/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">TeleWorld</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis</h1>
+      <p class="subtitle">A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory, and coherent future observations.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/teleworld/">TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Yabo Chen, Yuanzhi Liang, Jiepeng Wang, Tingxi Chen, Junfei Cheng, Zixiao Gu, Yuyang Huang, Zicheng Jiang, Wei Li, Tian Li, Weichen Li, Zuoxin Li, Guangce Liu, Jialun Liu, Junqi Liu, Haoyuan Wang, Qizhen Weng, Xuan&#x27;er Wu, Xunzhi Xiang, Xiaoyan Yang, Xin Zhang, Shiwen Zhang, Junyu Zhou, Chengcheng Zhou, Haibin Huang, Chi Zhang, Xuelong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> arXiv · 2025</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">4D world model</span><span class="tag">persistent world memory</span><span class="tag">dynamic scene reconstruction</span><span class="tag">long-horizon video generation</span><span class="tag">multimodal synthesis</span><span class="tag">real-time generation</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/video-generation-world-models/">World models &amp; video generation</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#why-persistent-state-changes-the-video-generation-problem">Why persistent state changes the video-generation problem</a></li><li><a href="#the-generation-reconstruction-guidance-loop">The generation–reconstruction–guidance loop</a></li><li><a href="#dynamic-4d-reconstruction-as-model-memory">Dynamic 4D reconstruction as model memory</a></li><li><a href="#planning-across-temporal-scales">Planning across temporal scales</a></li><li><a href="#distillation-and-practical-generation-cost">Distillation and practical generation cost</a></li><li><a href="#what-teleworld-establishes-and-what-remains-open">What TeleWorld establishes and what remains open</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>A video generator can produce a visually convincing continuation while losing the state that makes the continuation meaningful. Objects may drift, motion may stop being supported by earlier frames, and a later prompt may have no reliable representation of what happened before. These failures become more consequential when a system is expected to generate long sequences, respond to new conditions, or maintain a scene over repeated interactions. The central world-model question is therefore persistent state, rather than visual realism alone.</p><p>TeleWorld studies a closed-loop formulation in which generated video is continuously reconstructed into a dynamic four-dimensional representation, and that accumulated state guides subsequent generation. The framework connects video synthesis, dynamic scene reconstruction, and long-term world memory. Macro-from-Micro Planning and Distribution Matching Distillation address the practical cost of long-horizon autoregressive synthesis. The contribution is best read as a systems step toward stateful, interactive world modeling, with limits around reconstruction accuracy, physical validity, and evaluation under interventions.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>TeleWorld makes persistent scene state an explicit interface between video generation and reconstruction. Its generation–reconstruction–guidance loop is a useful world-model design pattern, while long-horizon reliability still depends on state accuracy, independent transition evaluation, and the limits of the reported computational setup.</p></section>
+      <section id="why-persistent-state-changes-the-video-generation-problem"><h2>Why persistent state changes the video-generation problem</h2><p>Short video generation can hide errors because the model only needs to preserve coherence for a limited number of frames. A longer sequence exposes a different requirement. The identity of a dynamic object, the geometry of the static scene, the order of events, and the effects of earlier motion must remain available to later predictions. If every new clip is generated from a compressed prompt and a short local context, the system has no explicit place to store what has already been established. A plausible frame can then be locally correct while contradicting the scene history.</p><p>TeleWorld makes that history part of the modeling loop. Generated observations are reconstructed into a dynamic 4D representation, and the accumulated representation is used to condition later synthesis. This creates a persistent state interface between observation and generation. It also changes how failures should be analyzed. A reconstruction error can alter the state used by future frames, while a generation error can be written back into the state. Long-horizon quality therefore depends on the stability of the loop, not only on the quality of an isolated sample.</p></section><section id="the-generation-reconstruction-guidance-loop"><h2>The generation–reconstruction–guidance loop</h2><p>The framework can be understood as three coupled operations. Generation produces a multimodal visual stream. Reconstruction converts that stream into a dynamic spatiotemporal representation containing static scene structure and changing objects. Guidance feeds the accumulated representation back into the next generation step. The loop provides a stateful interface for preserving spatial and temporal commitments instead of asking a diffusion model to remember every commitment implicitly.</p><p>This gives a concrete vocabulary for comparing world models. A one-shot video generator predicts an observation, while a stateful world model maintains a representation that can be queried or updated after new observations. TeleWorld moves toward the latter interface, but a persistent representation is not automatically a simulator or planner. Its usefulness depends on whether it captures variables that matter for future prediction and remains calibrated after repeated updates.</p></section><section id="dynamic-4d-reconstruction-as-model-memory"><h2>Dynamic 4D reconstruction as model memory</h2><p>A dynamic 4D representation has to combine two kinds of information that are often separated in video systems. Static scene structure provides a coordinate frame for future observations. Dynamic object modeling describes how entities change inside that frame. Keeping both in one representation makes it possible to condition later synthesis on accumulated scene state rather than only on a sequence of unstructured frames. This is especially relevant to long-horizon synthesis, where a small spatial inconsistency can become a large identity or layout error after many steps.</p><p>The representation should be interpreted as operational memory. It is valuable because it can guide future generation, not because a 4D label by itself guarantees physical understanding. A generated observation can be visually convincing and still encode incorrect depth, object motion, or contact relationships. Independent reconstruction checks, state consistency tests, and evaluations that compare predicted transitions with observed transitions are necessary before the representation can support planning or physical interaction.</p></section><section id="planning-across-temporal-scales"><h2>Planning across temporal scales</h2><p>Long autoregressive generation is vulnerable to error accumulation because each local prediction becomes part of the context for the next one. TeleWorld addresses this practical issue with Macro-from-Micro Planning, a hierarchical strategy that reduces the burden of making every decision at the frame level. The high-level plan can preserve segment-scale intent while the lower-level process fills in visual detail. This division is useful when a sequence needs both global continuity and local motion quality.</p><p>Hierarchical planning does not remove uncertainty. A macro plan can be internally coherent while being unsupported by the current reconstructed state, and a micro-level generator can still introduce geometry or identity errors. The important research question is how planning decisions interact with the 4D state. Future evaluations should report when a plan is revised, which state evidence triggered the revision, and whether the resulting trajectory remains consistent with both the intended event and the measured scene.</p></section><section id="distillation-and-practical-generation-cost"><h2>Distillation and practical generation cost</h2><p>A world model that requires an impractical amount of computation is difficult to use in interactive settings. TeleWorld combines its long-horizon formulation with Distribution Matching Distillation to reduce the cost of diffusion-based synthesis. The systems perspective matters because persistent reconstruction, guidance, and autoregressive generation can each add latency. The framework therefore treats efficiency as part of the path toward an interactive world model rather than as a separate engineering detail.</p><p>Claims about real-time or low-latency operation remain conditional on the reported hardware, scene complexity, sequence length, and implementation. Distillation can make generation faster while changing the distribution of errors, and a faster loop may update a flawed state more quickly. A careful comparison should measure both throughput and state quality. It should also report whether efficiency is maintained when the system must recover from an inconsistent reconstruction or revise a previous plan.</p></section><section id="what-teleworld-establishes-and-what-remains-open"><h2>What TeleWorld establishes and what remains open</h2><p>The strongest supported contribution is the integration of video generation, dynamic scene reconstruction, and persistent world memory in a closed-loop 4D framework. The paper evaluates static and dynamic world understanding, long-term consistency, and generation efficiency under its stated setup. These results support the claim that persistent state can be made an explicit conditioning interface for multimodal synthesis. They do not by themselves establish a general physical simulator, a reliable action model, or an agent that learns from verified interaction.</p><p>Several questions remain for physical world modeling. The system must distinguish generated observations from measurements of the external world, represent uncertainty over state and future transitions, and test whether actions cause the predicted consequences. It should also evaluate transfer across scenes, interventions, and embodiments. TeleWorld is therefore a useful bridge between video generation and world models, while the next step requires independent physical verification and closed-loop learning from outcomes.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Chen et al. present TeleWorld, a closed-loop 4D world-model framework in which generated video is reconstructed into a persistent spatiotemporal state that guides subsequent generation, with hierarchical planning and distillation supporting long-horizon real-time synthesis.</blockquote>
+        <p><strong>Scope:</strong> A closed-loop world model can inherit reconstruction errors and generation errors, so long-term behavior depends on how accurately state is reconstructed and reused. Claims of real-time operation are conditional on the paper&#x27;s reported compute and setup.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>TeleWorld unifies video generation, dynamic scene reconstruction, and long-term world memory in a closed-loop 4D framework.</td><td>TeleWorld paper, Abstract and Section 1 describing the generation-reconstruction-guidance paradigm.</td></tr><tr><td>The reconstructed dynamic 4D representation conditions subsequent generation to preserve spatial, temporal, and physical consistency.</td><td>TeleWorld paper, Method section on dynamic 4D reconstruction and guidance, Section 3.</td></tr><tr><td>Macro-from-Micro Planning and Distribution Matching Distillation target long-horizon synthesis and practical generation efficiency.</td><td>TeleWorld paper, Method and Experiments sections on MMPL and DMD, Sections 4-5.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/teleworld/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Yabo Chen, Yuanzhi Liang, Jiepeng Wang, Tingxi Chen, Junfei Cheng, Zixiao Gu, Yuyang Huang, Zicheng Jiang, Wei Li, Tian Li, Weichen Li, Zuoxin Li, Guangce Liu, Jialun Liu, Junqi Liu, Haoyuan Wang, Qizhen Weng, Xuan&#x27;er Wu, Xunzhi Xiang, Xiaoyan Yang, Xin Zhang, Shiwen Zhang, Junyu Zhou, Chengcheng Zhou, Haibin Huang, Chi Zhang, and Xuelong Li. “TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model.” arXiv (2025). arXiv:2601.00051.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/teleworld/citation.bib">BibTeX</a><a href="/publications/teleworld/citation.ris">RIS</a><a href="/publications/teleworld/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

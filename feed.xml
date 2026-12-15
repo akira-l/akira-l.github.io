@@ -4,26 +4,26 @@
   <id>https://akira-l.github.io/feed.xml</id>
   <link href="https://akira-l.github.io/feed.xml" rel="self"/>
   <link href="https://akira-l.github.io/publications/"/>
-  <updated>2026-12-14T00:00:00+08:00</updated>
+  <updated>2026-12-15T00:00:00+08:00</updated>
   <author><name>Yuanzhi Liang</name></author>
   <entry>
-    <title>Video Generation and World Models</title>
+    <title>Physical AI, World Models &amp; Video Generation</title>
     <id>https://akira-l.github.io/research/video-generation-world-models/</id>
     <link href="https://akira-l.github.io/research/video-generation-world-models/"/>
     <updated>2026-12-14T00:00:00+08:00</updated>
     <published>2026-12-14T00:00:00+08:00</published>
     <author><name>Yuanzhi Liang</name></author>
     <category term="Research Path"/>
-    <summary>How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.</summary>
+    <summary>How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.</summary>
   </entry>  <entry>
-    <title>Trustworthy Visual Generation Post-Training</title>
+    <title>Trustworthy Visual Post-Training &amp; Credit Assignment</title>
     <id>https://akira-l.github.io/research/trustworthy-visual-post-training/</id>
     <link href="https://akira-l.github.io/research/trustworthy-visual-post-training/"/>
     <updated>2026-12-14T00:00:00+08:00</updated>
     <published>2026-12-14T00:00:00+08:00</published>
     <author><name>Yuanzhi Liang</name></author>
     <category term="Research Path"/>
-    <summary>Studying how reward validity, uncertainty, visual preference optimization, reward modeling, and process-level credit assignment shape reliable video diffusion post-training.</summary>
+    <summary>How visual post-training can curate supervision, calibrate uncertain feedback, and assign credit across space and denoising time without over-optimizing an unreliable proxy.</summary>
   </entry>  <entry>
     <title>Semantic Motion and Embodied Interaction</title>
     <id>https://akira-l.github.io/research/semantic-motion-embodied-interaction/</id>
@@ -33,6 +33,60 @@
     <author><name>Yuanzhi Liang</name></author>
     <category term="Research Path"/>
     <summary>Studying how motion generation can satisfy semantic, relational, and physical constraints across human–human, human–object, and human–scene interaction.</summary>
+  </entry>  <entry>
+    <title>SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training</title>
+    <id>https://akira-l.github.io/research-notes/sure/</id>
+    <link href="https://akira-l.github.io/research-notes/sure/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training. Based on: Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training.</summary>
+  </entry>  <entry>
+    <title>Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies</title>
+    <id>https://akira-l.github.io/research-notes/counterfactual-velocity-steering/</id>
+    <link href="https://akira-l.github.io/research-notes/counterfactual-velocity-steering/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning. Based on: Counterfactual Velocity Steering for World Action Models.</summary>
+  </entry>  <entry>
+    <title>TelePhysica: Executable Reconstruction of Physically Interactive Scenes</title>
+    <id>https://akira-l.github.io/research-notes/telephysica/</id>
+    <link href="https://akira-l.github.io/research-notes/telephysica/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments. Based on: TelePhysica: Agentic Reconstruction of Physically Interactive Scenes.</summary>
+  </entry>  <entry>
+    <title>MotionCore: Latent Neural Simulation for Rigid-Body Video Generation</title>
+    <id>https://akira-l.github.io/research-notes/motioncore/</id>
+    <link href="https://akira-l.github.io/research-notes/motioncore/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How MotionCore predicts object-level physical state evolution with a latent neural operator and converts those predictions into spatially aligned controls for rigid-body video generation. Based on: MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics.</summary>
+  </entry>  <entry>
+    <title>Curating Generator-Relevant Evidence for Target-Anchored Visual Post-Training</title>
+    <id>https://akira-l.github.io/research-notes/genta/</id>
+    <link href="https://akira-l.github.io/research-notes/genta/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How GenTA selects generator-relevant real examples, constructs content-matched comparisons, and anchors reward optimization around positive targets for fine-grained visual instruction following. Based on: Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation.</summary>
+  </entry>  <entry>
+    <title>Recursive Self-Improvement from Self-Generated Visual Episodes</title>
+    <id>https://akira-l.github.io/research-notes/bise/</id>
+    <link href="https://akira-l.github.io/research-notes/bise/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding. Based on: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models.</summary>
   </entry>  <entry>
     <title>TeleBoost: Video Generation Post-Training as a Systems Problem</title>
     <id>https://akira-l.github.io/research-notes/teleboost/</id>
@@ -61,6 +115,15 @@
     <category term="Research Note"/>
     <summary>TaRoS examines how fixed reward components can become optimization targets rather than useful feedback, then reshapes video GRPO signals by component, group sparsity, and saturation. Based on: Rethinking Reward Signals in Video GRPO: When Scores Become Targets.</summary>
   </entry>  <entry>
+    <title>Reward-Aware Trajectory Shaping for Few-Step Visual Generation</title>
+    <id>https://akira-l.github.io/research-notes/rats/</id>
+    <link href="https://akira-l.github.io/research-notes/rats/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target. Based on: Reward-Aware Trajectory Shaping for Few-step Visual Generation.</summary>
+  </entry>  <entry>
     <title>OTCA: Assigning Final Rewards to the Generation Steps That Matter</title>
     <id>https://akira-l.github.io/research-notes/otca/</id>
     <link href="https://akira-l.github.io/research-notes/otca/"/>
@@ -69,6 +132,15 @@
     <author><name>Yuanzhi Liang</name></author>
     <category term="Research Note"/>
     <summary>OTCA reframes diffusion-model alignment as process credit assignment, decomposing an outcome reward over a denoising trajectory and allocating multiple objectives where they are most useful. Based on: Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation.</summary>
+  </entry>  <entry>
+    <title>LaxMotion: Learning 3D Motion with Relaxed Supervision</title>
+    <id>https://akira-l.github.io/research-notes/laxmotion/</id>
+    <link href="https://akira-l.github.io/research-notes/laxmotion/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics, and structural consistency to improve motion generalization. Based on: LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation.</summary>
   </entry>  <entry>
     <title>BPGO: Learning What to Trust under Reward Uncertainty</title>
     <id>https://akira-l.github.io/research-notes/bpgo/</id>
@@ -79,6 +151,15 @@
     <category term="Research Note"/>
     <summary>An intuitive and technical guide to Bayesian Prior-Guided Optimization, which treats reward confidence as part of visual policy optimization instead of trusting every group comparison equally. Based on: Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation.</summary>
   </entry>  <entry>
+    <title>TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis</title>
+    <id>https://akira-l.github.io/research-notes/teleworld/</id>
+    <link href="https://akira-l.github.io/research-notes/teleworld/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>A source-linked explanation of how TeleWorld closes a generation–reconstruction–guidance loop so video synthesis can maintain dynamic 4D state, long-term memory, and coherent future observations. Based on: TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model.</summary>
+  </entry>  <entry>
     <title>Uni-Inter: A Unified Model for Motion Interaction</title>
     <id>https://akira-l.github.io/research-notes/uni-inter/</id>
     <link href="https://akira-l.github.io/research-notes/uni-inter/"/>
@@ -87,6 +168,15 @@
     <author><name>Yuanzhi Liang</name></author>
     <category term="Research Note"/>
     <summary>Uni-Inter maps three previously separate 3D interaction settings into a shared volumetric language, then predicts probabilistic human motion while preserving each task’s entities and constraints. Based on: Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts.</summary>
+  </entry>  <entry>
+    <title>Interleaved Learning for Synchronized Multi-Person Motion</title>
+    <id>https://akira-l.github.io/research-notes/intersyn/</id>
+    <link href="https://akira-l.github.io/research-notes/intersyn/"/>
+    <updated>2026-12-15T00:00:00+08:00</updated>
+    <published>2026-12-15T00:00:00+08:00</published>
+    <author><name>Yuanzhi Liang</name></author>
+    <category term="Research Note"/>
+    <summary>How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned. Based on: InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild.</summary>
   </entry>  <entry>
     <title>MHEM: Learning from Hard Examples without Letting Them Dominate</title>
     <id>https://akira-l.github.io/research-notes/mhem/</id>
@@ -173,7 +263,7 @@
     <updated>2026-12-11T00:00:00+08:00</updated>
     <published>2026-11-13T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
-    <summary>TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.</summary>
+    <summary>TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.</summary>
   </entry>  <entry>
     <title>MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics</title>
     <id>https://akira-l.github.io/publications/motioncore/</id>
@@ -181,7 +271,7 @@
     <updated>2026-12-11T00:00:00+08:00</updated>
     <published>2026-11-06T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
-    <summary>MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.</summary>
+    <summary>MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.</summary>
   </entry>  <entry>
     <title>GenTA: Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</title>
     <id>https://akira-l.github.io/publications/genta/</id>
@@ -189,7 +279,7 @@
     <updated>2026-12-11T00:00:00+08:00</updated>
     <published>2026-11-05T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
-    <summary>GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.</summary>
+    <summary>GenTA curates generator-relevant reward data through generator-guided example selection and content-matched comparisons, then uses target-anchored bounded optimization for fine-grained image and video instruction following.</summary>
   </entry>  <entry>
     <title>BiSe: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</title>
     <id>https://akira-l.github.io/publications/bise/</id>
@@ -197,7 +287,7 @@
     <updated>2026-12-11T00:00:00+08:00</updated>
     <published>2026-09-08T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
-    <summary>BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.</summary>
+    <summary>BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.</summary>
   </entry>  <entry>
     <title>Embodied Brains Roadmap: From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence</title>
     <id>https://akira-l.github.io/publications/embodied-brains/</id>

@@ -4,13 +4,14 @@
 
 The existing three bilingual Research Paths remain published. The homepage and
 Research hub now contain two selected-paper areas and aligned English and
-Chinese profile text. The selected groups are Physical AI, World Models &
-Embodied Interaction, and Video Diffusion Post-Training & Unified Multimodal Models.
+Chinese profile text. The selected groups are Physical AI & Physical World Models,
+and Video Models: Post-Training, Credit Assignment & RSI.
 The homepage cards connect canonical paper overviews, primary sources, available
-Research Notes, and related Paths. The video/world-model path now also relates
-MotionCore, TelePhysica, and Counterfactual Velocity Steering. The visual
-post-training path relates SURE, GenTA, and BiSe. The six new Notes remain
-independently review-only.
+Research Notes, paper-specific research focus labels, and related Paths. The
+physical/world-model path distinguishes TelePhysica and MotionCore from
+TeleWorld and the semantic-motion work. The trustworthy post-training path
+distinguishes ViPO credit assignment, GenTA data curation, and BiSe recursive
+self-improvement. The seven new Notes remain independently review-only.
 
 Automated checks establish data integrity, linkage, and public isolation. They
 do not approve the research narrative. Review pages from
@@ -87,14 +88,14 @@ do not approve the research narrative. Review pages from
 | Page pair | Status | Continuity | Contribution voice | Boundaries | Bilingual equivalence | Responsive | Publish approval |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Homepage + Research hub / 首页与研究总览 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
-| Video Generation and World Models / 视频生成与世界模型 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
-| Trustworthy Visual Generation Post-Training / 可信视觉生成后训练 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
+| Physical AI, World Models & Video Generation / 物理智能、世界模型与视频生成 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
+| Trustworthy Visual Post-Training & Credit Assignment / 可信视觉后训练与信用分配 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
 | Semantic Motion and Embodied Interaction / 语义动作与具身交互 | `published` | [x] | [x] | [x] | [x] | [x] | [x] |
 
 The homepage and hub revision requested by the author is now promoted in
 `data/research-paths.json` with `status: published` and
 `published_on: 2026-12-14`. The review source was removed after promotion. The
-six new Research Notes remain in `.review/research-notes.json` until their
+seven new Research Notes remain in `.review/research-notes.json` until their
 individual scientific and editorial checks are complete. Run the public build
 and full tests after any future change, then verify that only approved URLs
 enter the sitemap, feeds, machine-readable files, and IndexNow dry-run payload.

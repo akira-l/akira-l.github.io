@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>可信视觉生成后训练 | Yuanzhi Liang</title>
-  <meta name="description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
+  <title>可信视觉后训练与信用分配 | Yuanzhi Liang</title>
+  <meta name="description" content="研究视觉后训练如何筛选监督、校准不确定反馈，并在空间与去噪时间上分配信用，避免过度优化不可靠代理目标。">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
   <link rel="alternate" hreflang="zh-CN" href="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
@@ -13,13 +13,13 @@
   <link rel="alternate" type="application/json" title="Research path data" href="/research/paths.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="可信视觉生成后训练 | Yuanzhi Liang">
-  <meta property="og:description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
+  <meta property="og:title" content="可信视觉后训练与信用分配 | Yuanzhi Liang">
+  <meta property="og:description" content="研究视觉后训练如何筛选监督、校准不确定反馈，并在空间与去噪时间上分配信用，避免过度优化不可靠代理目标。">
   <meta property="og:url" content="https://akira-l.github.io/zh/research/trustworthy-visual-post-training/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="可信视觉生成后训练 | Yuanzhi Liang">
-  <meta name="twitter:description" content="研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。">
+  <meta name="twitter:title" content="可信视觉后训练与信用分配 | Yuanzhi Liang">
+  <meta name="twitter:description" content="研究视觉后训练如何筛选监督、校准不确定反馈，并在空间与去噪时间上分配信用，避免过度优化不可靠代理目标。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -30,8 +30,8 @@
       "@type": "CollectionPage",
       "@id": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#collection",
       "url": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/",
-      "name": "可信视觉生成后训练",
-      "description": "研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。",
+      "name": "可信视觉后训练与信用分配",
+      "description": "研究视觉后训练如何筛选监督、校准不确定反馈，并在空间与去噪时间上分配信用，避免过度优化不可靠代理目标。",
       "dateModified": "2026-12-14",
       "inLanguage": "zh-CN",
       "isPartOf": {
@@ -39,7 +39,7 @@
       },
       "about": {
         "@type": "Thing",
-        "name": "可信视觉生成后训练"
+        "name": "可信视觉后训练与信用分配"
       },
       "mainEntity": {
         "@id": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#papers"
@@ -49,7 +49,7 @@
       "@type": "ItemList",
       "@id": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#papers",
       "url": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/#papers",
-      "numberOfItems": 13,
+      "numberOfItems": 12,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -109,24 +109,18 @@
         {
           "@type": "ListItem",
           "position": 10,
-          "url": "https://akira-l.github.io/zh/publications/teleboost/",
-          "name": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation"
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
           "url": "https://akira-l.github.io/zh/publications/sure/",
           "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 11,
           "url": "https://akira-l.github.io/zh/publications/genta/",
           "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 12,
           "url": "https://akira-l.github.io/zh/publications/bise/",
           "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models"
         }
@@ -151,7 +145,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "可信视觉生成后训练",
+          "name": "可信视觉后训练与信用分配",
           "item": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
         }
       ]
@@ -462,78 +456,6 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://akira-l.github.io/zh/publications/teleboost/#scholarly-article",
-      "url": "https://akira-l.github.io/zh/publications/teleboost/",
-      "name": "TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation",
-      "author": [
-        {
-          "@type": "Person",
-          "name": "Yuanzhi Liang",
-          "@id": "https://akira-l.github.io/#person",
-          "url": "https://akira-l.github.io/",
-          "sameAs": "https://orcid.org/0009-0008-2746-5947"
-        },
-        {
-          "@type": "Person",
-          "name": "Xuan'er Wu"
-        },
-        {
-          "@type": "Person",
-          "name": "Yirui Liu"
-        },
-        {
-          "@type": "Person",
-          "name": "Yijie Fang"
-        },
-        {
-          "@type": "Person",
-          "name": "Yizhen Fan"
-        },
-        {
-          "@type": "Person",
-          "name": "Ke Hao"
-        },
-        {
-          "@type": "Person",
-          "name": "Rui Li"
-        },
-        {
-          "@type": "Person",
-          "name": "Ruiying Liu"
-        },
-        {
-          "@type": "Person",
-          "name": "Ziqi Ni"
-        },
-        {
-          "@type": "Person",
-          "name": "Peng Yu"
-        },
-        {
-          "@type": "Person",
-          "name": "Yanbo Wang"
-        },
-        {
-          "@type": "Person",
-          "name": "Haibin Huang"
-        },
-        {
-          "@type": "Person",
-          "name": "Qizhen Weng"
-        },
-        {
-          "@type": "Person",
-          "name": "Chi Zhang"
-        },
-        {
-          "@type": "Person",
-          "name": "Xuelong Li"
-        }
-      ],
-      "datePublished": "2026-02-07"
-    },
-    {
-      "@type": "ScholarlyArticle",
       "@id": "https://akira-l.github.io/zh/publications/sure/#scholarly-article",
       "url": "https://akira-l.github.io/zh/publications/sure/",
       "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
@@ -664,15 +586,15 @@
     <nav class="path-return-bar" aria-label="研究路径导航"><a href="/zh/research/#research-paths"><span class="path-return-arrow" aria-hidden="true">←</span><span><strong>全部研究路径</strong><small>重新选择研究路径</small></span></a></nav>
     <header class="research-hero path-hero">
       <p class="eyebrow">研究路径</p>
-      <h1>可信视觉生成后训练</h1>
-      <p class="research-dek">研究奖励有效性、不确定性、视觉偏好优化、奖励建模和过程级信用分配怎样决定视频扩散后训练的可靠性。</p>
+      <h1>可信视觉后训练与信用分配</h1>
+      <p class="research-dek">研究视觉后训练如何筛选监督、校准不确定反馈，并在空间与去噪时间上分配信用，避免过度优化不可靠代理目标。</p>
       <p class="language-switch"><a href="https://akira-l.github.io/research/trustworthy-visual-post-training/" hreflang="en">English</a></p>
     </header>
-    <section class="path-question-block"><p class="eyebrow">核心问题</p><h2>当奖励不完整、不确定，或粒度过粗而无法指出生成过程中的哪些部分需要改变时，应该怎样更新视觉生成模型？</h2><p>视觉后训练能够直接优化预训练损失没有完整表达的画面质量、语义对齐、运动和偏好目标。它是否可靠取决于三个问题：奖励是否测量了预期属性，奖励不确定性怎样影响更新，以及信用怎样分配到样本、区域、时间步和不同目标。</p></section>
-    <section class="research-intro"><p>预训练在固定数据集上优化似然、重建或相关替代目标。视觉后训练则采样生成结果或去噪轨迹，使用奖励模型或偏好信号进行评价，再让生成器朝更高分的方向更新。它改变了优化目标，但不会自动产生一个能够从外部环境持续学习的智能体。</p><p>核心困难在于奖励模型只是有误差的测量工具。一个标量分数可能混合多个目标，在陌生提示上可能不可靠，也不能直接说明结果由哪个区域或哪个去噪步骤造成。近期工作分别研究这些失效来源：奖励粒度、不确定性感知加权、多目标动态调整、时间信用分配、高效生成，以及完整训练管线中的系统集成。</p></section>
+    <section class="path-question-block"><p class="eyebrow">核心问题</p><h2>当奖励反馈存在不确定性、空间粒度过粗、时间上延迟或与生成器不匹配时，视觉后训练怎样分配信用并选择监督？</h2><p>这条路径区分四类后训练问题。GenTA 研究生成器引导的数据筛选、内容匹配比较与目标锚定有界优化；ViPO 研究视觉偏好优化中的空间和时间信用分配；BPGO 与 SURE 让反馈可靠性显式化；TaRoS、OTCA 与 RATS 组织多目标或过程级更新。BiSe 是独立的递归自我改进分支，利用自生成视觉 episode 同时细化生成与理解。</p></section>
+    <section class="research-intro"><p>视觉后训练改变了预训练之后监督的来源。系统不再只在固定语料上优化，而是采样图像、视频或去噪轨迹，再根据偏好、奖励或模型生成证据更新生成器。核心问题是监督是否与生成器相关、是否足够可靠，以及更新是否分配到了导致结果的过程部分。</p><p>这条路径中的论文研究不同失效模式，而不是提出一套通用奖励配方。GenTA 从数据筛选和目标构造开始，ViPO 把偏好信用分配到视觉区域和时间，BPGO 与 SURE 处理不确定性，TaRoS 与 OTCA 调整多目标和去噪时间责任，RATS 研究高效轨迹指导，BiSe 则检验自生成 episode 能否支持生成与理解的递归改进。</p></section>
     <div class="path-timeline"><section class="path-stage" id="stage-1">
   <div class="stage-marker" aria-hidden="true">01</div>
-  <div class="stage-content"><h2>区分训练信号与目标能力</h2><p>VrR-VG、ELP、MHEM 和 IcoCap 面向不同训练设置，但建立了同一条诊断原则：基准准确率可能依赖数据捷径，分类器置信度可能不同于特征可分性，困难样本损失可能促进记忆，数据增强后标签也可能与输入不一致。任何信号都需要结合其产生方式解释。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>诊断训练信号使用了哪些信息</h2><p>VrR-VG、ELP、MHEM 和 IcoCap 建立了后训练与表示学习的诊断原则。基准准确率可能依赖数据捷径，分类器置信度可能不同于特征可分性，困难样本损失可能促进记忆，视觉输入改变后原有目标也可能不再一致。因此，解释后训练信号时需要同时检查产生信号的信息来源。</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">基础工作</span><span>2019</span></div>
   <h3><a href="/zh/publications/vrr-vg/">VrR-VG: Refocusing Visually-Relevant Relationships</a></h3>
   <p>VrR-VG 用不读取图像的关系预测器暴露数据捷径，强调性能必须结合模型实际使用的信息进行判断。</p>
@@ -695,33 +617,28 @@
 </article></div></div>
 </section><section class="path-stage" id="stage-2">
   <div class="stage-marker" aria-hidden="true">02</div>
-  <div class="stage-content"><h2>定义优化目标及其有效范围</h2><p>视觉生成需要评价文本对齐、感知质量、运动一致性和人类偏好等属性，而似然或重建损失只能覆盖其中一部分。后训练为这些属性引入奖励，但每个奖励的有效范围都受到训练数据、模型假设和校准方式限制。因此，奖励设计与奖励评价始终是优化问题的一部分。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>筛选匹配生成器的数据并约束目标</h2><p>GenTA 处理视觉后训练的数据侧问题。生成器引导的筛选选择与生成器相关的真实样本，内容匹配比较降低无关视觉变化决定奖励标签的可能性，Target-Anchored Reward Optimization 再利用正例构造平滑的有界目标。它贡献的是数据筛选与目标设计策略，而不是在没有数据控制的情况下宣称奖励最大化天然安全。</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/genta/">Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</a></h3>
-  <p>GenTA 让奖励建模贴近生成器分布，并围绕正例目标设置有界优化，降低视觉代理在有效范围之外被过度优化的风险。</p>
-  <div class="links"><a class="primary" href="/zh/publications/genta/">论文记录</a></div>
+  <p>GenTA 研究生成器引导的数据筛选、内容匹配比较与目标锚定有界优化，用于细粒度视觉指令遵循。</p>
+  <div class="links"><a class="primary" href="/zh/publications/genta/">论文记录</a><a href="/research-notes/genta/">英文 Research Note</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-3">
   <div class="stage-marker" aria-hidden="true">03</div>
-  <div class="stage-content"><h2>表示空间信用与奖励不确定性</h2><p>ViPO 与 BPGO 处理样本级 GRPO 奖励的两个不同局限。ViPO 利用感知特征将相对优势分配到空间或时空区域；BPGO 使用语义先验，根据奖励置信度重新加权比较。ViPO 改变更新作用的位置，BPGO 改变不确定比较对更新的贡献。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>为视觉偏好反馈分配空间与时间信用</h2><p>ViPO 研究视觉后训练中的信用分配问题。样本级偏好奖励不能说明哪个区域或时间片段造成质量差异，因此它的感知结构化模块把标量反馈转换为空间与时空 advantage map，使 GRPO 更新更集中于感知上重要的证据。它提高了更新粒度，同时保留偏好优化的整体设定。</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/vipo/">Seeing What Matters: Visual Preference Policy Optimization for Visual Generation</a></h3>
-  <p>ViPO 使用感知特征把样本级 GRPO 优势转化为空间或时空优势，改变优化更新作用的位置。</p>
+  <p>ViPO 通过空间与时间信用分配研究可信视觉后训练，把标量偏好反馈转化为感知结构化更新。</p>
   <div class="links"><a class="primary" href="/zh/publications/vipo/">论文记录</a><a href="/research-notes/vipo/">英文 Research Note</a></div>
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/bpgo/">Learning What to Trust: Bayesian Prior-Guided Optimization for Visual Generation</a></h3>
   <p>BPGO 使用语义先验调整组间与组内奖励比较的权重，降低不确定比较对参数更新的影响。</p>
   <div class="links"><a class="primary" href="/zh/publications/bpgo/">论文记录</a><a href="/research-notes/bpgo/">英文 Research Note</a></div>
-</article><article class="path-paper-card">
-  <div class="path-paper-head"><span class="path-role">核心工作</span><span>2027</span></div>
-  <h3><a href="/zh/publications/sure/">Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training</a></h3>
-  <p>SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。</p>
-  <div class="links"><a class="primary" href="/zh/publications/sure/">论文记录</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-4">
   <div class="stage-marker" aria-hidden="true">04</div>
-  <div class="stage-content"><h2>动态调整多类奖励并分配时间信用</h2><p>TaRoS 在奖励分量冲突、组内区分较弱或训练中出现饱和时，调整多个奖励分量的影响。OTCA 则将最终奖励分解到不同去噪时间步，并沿轨迹分配多个目标。前者处理复合奖励怎样随优化过程变化，后者处理结果级奖励怎样分配给中间决策。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>校准可靠性并沿去噪过程分配责任</h2><p>BPGO 与 SURE 把不确定性纳入反馈接口，降低不可靠比较或潜空间奖励对更新的影响。TaRoS 在多个奖励目标冲突或饱和时调整其影响，OTCA 则沿去噪时间和目标分配最终责任。这些方法分别处理信号是否值得相信、哪个目标应当起作用，以及中间决策何时获得信用。</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/taros/">Rethinking Reward Signals in Video GRPO: When Scores Become Targets</a></h3>
   <p>TaRoS 在比较变得稀疏、目标发生冲突或奖励分量随训练饱和时，动态改变各分量的影响。</p>
@@ -729,30 +646,30 @@
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/otca/">Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation</a></h3>
-  <p>OTCA 沿去噪时间分解最终奖励责任，并把多个目标分配到它们最有信息量的生成阶段。</p>
+  <p>OTCA 沿去噪时间和多个目标分配结果级奖励责任，使视觉后训练中的过程信用显式化。</p>
   <div class="links"><a class="primary" href="/zh/publications/otca/">论文记录</a><a href="/research-notes/otca/">英文 Research Note</a></div>
+</article><article class="path-paper-card">
+  <div class="path-paper-head"><span class="path-role">核心工作</span><span>2027</span></div>
+  <h3><a href="/zh/publications/sure/">Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training</a></h3>
+  <p>SURE 通过估计潜空间不确定性并据此加权密集去噪反馈，使视觉后训练中的奖励可靠性成为显式变量。</p>
+  <div class="links"><a class="primary" href="/zh/publications/sure/">论文记录</a><a href="/research-notes/sure/">英文 Research Note</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-5">
   <div class="stage-marker" aria-hidden="true">05</div>
-  <div class="stage-content"><h2>将奖励训练扩展到高效模型和完整管线</h2><p>RATS 根据相对奖励质量决定少步学生何时遵循多步教师，将偏好优化与轨迹蒸馏连接起来。TeleBoost 处理的是另一层问题：把监督策略塑形、奖励驱动强化学习和偏好细化组织为分阶段视频后训练管线，再由诊断与训练基础设施支持稳定训练。</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>把后训练扩展到高效更新和递归改进</h2><p>RATS 根据相对奖励质量指导少步轨迹蒸馏，把偏好反馈与高效生成连接起来。BiSe 走的是另一条路线：生成自生成视觉 episode，在生成和理解之间传递反馈，并通过语义回放与冻结初始预测约束漂移。BiSe 是这条路径中的递归自我改进分支，其他方法则主要处理经过筛选或外部评价的后训练信号。</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">衔接工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/rats/">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a></h3>
   <p>RATS 根据教师与学生的相对奖励质量调整轨迹指导，把偏好对齐与高效少步生成连接起来。</p>
-  <div class="links"><a class="primary" href="/zh/publications/rats/">论文记录</a></div>
-</article><article class="path-paper-card">
-  <div class="path-paper-head"><span class="path-role">核心工作</span><span>2026</span></div>
-  <h3><a href="/zh/publications/teleboost/">TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation</a></h3>
-  <p>TeleBoost 将监督塑形、奖励驱动强化学习、偏好细化、诊断和系统约束放入统一的分阶段后训练管线。</p>
-  <div class="links"><a class="primary" href="/zh/publications/teleboost/">论文记录</a><a href="/research-notes/teleboost/">英文 Research Note</a></div>
+  <div class="links"><a class="primary" href="/zh/publications/rats/">论文记录</a><a href="/research-notes/rats/">英文 Research Note</a></div>
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">衔接工作</span><span>2026</span></div>
   <h3><a href="/zh/publications/bise/">Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</a></h3>
-  <p>BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。</p>
-  <div class="links"><a class="primary" href="/zh/publications/bise/">论文记录</a></div>
+  <p>BiSe 是递归自我改进分支，利用自生成视觉 episode、双向自我细化与语义回放同时改进生成和理解。</p>
+  <div class="links"><a class="primary" href="/zh/publications/bise/">论文记录</a><a href="/research-notes/bise/">英文 Research Note</a></div>
 </article></div></div>
 </section></div>
-    <section class="path-boundary"><h2>这里所说的可信意味着什么</h2><p>这里的可信不意味着奖励模型对所有提示都正确，也不意味着归因到某个区域或时间步的信用就是真实的因果贡献。这些方法规定的是在特定图像和视频训练设置中怎样加权或分配现有奖励。结论仍取决于奖励模型覆盖范围、提示分布、生成器架构，以及评价是否使用独立于训练奖励的证据。</p></section>
-    <section class="path-open"><h2>开放问题</h2><p>开放问题包括：怎样在分布变化下校准奖励不确定性，怎样在汇总指标上升时仍能发现奖励投机，以及怎样跨不同生成器架构比较过程级信用。面向部署，还需要研究经过验证的结果应如何更新奖励模型、生成器和评价协议，同时避免三者共同强化同一种偏差。</p></section>
+    <section class="path-boundary"><h2>适用范围与局限</h2><p>数据筛选、信用分配、不确定性校准和递归自我改进是相关但不同的后训练问题。GenTA 筛选与生成器相关的样本并约束目标，ViPO 在空间和时间上重新分配偏好信用，BiSe 使用自生成 episode 进行双向自我细化。这些内容都不能证明每个奖励都正确，也不能证明模型已经实现开放式自主改进。</p><p>结论仍取决于生成器、提示分布、奖励或偏好模型、样本选择和评测协议。可信后训练需要独立测试奖励投机、校准效果、时间一致性，以及超出构造更新所用数据后的迁移能力。</p></section>
+    <section class="path-open"><h2>开放问题</h2><p>开放问题包括怎样为生成器选择紧凑但有代表性的比较集合，怎样判断归因图是否反映真实因果责任，以及怎样在提示或生成器分布变化后校准不确定性。有效评测还应同时报告总体质量和触发不可靠更新的失败案例。</p><p>对于递归自我改进，关键问题是怎样防止自生成 episode 只是重复初始模型的偏差。独立数据、冻结参考模型、外部评价和经过验证的结果，可能是区分真实能力增长与自洽分数提升所必需的条件。</p></section>
     <section class="citation-ready"><h2>阅读并引用论文</h2><p>本页用于连接多项合作研究，不替代单篇论文。请通过各论文规范记录核对证据、原始来源并下载引用。</p></section>
     <nav class="path-return-panel" aria-label="选择其他研究路径"><div><p class="eyebrow">研究地图</p><h2>继续浏览其他研究路径</h2><p>返回总览，对照三条研究路径，或选择另一条研究主线。</p></div><a href="/zh/research/#research-paths">选择其他研究路径 <span aria-hidden="true">→</span></a></nav>
   </main>

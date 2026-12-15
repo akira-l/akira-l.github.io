@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Video Generation and World Models | Yuanzhi Liang</title>
-  <meta name="description" content="How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.">
+  <title>Physical AI, World Models &amp; Video Generation | Yuanzhi Liang</title>
+  <meta name="description" content="How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/research/video-generation-world-models/">
   <link rel="alternate" hreflang="en" href="https://akira-l.github.io/research/video-generation-world-models/">
@@ -13,13 +13,13 @@
   <link rel="alternate" type="application/json" title="Research path data" href="/research/paths.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Video Generation and World Models | Yuanzhi Liang">
-  <meta property="og:description" content="How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.">
+  <meta property="og:title" content="Physical AI, World Models &amp; Video Generation | Yuanzhi Liang">
+  <meta property="og:description" content="How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.">
   <meta property="og:url" content="https://akira-l.github.io/research/video-generation-world-models/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Video Generation and World Models | Yuanzhi Liang">
-  <meta name="twitter:description" content="How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.">
+  <meta name="twitter:title" content="Physical AI, World Models &amp; Video Generation | Yuanzhi Liang">
+  <meta name="twitter:description" content="How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -30,8 +30,8 @@
       "@type": "CollectionPage",
       "@id": "https://akira-l.github.io/research/video-generation-world-models/#collection",
       "url": "https://akira-l.github.io/research/video-generation-world-models/",
-      "name": "Video Generation and World Models",
-      "description": "How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.",
+      "name": "Physical AI, World Models & Video Generation",
+      "description": "How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.",
       "dateModified": "2026-12-14",
       "inLanguage": "en",
       "isPartOf": {
@@ -39,7 +39,7 @@
       },
       "about": {
         "@type": "Thing",
-        "name": "Video Generation and World Models"
+        "name": "Physical AI, World Models & Video Generation"
       },
       "mainEntity": {
         "@id": "https://akira-l.github.io/research/video-generation-world-models/#papers"
@@ -145,7 +145,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Video Generation and World Models",
+          "name": "Physical AI, World Models & Video Generation",
           "item": "https://akira-l.github.io/research/video-generation-world-models/"
         }
       ]
@@ -690,16 +690,16 @@
 </nav>
   <main id="main" class="research-container path-detail">
     <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
-    <nav class="note-breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">Video and world models</span></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">World models &amp; video generation</span></nav>
     <nav class="path-return-bar" aria-label="Research Path navigation"><a href="/research/#research-paths"><span class="path-return-arrow" aria-hidden="true">←</span><span><strong>All Research Paths</strong><small>Choose another path</small></span></a></nav>
     <header class="research-hero path-hero">
       <p class="eyebrow">Research path</p>
-      <h1>Video Generation and World Models</h1>
-      <p class="research-dek">How video generation becomes a world model for physical AI through neural simulators, rigid-body dynamics, persistent state, and world action models.</p>
+      <h1>Physical AI, World Models &amp; Video Generation</h1>
+      <p class="research-dek">How physical AI, executable scene models, persistent world models, and video generation connect perception, dynamics, and controllable future prediction.</p>
       <p class="language-switch"><a href="https://akira-l.github.io/zh/research/video-generation-world-models/" hreflang="zh-CN">中文</a></p>
     </header>
-    <section class="path-question-block"><p class="eyebrow">Core question</p><h2>What separates a video generator that produces plausible clips from a world model that maintains state and predicts future observations consistently?</h2><p>Video generation provides a concrete test of temporal modeling, but visual realism alone does not establish a world model. A model intended for prediction or planning must also maintain state across time, represent how actions affect state transitions, and express uncertainty when future observations are not determined.</p></section>
-    <section class="research-intro"><p>Compared with image generation, video generation must model dependencies across time. Entity identity, spatial layout, motion, and event order must remain consistent across frames. Longer sequences expose errors that a short clip can hide, including appearance drift, geometric inconsistency, and motion that is not supported by the preceding state.</p><p>Large-scale training improves coverage, but data scale alone does not define a world model. World modeling introduces additional requirements: a state representation that persists across observations, predictions conditioned on possible actions, and evaluation against observed transitions. The papers on this path address several prerequisites for that goal—consistent supervision, controllable generation, long temporal context, persistent reconstruction, and post-training—without claiming that any single paper solves the complete problem.</p></section>
+    <section class="path-question-block"><p class="eyebrow">Core question</p><h2>How can a visual model represent physical state and persistent scene context well enough to predict controllable futures?</h2><p>Physical AI requires more than plausible frames. TelePhysica verifies executable physical scenes, MotionCore learns latent rigid-body dynamics, and TeleWorld maintains persistent 4D scene state. Uni-Inter studies interaction-aware 3D motion, while TeleBoost stages video-model post-training for controllable generation. These are related requirements, not one architecture.</p></section>
+    <section class="research-intro"><p>Physical AI and world models share a concern with state, dynamics, and future consequences, but they operate at different levels. A physical-AI system must make scene structure executable and test interventions. A world model must preserve enough state across observations to predict what happens next. Video generation provides a visual prediction interface, while persistent reconstruction and neural simulation make state and dynamics explicit.</p><p>The papers on this path therefore form a structured set of connections. TelePhysica and MotionCore address physical scene verification and latent dynamics. TeleWorld addresses persistent 4D reconstruction and long-horizon multimodal synthesis. VAST and FreeLong provide controllability and temporal range for video generation, and TeleBoost studies the post-training stack needed to make a video model more controllable and robust. The path does not claim that every video generator is a world model or that every world model is a physical agent.</p></section>
     <div class="path-timeline"><section class="path-stage" id="stage-1">
   <div class="stage-marker" aria-hidden="true">01</div>
   <div class="stage-content"><h2>Align visual augmentation with language supervision</h2><p>IcoCap changes the content density of video-captioning samples by compounding image semantics with video content. Visual-Semantic Guided Captioning then adapts caption learning to the compounded input. The result is a specific supervision principle: when augmentation changes the semantic content of an input, the target must be adjusted accordingly.</p><div class="path-paper-grid"><article class="path-paper-card">
@@ -723,8 +723,8 @@
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Core work</span><span>2026</span></div>
   <h3><a href="/publications/motioncore/">MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics</a></h3>
-  <p>MotionCore separates latent physical state evolution from appearance synthesis, giving video generation a neural simulator for rigid-body dynamics and trajectory control.</p>
-  <div class="links"><a class="primary" href="/publications/motioncore/">Paper record</a></div>
+  <p>MotionCore is a physical-AI neural-simulation approach that predicts latent rigid-body state evolution and converts trajectories into spatially aligned controls for video generation.</p>
+  <div class="links"><a class="primary" href="/publications/motioncore/">Paper record</a><a href="/research-notes/motioncore/">Research Note</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-3">
   <div class="stage-marker" aria-hidden="true">03</div>
@@ -732,14 +732,14 @@
   <div class="path-paper-head"><span class="path-role">Core work</span><span>2025</span></div>
   <h3><a href="/publications/teleworld/">TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model</a></h3>
   <p>TeleWorld closes a loop between video generation, dynamic reconstruction, and persistent 4D memory so later synthesis can depend on an accumulated world state.</p>
-  <div class="links"><a class="primary" href="/publications/teleworld/">Paper record</a></div>
+  <div class="links"><a class="primary" href="/publications/teleworld/">Paper record</a><a href="/research-notes/teleworld/">Research Note</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-4">
   <div class="stage-marker" aria-hidden="true">04</div>
-  <div class="stage-content"><h2>Optimize generation with multiple feedback signals</h2><p>Video post-training often combines feedback on visual quality, text alignment, motion, and temporal consistency. TeleBoost separates supervised, reinforcement-learning, and preference-refinement stages; TaRoS adapts the influence of reward components during training; OTCA assigns outcome credit across denoising steps and objectives; and RATS conditions teacher guidance on relative reward quality. These methods improve visual generators under defined rewards, but do not by themselves provide action-conditioned world modeling.</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>Post-train video models for controllability and robustness</h2><p>TeleBoost studies video-model post-training as a staged system of supervised policy shaping, reward-driven reinforcement learning, and preference refinement. Its focus is stability, controllability, temporal coherence, and prompt adherence under expensive rollouts and heterogeneous feedback. This is a video-model training contribution that can support broader world-model systems, but it is not itself a generator-aligned data-curation method.</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Core work</span><span>2026</span></div>
   <h3><a href="/publications/teleboost/">TeleBoost: A Systematic Alignment Framework for High-Fidelity, Controllable, and Robust Video Generation</a></h3>
-  <p>TeleBoost organizes supervised policy shaping, reward-driven reinforcement learning, and preference refinement as distinct training stages, supported by diagnostics and training infrastructure.</p>
+  <p>TeleBoost studies video-model post-training as a staged stability and controllability stack, making it relevant to the training interface of world-model systems rather than to generator-aligned data curation.</p>
   <div class="links"><a class="primary" href="/publications/teleboost/">Paper record</a><a href="/research-notes/teleboost/">Research Note</a></div>
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Bridge</span><span>2026</span></div>
@@ -755,11 +755,11 @@
   <div class="path-paper-head"><span class="path-role">Bridge</span><span>2026</span></div>
   <h3><a href="/publications/rats/">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a></h3>
   <p>RATS combines few-step trajectory distillation with preference feedback, relaxing teacher guidance when the student matches or exceeds the teacher under the selected reward.</p>
-  <div class="links"><a class="primary" href="/publications/rats/">Paper record</a></div>
+  <div class="links"><a class="primary" href="/publications/rats/">Paper record</a><a href="/research-notes/rats/">Research Note</a></div>
 </article></div></div>
 </section><section class="path-stage" id="stage-5">
   <div class="stage-marker" aria-hidden="true">05</div>
-  <div class="stage-content"><h2>Connect predictive models to an embodied system</h2><p>The Embodied Brains roadmap considers the system requirements beyond prediction. A predictive model needs interfaces to tools and controllers, execution in the physical environment, verification of the resulting state transition, and a procedure for reusing verified interaction data. This is a forward-looking systems connection rather than an empirical result of the video-generation papers.</p><div class="path-paper-grid"><article class="path-paper-card">
+  <div class="stage-content"><h2>Connect predictive models to physical verification</h2><p>TelePhysica, MotionCore, Counterfactual Velocity Steering, and the Embodied Brains roadmap ask what is required after prediction. A system needs executable scene state, candidate trajectories, interfaces to tools or controllers, verification of the resulting transition, and a procedure for reusing reliable experience. These requirements define a physical-AI systems horizon rather than a claim that the video-generation papers already provide a complete embodied agent.</p><div class="path-paper-grid"><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Research horizon</span><span>2026</span></div>
   <h3><a href="/publications/embodied-brains/">From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence</a></h3>
   <p>The Embodied Brains roadmap places predictive world and action models inside a larger stack of shared contracts, physical harnesses, verification, and closed-loop learning.</p>
@@ -767,17 +767,17 @@
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Core work</span><span>2026</span></div>
   <h3><a href="/publications/telephysica/">TelePhysica: Agentic Reconstruction of Physically Interactive Scenes</a></h3>
-  <p>TelePhysica reconstructs and verifies executable physical scenes, then uses simulated trajectories to condition video diffusion under interventions and counterfactual forces.</p>
-  <div class="links"><a class="primary" href="/publications/telephysica/">Paper record</a></div>
+  <p>TelePhysica is an agentic physical-AI system that reconstructs and verifies executable scenes, then uses simulated trajectories to guide video synthesis under interaction.</p>
+  <div class="links"><a class="primary" href="/publications/telephysica/">Paper record</a><a href="/research-notes/telephysica/">Research Note</a></div>
 </article><article class="path-paper-card">
   <div class="path-paper-head"><span class="path-role">Bridge</span><span>2026</span></div>
   <h3><a href="/publications/counterfactual-velocity-steering/">Counterfactual Velocity Steering for World Action Models</a></h3>
   <p>Counterfactual Velocity Steering studies how a world action model should correct flow-based actions without removing shared transport that remains useful for execution.</p>
-  <div class="links"><a class="primary" href="/publications/counterfactual-velocity-steering/">Paper record</a></div>
+  <div class="links"><a class="primary" href="/publications/counterfactual-velocity-steering/">Paper record</a><a href="/research-notes/counterfactual-velocity-steering/">Research Note</a></div>
 </article></div></div>
 </section></div>
-    <section class="path-boundary"><h2>What this path does—and does not—claim</h2><p>Controllable or temporally consistent video generation is not sufficient evidence of a world model suitable for planning. Such a model must also predict action-conditioned state transitions, represent uncertainty, and remain accurate under changes in state and environment. TeleWorld adds persistent reconstruction, but a persistent representation is still not an embodied agent. The path identifies technical connections among the papers without assigning them a shared architecture or evaluation protocol.</p></section>
-    <section class="path-open"><h2>Open questions</h2><p>Open questions include how to represent state and action in a common predictive model, how to calibrate uncertainty over long horizons, and how to distinguish model-generated observations from measurements of the external world. A closed-loop system must also verify whether an executed action produced the predicted transition before that trajectory is reused for training.</p></section>
+    <section class="path-boundary"><h2>What this path connects—and what it keeps distinct</h2><p>Physical AI, physical world models, persistent scene reconstruction, and video-model post-training are connected through the need to represent state and predict consequences, but their empirical claims differ. TelePhysica verifies executable physical scenes, MotionCore learns a latent simulator for rigid-body evolution, TeleWorld maintains a persistent 4D state, and TeleBoost organizes video-model post-training. A relation among them does not imply a shared architecture, training set, or evaluation protocol.</p><p>Controllable or temporally consistent video is not sufficient evidence of a physical world model. A model intended for intervention must represent relevant physical state, predict action-conditioned transitions, express uncertainty, and be tested against observed consequences. The path uses these requirements to organize the papers while keeping each contribution within scope.</p></section>
+    <section class="path-open"><h2>Open questions</h2><p>Open questions include how to connect executable scene representations with neural operators, maintain state when observations are generated rather than measured, and calibrate long-horizon predictions. Physical-AI systems also need evaluations that separate reconstruction, dynamics, planning, and control errors.</p><p>Another question is how video-model post-training should use verified physical evidence. Visual reward and preference feedback can improve quality, but physical validity requires state transitions, constraints, and independent checks. Future systems should make observation, prediction, and intervention explicit for analysis and safe deployment.</p></section>
     <section class="citation-ready"><h2>Read and cite the papers</h2><p>This page connects collaborative research contributions; it does not replace the individual papers. Use each canonical paper record for evidence, source links, and citation downloads.</p></section>
     <nav class="path-return-panel" aria-label="Choose another Research Path"><div><p class="eyebrow">Research map</p><h2>Continue through another path</h2><p>Return to the overview to compare the three paths or choose a different line of work.</p></div><a href="/research/#research-paths">Choose another Research Path <span aria-hidden="true">→</span></a></nav>
   </main>

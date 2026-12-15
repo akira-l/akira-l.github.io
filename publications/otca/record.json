@@ -96,8 +96,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
       },
       "names": {
-        "en": "Video Generation and World Models",
-        "zh-CN": "视频生成与世界模型"
+        "en": "Physical AI, World Models & Video Generation",
+        "zh-CN": "物理智能、世界模型与视频生成"
       },
       "relationship": {
         "en": "OTCA maps final image or video rewards back onto denoising time and multiple objectives instead of treating every generation decision as equally responsible.",
@@ -112,12 +112,12 @@
         "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
       },
       "names": {
-        "en": "Trustworthy Visual Generation Post-Training",
-        "zh-CN": "可信视觉生成后训练"
+        "en": "Trustworthy Visual Post-Training & Credit Assignment",
+        "zh-CN": "可信视觉后训练与信用分配"
       },
       "relationship": {
-        "en": "OTCA decomposes final reward responsibility over denoising time and allocates multiple objectives where they are most informative.",
-        "zh-CN": "OTCA 沿去噪时间分解最终奖励责任，并把多个目标分配到它们最有信息量的生成阶段。"
+        "en": "OTCA assigns outcome-level reward responsibility across denoising time and objectives, making process credit explicit in visual post-training.",
+        "zh-CN": "OTCA 沿去噪时间和多个目标分配结果级奖励责任，使视觉后训练中的过程信用显式化。"
       }
     }
   ],

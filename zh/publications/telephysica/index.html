@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TelePhysica | 论文解读 | 梁远智</title>
-  <meta name="description" content="TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。">
+  <title>TelePhysica | 论文解读 </title>
+  <meta name="description" content="TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/telephysica/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/telephysica/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="TelePhysica | 论文解读 | 梁远智">
-  <meta property="og:description" content="TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。">
+  <meta property="og:title" content="TelePhysica | 论文解读 ">
+  <meta property="og:description" content="TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/telephysica/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TelePhysica | 论文解读 | 梁远智">
-  <meta name="twitter:description" content="TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。">
+  <meta name="twitter:title" content="TelePhysica | 论文解读 ">
+  <meta name="twitter:description" content="TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -40,7 +40,7 @@
       "@id": "https://akira-l.github.io/zh/publications/telephysica/#webpage",
       "url": "https://akira-l.github.io/zh/publications/telephysica/",
       "name": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
-      "description": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+      "description": "TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -57,19 +57,18 @@
       "@id": "https://akira-l.github.io/zh/publications/telephysica/#explainer",
       "url": "https://akira-l.github.io/zh/publications/telephysica/",
       "headline": "论文解读：TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
-      "description": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+      "description": "TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。",
       "keywords": [
         "physical AI",
+        "agentic physical AI",
+        "executable physical scenes",
+        "physical scene reconstruction",
+        "equilibrium verification",
         "interactive 3D scenes",
         "world models",
         "physics simulation",
-        "video generation",
-        "embodied interaction",
-        "scene reconstruction",
-        "executable scene reconstruction",
-        "physical verification",
         "trajectory-grounded video synthesis",
-        "rigid-body dynamics"
+        "embodied interaction"
       ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-11",
@@ -134,16 +133,15 @@
       "inLanguage": "en",
       "keywords": [
         "physical AI",
+        "agentic physical AI",
+        "executable physical scenes",
+        "physical scene reconstruction",
+        "equilibrium verification",
         "interactive 3D scenes",
         "world models",
         "physics simulation",
-        "video generation",
-        "embodied interaction",
-        "scene reconstruction",
-        "executable scene reconstruction",
-        "physical verification",
         "trajectory-grounded video synthesis",
-        "rigid-body dynamics"
+        "embodied interaction"
       ],
       "identifier": [
         {
@@ -216,7 +214,7 @@
       <h1>TelePhysica: Agentic Reconstruction of Physically Interactive Scenes</h1>
       <p class="paper-authors"><strong>作者:</strong> Ruiqi Shu, Xufeng Zhan, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">interactive 3D scenes</span><span class="tag">world models</span><span class="tag">physics simulation</span><span class="tag">video generation</span><span class="tag">embodied interaction</span><span class="tag">scene reconstruction</span><span class="tag">executable scene reconstruction</span><span class="tag">physical verification</span><span class="tag">trajectory-grounded video synthesis</span><span class="tag">rigid-body dynamics</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">agentic physical AI</span><span class="tag">executable physical scenes</span><span class="tag">physical scene reconstruction</span><span class="tag">equilibrium verification</span><span class="tag">interactive 3D scenes</span><span class="tag">world models</span><span class="tag">physics simulation</span><span class="tag">trajectory-grounded video synthesis</span><span class="tag">embodied interaction</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/publications/telephysica/" lang="en" hreflang="en">English</a>
         <a class="primary" href="https://interactive4d.vercel.app/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/abs/2611.18078" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.18078" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -241,12 +239,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。</p>
+        <p>TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。</p>
       </section>
 
+<section class="related-note"><h2>英文 Research Note</h2><p><a class="primary" href="/research-notes/telephysica/">阅读英文 Research Note 长文: TelePhysica: Executable Reconstruction of Physically Interactive Scenes</a></p></section>
 
-
-<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/video-generation-world-models/">视频生成与世界模型</a><span class="path-role">核心工作</span><p>TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹在干预与反事实力作用下条件化视频 diffusion。</p></li></ul></section>
+<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/video-generation-world-models/">物理智能、世界模型与视频生成</a><span class="path-role">核心工作</span><p>TelePhysica 是物理智能体系统，重建并验证可执行物理场景，再用模拟轨迹引导交互条件下的视频生成。</p></li></ul></section>
 
       <section>
         <h2>研究问题</h2>
@@ -270,7 +268,7 @@
 
       <section>
         <h2>Related work 定位</h2>
-        <p>TelePhysica 通过显式验证连接场景重建、物理模拟和视频生成，强调以可执行状态作为系统接口，而不是只以视觉相似度衡量未来。</p>
+        <p>TelePhysica 是物理智能体系统，将单图场景重建、可执行模拟、平衡验证和轨迹驱动视频合成连接起来。它把物理状态与经过验证的行动后果作为交互中的显式接口。</p>
       </section>
 
       <section class="citation-ready">

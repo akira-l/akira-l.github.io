@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GenTA | 论文解读 | 梁远智</title>
-  <meta name="description" content="GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。">
+  <title>GenTA | 论文解读 </title>
+  <meta name="description" content="GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/genta/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/genta/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="GenTA | 论文解读 | 梁远智">
-  <meta property="og:description" content="GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。">
+  <meta property="og:title" content="GenTA | 论文解读 ">
+  <meta property="og:description" content="GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/genta/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="GenTA | 论文解读 | 梁远智">
-  <meta name="twitter:description" content="GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。">
+  <meta name="twitter:title" content="GenTA | 论文解读 ">
+  <meta name="twitter:description" content="GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -40,7 +40,7 @@
       "@id": "https://akira-l.github.io/zh/publications/genta/#webpage",
       "url": "https://akira-l.github.io/zh/publications/genta/",
       "name": "Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
-      "description": "GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。",
+      "description": "GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -57,16 +57,18 @@
       "@id": "https://akira-l.github.io/zh/publications/genta/#explainer",
       "url": "https://akira-l.github.io/zh/publications/genta/",
       "headline": "论文解读：Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation",
-      "description": "GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。",
+      "description": "GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。",
       "keywords": [
         "reward modeling",
+        "generator-aligned data curation",
+        "generator-guided example selection",
+        "content-matched comparisons",
+        "target-anchored optimization",
         "visual generation",
         "video generation",
         "instruction following",
         "bounded optimization",
-        "post-training",
-        "generator-aligned reward modeling",
-        "target-aware bounded optimization"
+        "post-training"
       ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-11",
@@ -127,13 +129,15 @@
       "inLanguage": "en",
       "keywords": [
         "reward modeling",
+        "generator-aligned data curation",
+        "generator-guided example selection",
+        "content-matched comparisons",
+        "target-anchored optimization",
         "visual generation",
         "video generation",
         "instruction following",
         "bounded optimization",
-        "post-training",
-        "generator-aligned reward modeling",
-        "target-aware bounded optimization"
+        "post-training"
       ],
       "identifier": [
         {
@@ -205,7 +209,7 @@
       <h1>Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation</h1>
       <p class="paper-authors"><strong>作者:</strong> Ziqiao Weng, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Weidong Cai, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">reward modeling</span><span class="tag">visual generation</span><span class="tag">video generation</span><span class="tag">instruction following</span><span class="tag">bounded optimization</span><span class="tag">post-training</span><span class="tag">generator-aligned reward modeling</span><span class="tag">target-aware bounded optimization</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">reward modeling</span><span class="tag">generator-aligned data curation</span><span class="tag">generator-guided example selection</span><span class="tag">content-matched comparisons</span><span class="tag">target-anchored optimization</span><span class="tag">visual generation</span><span class="tag">video generation</span><span class="tag">instruction following</span><span class="tag">bounded optimization</span><span class="tag">post-training</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/publications/genta/" lang="en" hreflang="en">English</a>
         <a class="primary" href="https://arxiv.org/abs/2611.07648" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.07648" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -230,12 +234,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。</p>
+        <p>GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。</p>
       </section>
 
+<section class="related-note"><h2>英文 Research Note</h2><p><a class="primary" href="/research-notes/genta/">阅读英文 Research Note 长文: Curating Generator-Relevant Evidence for Target-Anchored Visual Post-Training</a></p></section>
 
-
-<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/trustworthy-visual-post-training/">可信视觉生成后训练</a><span class="path-role">核心工作</span><p>GenTA 让奖励建模贴近生成器分布，并围绕正例目标设置有界优化，降低视觉代理在有效范围之外被过度优化的风险。</p></li></ul></section>
+<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练与信用分配</a><span class="path-role">核心工作</span><p>GenTA 研究生成器引导的数据筛选、内容匹配比较与目标锚定有界优化，用于细粒度视觉指令遵循。</p></li></ul></section>
 
       <section>
         <h2>研究问题</h2>
@@ -259,7 +263,7 @@
 
       <section>
         <h2>Related work 定位</h2>
-        <p>GenTA 位于 reward-model 训练与生成优化的交界处，关注训练分布与优化边界如何影响视觉生成系统，而不是提出新的通用生成架构。</p>
+        <p>GenTA 将奖励模型数据构造与有界后训练连接起来。它先筛选与生成器相关的真实样本并构造内容匹配的比较，再围绕正向目标锚定奖励目标，从而改进细粒度属性遵循，避免无界地最大化视觉代理。</p>
       </section>
 
       <section class="citation-ready">

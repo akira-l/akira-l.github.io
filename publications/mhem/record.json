@@ -88,8 +88,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
       },
       "names": {
-        "en": "Trustworthy Visual Generation Post-Training",
-        "zh-CN": "可信视觉生成后训练"
+        "en": "Trustworthy Visual Post-Training & Credit Assignment",
+        "zh-CN": "可信视觉后训练与信用分配"
       },
       "relationship": {
         "en": "MHEM formalizes bounded emphasis for hard examples, preserving useful learning pressure without allowing extreme samples to dominate indefinitely.",

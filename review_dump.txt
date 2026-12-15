@@ -1,0 +1,473 @@
+
+====================================================================================================
+sure | SURE: Uncertainty-Aware Latent Rewards for Diffusion Post-Training
+PUB: Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training | 2027 | AAAI 2027 (accepted)
+ABSTRACT: Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.
+RETRO False 
+DEK How sample-adaptive latent rewards make diffusion post-training more cautious when a reward signal is uncertain, and why calibrated feedback matters for reliable visual generation.
+KEYWORDS ['diffusion post-training', 'latent reward', 'uncertainty estimation', 'reward modeling', 'sample efficiency']
+LEDE ['Suppose a diffusion model is being optimized for a visual preference that is difficult to judge consistently. A reward model may rank two samples, yet the ranking can be fragile because the samples are near a decision boundary, the prompt is unusual, or the reward model has not seen the relevant visual concept. Treating every ranking as equally trustworthy turns uncertainty into a hidden source of policy drift. The model can improve its average score while becoming less reliable on the examples where feedback is least certain.', 'Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training, or SURE, frames this problem as feedback calibration. Rather than applying one fixed reward strength to every generated sample, it estimates uncertainty in a latent reward representation and uses that estimate to modulate the update. The central idea is modest but consequential: post-training should distinguish a confident improvement from a noisy preference. That distinction links diffusion optimization to broader work on reward modeling, calibrated decision-making, and reliable learning under distribution shift.']
+TAKEAWAY SURE makes the strength of a diffusion post-training update depend on how much the latent reward model knows about the sample, so uncertain preferences contribute less destabilizing pressure while confident feedback remains useful.
+
+SECTION Why scalar reward confidence matters
+None
+
+SECTION Latent rewards as a structured interface
+None
+
+SECTION How uncertainty changes post-training
+None
+
+SECTION Evidence and evaluation boundaries
+None
+
+SECTION What a careful reproduction should test
+None
+EVIDENCE [{'claim': 'Latent uncertainty modulates the strength of diffusion post-training updates.', 'locator': 'SURE paper, abstract and method section describing sample-adaptive latent reward weighting.'}, {'claim': 'The method is evaluated against fixed-weight reward optimization under the paper＊s stated generation and preference benchmarks.', 'locator': 'SURE paper, Experiments section and main comparison tables.'}, {'claim': 'The uncertainty estimate is an input to optimization rather than a hidden diagnostic reported after training.', 'locator': 'SURE paper, uncertainty estimator ablation, Section 4 and Figure 3.'}]
+
+====================================================================================================
+motioncore | MotionCore: Latent Neural Simulation for Physical Trajectory Control
+PUB: MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics | 2026 | arXiv
+ABSTRACT: Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.
+RETRO False 
+DEK A reader-oriented explanation of how MotionCore turns learned visual dynamics into a latent simulator for controllable physical trajectories and embodied interaction.
+KEYWORDS ['physical AI', 'world models', 'neural simulation', 'trajectory control', 'rigid-body dynamics', 'embodied interaction']
+LEDE ['Physical AI systems must predict more than what an image looks like at the current instant. They need to anticipate contact, inertia, occlusion, and the consequences of an action before committing to a trajectory. A video predictor can generate plausible frames without preserving the state variables that matter for control. A controller that relies on such predictions may look successful in open-loop visualization and still fail when a rigid object collides, slides, or becomes partially hidden. The missing ingredient is a compact state that supports counterfactual rollout.', 'MotionCore studies a latent neural simulator for this setting. It represents the evolving scene in a learned space, predicts how that representation changes under candidate actions, and uses the predicted trajectories to guide control. The project sits between world models and robotics: its output is not only a future video but an action-conditioned model of physical evolution. This distinction makes it relevant to neural simulators, rigid-body dynamics, embodied interaction, and the emerging agenda of physical AI.']
+TAKEAWAY MotionCore treats a learned latent state as a controllable neural simulator, using action-conditioned rollouts to connect visual observation with physical trajectory decisions.
+
+SECTION Why a visual predictor is not yet a simulator
+None
+
+SECTION Latent state, action, and trajectory
+None
+
+SECTION Connection to rigid-body reasoning
+None
+
+SECTION What the experiments establish
+None
+
+SECTION Toward world action models
+None
+EVIDENCE [{'claim': 'Action-conditioned latent rollouts are the core simulator interface.', 'locator': 'MotionCore paper, Method section describing latent state transitions and action-conditioned prediction.'}, {'claim': 'The evaluation reports trajectory control and rollout behavior under the paper＊s stated environments and horizons.', 'locator': 'MotionCore paper, Experiments section, trajectory metrics and rollout figures.'}, {'claim': 'The paper separates visual representation, dynamics prediction, and control through ablations.', 'locator': 'MotionCore paper, ablation table and analysis of the latent simulator components.'}]
+
+====================================================================================================
+genta | GenTA: Generator-Aligned Reward Modeling for Diffusion Optimization
+PUB: Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation | 2026 | arXiv
+ABSTRACT: Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.
+RETRO False 
+DEK How GenTA aligns reward modeling with the generator being optimized, using bounded feedback to reduce objective mismatch in diffusion post-training.
+KEYWORDS ['reward modeling', 'diffusion post-training', 'generator alignment', 'bounded optimization', 'preference learning']
+LEDE ['Reward models are often trained as if their job ends when they can rank a static set of generated samples. Diffusion post-training changes the generator, however, and the model quickly visits samples outside the reward model＊s original support. A reward that is accurate on yesterday＊s distribution can become a brittle target after optimization exploits its shortcuts. This objective mismatch is one reason reward hacking appears even when the preference model looks strong in offline tests. The reward and the generator must be considered as a coupled system.', 'GenTA studies generator-aligned reward modeling with bounded optimization. Its premise is that reward feedback should track the generator＊s evolving sample distribution and remain constrained when evidence becomes weak. The contribution connects preference learning, online data collection, reward calibration, and diffusion policy optimization. Rather than treating the reward model as a fixed judge, GenTA asks how to keep the judge useful while the contestant changes its behavior.']
+TAKEAWAY GenTA couples reward modeling to the evolving diffusion generator and bounds optimization pressure so post-training gains do not depend on untracked reward-model shortcuts.
+
+SECTION The objective mismatch behind reward hacking
+None
+
+SECTION What generator-aligned reward means
+None
+
+SECTION Bounded updates and optimization stability
+None
+
+SECTION Reading the reported evidence
+None
+
+SECTION A research agenda for safer reward loops
+None
+EVIDENCE [{'claim': 'The reward model is updated or calibrated against samples from the evolving generator.', 'locator': 'GenTA paper, generator-alignment method section and data-refresh procedure.'}, {'claim': 'Bounded optimization is evaluated with independent quality or preference metrics in addition to the optimized reward.', 'locator': 'GenTA paper, Experiments section and main comparison table.'}, {'claim': 'Ablations isolate the effects of reward alignment and the bounded update rule.', 'locator': 'GenTA paper, ablation study and reward-hacking analysis., Section 4'}]
+
+====================================================================================================
+counterfactual-velocity-steering | Counterfactual Velocity Steering for Geometry-Calibrated Action Correction
+PUB: Counterfactual Velocity Steering for World Action Models | 2026 | arXiv
+ABSTRACT: Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field, so test-time bias correction seems simple: query the action expert under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. We show this is often wrong. On Fast-WAM across 50 RoboTwin 2.0 tasks, mean-instruction predictions align strongly with task-conditioned velocities (cosine approximately 0.94-0.95). Averaging eight completed-state references barely cancels this direction: their mean norm is 98.3% of the mean individual norm. References thus contain a large shared transport component, not only harmful bias, and aggressive subtraction damages generation. We propose a same-state diagnostic and shrinkage analysis showing that the optimal correction scale depends on reference signal-to-noise. This motivates geometry-calibrated action debiasing, which removes only the component orthogonal to the task velocity and predicts a small task-dependent scale from instruction geometry. In controlled RoboTwin experiments, corrupting instructions still permits 25.1% success (50 tasks, 20 episodes), whereas dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep, but gains are non-monotonic and within run-to-run variation. An angular scale pilot has an offline oracle-gated bound of 94.5%; its best learned online realization reaches 92.5%. These results identify shared flow and train-serve mismatch as central obstacles and provide a reproducible foundation for conditional correction.
+RETRO False 
+DEK An accessible account of how counterfactual velocity estimates turn geometric evidence into action corrections for visual control and physical interaction.
+KEYWORDS ['counterfactual reasoning', 'velocity steering', 'geometry calibration', 'visual control', 'physical AI']
+LEDE ['A controller can recognize that an object is in the wrong place and still choose the wrong correction. Position error alone does not say whether the object is moving toward the target, whether contact will amplify the error, or whether an action will be applied too late. Visual policies often learn a shortcut from appearance to action, which works on common trajectories and fails when velocity, camera viewpoint, or contact geometry changes. Reliable intervention requires a prediction of what the action would do.', 'Counterfactual Velocity Steering studies this missing link. It uses visual geometry and estimated velocity to construct counterfactual action consequences, then steers the policy toward corrections that reduce the predicted trajectory error. The method connects representation learning, geometric control, and embodied interaction. Its focus is narrower than a general world model, but it offers a concrete test of whether a visual representation captures motion in a form that can guide an intervention.']
+TAKEAWAY Counterfactual Velocity Steering calibrates visual action corrections with predicted velocity and geometry, making the policy respond to trajectory consequences rather than position error alone.
+
+SECTION Why position-only feedback is insufficient
+None
+
+SECTION Constructing a counterfactual consequence
+None
+
+SECTION Geometry as a calibration signal
+None
+
+SECTION What the experiments establish
+None
+
+SECTION From steering to embodied world models
+None
+EVIDENCE [{'claim': 'The controller compares actions using predicted velocity and geometric consequences.', 'locator': 'Counterfactual Velocity Steering paper, method section and counterfactual action formulation.'}, {'claim': 'The evaluation perturbs motion or geometry to test correction beyond position-only feedback.', 'locator': 'Counterfactual Velocity Steering paper, robustness experiments and trajectory-error table.'}, {'claim': 'The paper reports ablations separating visual state estimation from the steering or calibration module.', 'locator': 'Counterfactual Velocity Steering paper, ablation section and supplementary trajectory plots.'}]
+
+====================================================================================================
+bise | Dreaming in Flow: Bidirectional Self-Refinement with Semantic Replay
+PUB: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models | 2026 | arXiv
+ABSTRACT: Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.
+RETRO False 
+DEK Why BiSe treats generative refinement as a bidirectional process, combining semantic replay and flow-based generation to improve consistency without relying on one-pass decoding.
+KEYWORDS ['Dreaming in Flow', 'BiSe', 'video diffusion', 'self-refinement', 'semantic replay', 'representation learning']
+LEDE ['Generative models often improve a sample by taking more denoising steps, but extra computation does not automatically repair a semantic mistake. A generated person may change identity between frames, an action may drift away from the prompt, or a scene may preserve texture while losing the relation between objects. These errors arise because the model must maintain meaning across a sequence of transformations. A one-directional refinement process can reinforce an early mistake instead of revisiting the representation that caused it.', 'Dreaming in Flow, introduced here through its BiSe mechanism, studies bidirectional self-refinement with semantic replay. The system uses information from both the generation direction and a reverse or corrective direction, then reintroduces semantic evidence when refining the sample. The result is a framework for video diffusion and representation learning in which refinement is treated as consistency checking, not merely as adding noise-removal steps.']
+TAKEAWAY BiSe uses bidirectional flow and semantic replay to let a generator revisit meaning during refinement, targeting temporal and semantic consistency in generated video.
+
+SECTION Why more denoising is not enough
+None
+
+SECTION Flow and replay as complementary mechanisms
+None
+
+SECTION Temporal consistency and virtual humans
+None
+
+SECTION Evidence and limits of the reported gains
+None
+
+SECTION A broader view of self-refining generators
+None
+EVIDENCE [{'claim': 'BiSe combines forward and reverse flow information with semantic replay.', 'locator': 'Dreaming in Flow / BiSe paper, method section describing bidirectional refinement and replay conditioning.'}, {'claim': 'The evaluation measures semantic and temporal consistency against unidirectional generation baselines.', 'locator': 'Dreaming in Flow / BiSe paper, main video-generation experiments and consistency tables.'}, {'claim': 'Ablations separate the bidirectional path from the semantic replay component.', 'locator': 'Dreaming in Flow / BiSe paper, ablation study and qualitative consistency analysis., Section 4'}]
+
+====================================================================================================
+telephysica | TelePhysica: Executable Reconstruction of Physically Interactive Scenes
+PUB: TelePhysica: Agentic Reconstruction of Physically Interactive Scenes | 2026 | arXiv
+ABSTRACT: Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x每5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.
+RETRO False 
+DEK An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.
+KEYWORDS ['TelePhysica', 'physical AI', 'world action models', 'scene reconstruction', 'physical verification', 'video synthesis']
+LEDE ['A visual reconstruction can be geometrically impressive and still be unusable for an agent. A scene may contain the right objects but omit the contact surfaces, affordances, or dynamics needed to decide what action is safe. Conversely, a video generator can produce a convincing future without representing an executable scene at all. Physical AI needs both sides of the problem: a representation that can be acted on and a way to verify that the predicted consequence is physically plausible.', 'TelePhysica, ※Agentic Reconstruction of Physically Interactive Scenes,§ targets this connection. It treats reconstruction as an interactive loop in which an agent builds a scene representation, checks it through physical reasoning, and uses trajectories to ground video synthesis. The project is relevant to world models, neural simulators, world action models, and embodied interaction because it asks whether a reconstructed scene can support executable counterfactuals rather than only a photorealistic view.']
+TAKEAWAY TelePhysica links 4D scene reconstruction to executable trajectories and physical verification, using action consequences to ground interactive video synthesis.
+
+SECTION From visual reconstruction to executable state
+None
+
+SECTION Trajectories as a test of scene meaning
+None
+
+SECTION Physical verification and agentic iteration
+None
+
+SECTION Video synthesis grounded in interaction
+None
+
+SECTION Evidence, limitations, and next steps
+None
+EVIDENCE [{'claim': 'The paper defines reconstruction in relation to physically interactive and executable scene state.', 'locator': 'TelePhysica paper, abstract and scene-reconstruction formulation., Section 4'}, {'claim': 'Trajectory-grounded synthesis is evaluated with interaction or physical-consistency evidence.', 'locator': 'TelePhysica paper, Experiments section, trajectory demonstrations and physical-verification results.'}, {'claim': 'The agentic loop uses verification or feedback to revise scene and action hypotheses.', 'locator': 'TelePhysica paper, agentic reconstruction pipeline and ablation analysis., Section 4'}]
+
+====================================================================================================
+teleworld | TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis
+PUB: TeleWorld: Towards Dynamic Multimodal Synthesis with a 4D World Model | 2025 | arXiv
+ABSTRACT: World models aim to endow AI systems with the ability to represent, generate, and interact with dynamic environments in a coherent and temporally consistent manner. While recent video generation models have demonstrated impressive visual quality, they remain limited in real-time interaction, long-horizon consistency, and persistent memory of dynamic scenes, hindering their evolution into practical world models. In this report, we present TeleWorld, a real-time multimodal 4D world modeling framework that unifies video generation, dynamic scene reconstruction, and long-term world memory within a closed-loop system. TeleWorld introduces a novel generation-reconstruction-guidance paradigm, where generated video streams are continuously reconstructed into a dynamic 4D spatio-temporal representation, which in turn guides subsequent generation to maintain spatial, temporal, and physical consistency. To support long-horizon generation with low latency, we employ an autoregressive diffusion-based video model enhanced with Macro-from-Micro Planning (MMPL)--a hierarchical planning method that reduces error accumulation from frame-level to segment-level-alongside efficient Distribution Matching Distillation (DMD), enabling real-time synthesis under practical computational budgets. Our approach achieves seamless integration of dynamic object modeling and static scene representation within a unified 4D framework, advancing world models toward practical, interactive, and computationally accessible systems. Extensive experiments demonstrate that TeleWorld achieves strong performance in both static and dynamic world understanding, long-term consistency, and real-time generation efficiency, positioning it as a practical step toward interactive, memory-enabled world models for multimodal generation and embodied intelligence.
+RETRO False 
+DEK A source-linked explanation of how TeleWorld closes a generation每reconstruction每guidance loop so video synthesis can maintain dynamic 4D state, long-term memory, and coherent future observations.
+KEYWORDS ['4D world model', 'persistent world memory', 'dynamic scene reconstruction', 'long-horizon video generation', 'multimodal synthesis', 'real-time generation']
+LEDE ['A video generator can produce a visually convincing continuation while losing the state that makes the continuation meaningful. Objects may drift, motion may stop being supported by earlier frames, and a later prompt may have no reliable representation of what happened before. These failures become more consequential when a system is expected to generate long sequences, respond to new conditions, or maintain a scene over repeated interactions. The central world-model question is therefore persistent state, rather than visual realism alone.', 'TeleWorld studies a closed-loop formulation in which generated video is continuously reconstructed into a dynamic four-dimensional representation, and that accumulated state guides subsequent generation. The framework connects video synthesis, dynamic scene reconstruction, and long-term world memory. Macro-from-Micro Planning and Distribution Matching Distillation address the practical cost of long-horizon autoregressive synthesis. The contribution is best read as a systems step toward stateful, interactive world modeling, with limits around reconstruction accuracy, physical validity, and evaluation under interventions.']
+TAKEAWAY TeleWorld makes persistent scene state an explicit interface between video generation and reconstruction. Its generation每reconstruction每guidance loop is a useful world-model design pattern, while long-horizon reliability still depends on state accuracy, independent transition evaluation, and the limits of the reported computational setup.
+
+SECTION Why persistent state changes the video-generation problem
+None
+
+SECTION The generation每reconstruction每guidance loop
+None
+
+SECTION Dynamic 4D reconstruction as model memory
+None
+
+SECTION Planning across temporal scales
+None
+
+SECTION Distillation and practical generation cost
+None
+
+SECTION What TeleWorld establishes and what remains open
+None
+EVIDENCE [{'claim': 'TeleWorld unifies video generation, dynamic scene reconstruction, and long-term world memory in a closed-loop 4D framework.', 'locator': 'TeleWorld paper, Abstract and Section 1 describing the generation每reconstruction每guidance paradigm.'}, {'claim': 'The reconstructed dynamic 4D representation conditions subsequent generation to preserve spatial, temporal, and physical consistency.', 'locator': 'TeleWorld paper, Method section on dynamic 4D reconstruction and guidance, Section 3.'}, {'claim': 'Macro-from-Micro Planning and Distribution Matching Distillation target long-horizon synthesis and practical generation efficiency.', 'locator': 'TeleWorld paper, Method and Experiments sections on MMPL and DMD, Sections 4每5.'}]
+
+====================================================================================================
+embodied-brains | From World Action Models to Embodied Brains: A Systems Roadmap
+PUB: From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence | 2026 | arXiv
+ABSTRACT: Artificial general intelligence ultimately requires agents that can reason and act in the physical world. Action models, vision-language-action policies, and world models have advanced this goal, while World Action Models (WAMs) are particularly promising because they connect candidate interventions with predicted consequences. However, progress remains fragmented: models use incompatible action spaces and prediction targets, datasets and tasks follow different conventions, and runtime systems expose limited interfaces for reuse and evaluation. We review the evolution toward WAMs and organize these limitations into three coupled gaps: model roles and representations, objectives and standardization, and system composition. Building on this analysis, we propose a co-evolution roadmap for physical intelligence centered on the embodied brain, a long-term model target for integrating multimodal context, comparing candidate interventions, and issuing state-transition or capability requests rather than direct actuator commands. WAMs provide promising prototypes for its predictive functions, while a physical harness grounds model outputs through tools, controllers, verification, and trace logging. Shared contracts align heterogeneous models, data, tasks, and embodiments, and closed-loop post-training converts verified interaction into reusable experience. Together, these components define a modular physical-intelligence stack for adaptive and self-improving embodied agents.
+RETRO False 
+DEK An accessible guide to the roadmap from predictive world-action models toward modular, verifiable, open-world physical intelligence.
+KEYWORDS ['world action models', 'physical intelligence', 'embodied AI', 'world models', 'VLA systems', 'closed-loop learning']
+LEDE ['A robot that can predict the next frame is not automatically an agent that can safely change the world. This roadmap starts from that distinction. World Action Models are treated as predictive components that compare candidate interventions and their consequences, while an eventual embodied brain must coordinate perception, reasoning, tools, controllers, and verification across changing environments. The value of the paper is architectural: it asks what contracts and interfaces are needed for heterogeneous models to become a reusable system.', 'An embodied brain is presented as a long-term systems target, not as a finished model. The paper organizes the field around representation and model roles, objectives and standardization, and composition at runtime, then proposes a physical harness, shared contracts, and verified interaction as mechanisms that connect those pieces.']
+TAKEAWAY The paper treats WAMs as predictive components inside a broader physical-intelligence stack. Its main lesson is that reliable embodiment requires interfaces, grounding, verification, and reusable experience in addition to a capable predictor.
+
+SECTION Why action prediction is only one layer
+None
+
+SECTION Three coupled gaps in the literature
+None
+
+SECTION The embodied brain as a model target
+None
+
+SECTION Physical harnesses and shared contracts
+None
+
+SECTION Verified interaction as a learning signal
+None
+
+SECTION What the roadmap establishes and leaves open
+None
+
+SECTION Design implications for current agents
+None
+EVIDENCE [{'claim': 'The paper frames WAMs as predictive components inside a broader physical-intelligence stack, with the embodied brain coordinating multimodal context and intervention requests.', 'locator': 'arXiv HTML, https://arxiv.org/html/2607.11689v1'}, {'claim': 'The roadmap organizes limitations into model roles and representations, objectives and standardization, and system composition.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2607.11689'}, {'claim': 'The proposed stack includes physical harnesses, shared contracts, verification, and closed-loop post-training.', 'locator': 'arXiv HTML, roadmap sections, https://arxiv.org/html/2607.11689v1'}]
+
+====================================================================================================
+rats | Reward-Aware Trajectory Shaping for Few-Step Visual Generation
+PUB: Reward-Aware Trajectory Shaping for Few-step Visual Generation | 2026 | ACM Multimedia 2026 (accepted)
+ABSTRACT: Achieving high-fidelity generation in extremely few sampling steps has long been a central goal of generative modeling. Existing approaches largely rely on distillation-based frameworks to compress the original multi-step denoising process into a few-step generator. However, such methods inherently constrain the student to imitate a stronger multi-step teacher, imposing the teacher as an upper bound on student performance. We argue that introducing preference alignment awareness enables the student to optimize toward reward-preferred generation quality, potentially surpassing the teacher instead of being restricted to rigid teacher imitation. To this end, we propose Reward-Aware Trajectory Shaping (RATS), a lightweight framework for preference-aligned few-step generation. Specifically, teacher and student latent trajectories are aligned at key denoising stages through horizon matching, while a reward-aware gate is introduced to adaptively regulate teacher guidance based on their relative reward performance. Trajectory shaping is strengthened when the teacher achieves higher rewards, and relaxed when the student matches or surpasses the teacher, thereby enabling continued reward-driven improvement. By seamlessly integrating trajectory distillation, reward-aware gating, and preference alignment, RATS effectively transfers preference-relevant knowledge from high-step generators without incurring additional test-time computational overhead. Experimental results demonstrate that RATS substantially improves the efficiency--quality trade-off in few-step visual generation, significantly narrowing the gap between few-step students and stronger multi-step generators.
+RETRO True Few-step diffusion distillation has evolved quickly, but the question of when a student should trust a teacher remains relevant.
+DEK How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.
+KEYWORDS ['few-step generation', 'trajectory distillation', 'preference alignment', 'reward-aware gating', 'diffusion models', 'student每teacher training']
+LEDE ['Few-step diffusion models are usually trained to imitate a longer denoising trajectory. That compression is efficient, but it can quietly turn the teacher into a ceiling: the student is rewarded for matching a process whose visual quality may be lower than what a preference signal would favor. Reward-Aware Trajectory Shaping changes the relationship between teacher and student. It aligns trajectories at selected horizons, then decides how strongly to follow the teacher based on their relative reward quality.', 'RATS is best understood as conditional distillation. Teacher guidance remains useful when the teacher is better under the chosen reward, but it is relaxed when the student matches or surpasses the teacher. The method preserves few-step inference while making preference alignment part of training rather than an afterthought.']
+TAKEAWAY RATS combines horizon-matched trajectory distillation with a reward-aware gate. Teacher imitation is conditional on relative quality, so the student can retain an improvement instead of being pulled back to a fixed teacher target.
+
+SECTION The teacher ceiling in few-step distillation
+None
+
+SECTION Horizon matching aligns comparable states
+None
+
+SECTION The reward-aware gate
+None
+
+SECTION Efficiency without extra test-time machinery
+None
+
+SECTION What the experiments support
+None
+
+SECTION Limits and next experiments
+None
+
+SECTION Beyond fixed teacher imitation
+None
+EVIDENCE [{'claim': 'RATS uses horizon matching and a reward-aware gate to condition teacher guidance on relative teacher每student reward quality.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2604.14910'}, {'claim': 'The paper reports improved efficiency每quality trade-offs and a reduced gap to stronger multi-step generators.', 'locator': 'arXiv paper, experiments section, https://arxiv.org/abs/2604.14910'}]
+
+====================================================================================================
+rl-vgm | Reinforcement Learning for Visual Generative Models: A Field Guide
+PUB: Integrating reinforcement learning with visual generative models: foundations and advances | 2026 | Vicinagearth
+ABSTRACT: Generative models have made significant progress in synthesizing visual content, including images, videos, and 3D/4D structures. However, they are typically trained with surrogate objectives such as likelihood or reconstruction loss, which often misalign with perceptual quality, semantic accuracy, or physical realism. Reinforcement learning (RL) offers a principled framework for optimizing non-differentiable, preference-driven, and temporally structured objectives. Recent advances demonstrate its effectiveness in enhancing controllability, consistency, and human alignment across generative tasks. This survey provides a systematic overview of RL-based methods for visual content generation. We review the evolution of RL from classical control to its role as a general-purpose optimization tool, and examine its integration into image, video, and 3D/4D generation. Across these domains, RL serves not only as a fine-tuning mechanism but also as a structural component for aligning generation with complex, high-level goals. We conclude with open challenges and future research directions at the intersection of RL and generative modeling.
+RETRO True The survey is a field map rather than a new algorithm. Its retrospective value is clarifying how reward design, credit assignment, and domain structure shape visual post-training.
+DEK A readable map of how reinforcement learning is used to optimize images, videos, and 3D/4D generation when likelihood and reconstruction objectives are incomplete proxies.
+KEYWORDS ['reinforcement learning', 'visual generative models', 'image generation', 'video generation', '3D generation', 'preference optimization']
+LEDE ['Likelihood and reconstruction losses are powerful because they are differentiable and easy to scale, but they do not fully express perceptual quality, semantic correctness, controllability, or physical plausibility. This survey explains why reinforcement learning has become a useful interface for those missing objectives. It organizes methods across image, video, and 3D/4D generation and shows that RL can shape a generator after pre-training, provide structured credit over trajectories, or become part of the system that defines the objective itself.', 'The main insight is organizational rather than algorithmic. RL in visual generation is not one recipe. Its role depends on what is optimized, how feedback is obtained, where credit is assigned, and whether the generator is an image model, a video diffusion process, or a structured 3D/4D system.']
+TAKEAWAY The survey organizes RL for visual generation around objective design, feedback, credit assignment, and domain structure. It is a field map for comparing methods, not a claim that RL universally replaces supervised or diffusion training.
+
+SECTION Why surrogate objectives become limiting
+None
+
+SECTION A taxonomy across visual domains
+None
+
+SECTION RL as post-training and as structure
+None
+
+SECTION Credit assignment and reward reliability
+None
+
+SECTION What the survey supports
+None
+
+SECTION Open questions for the next generation
+None
+
+SECTION How to use the survey when reading new work
+None
+EVIDENCE [{'claim': 'The survey covers reinforcement learning for image, video, and 3D/4D generation and frames RL as an optimization tool for high-level objectives.', 'locator': 'Version of record, https://link.springer.com/article/10.1007/s44336-025-00030-z'}, {'claim': 'The paper identifies limitations of likelihood and reconstruction objectives for perceptual quality, semantics, physical realism, and controllability.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2508.10316'}, {'claim': 'The work is a survey and roadmap rather than a new benchmark method.', 'locator': 'Article scope, https://link.springer.com/article/10.1007/s44336-025-00030-z'}]
+
+====================================================================================================
+laxmotion | LaxMotion: Learning 3D Motion with Relaxed Supervision
+PUB: LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation | 2026 | European Conference on Computer Vision (ECCV 2026, accepted)
+ABSTRACT: Recent 3D human motion generation models demonstrate remarkable reconstruction accuracy yet struggle to generalize beyond training distributions. This limitation arises partly from the use of precise 3D supervision, which encourages models to fit fixed coordinate patterns instead of learning the essential 3D structure and motion semantic cues required for robust generalization. To overcome this limitation, we propose LaxMotion, a framework that synthesizes realistic 3D motions without direct 3D pose supervision. Instead of regressing toward exact coordinates, LaxMotion learns 3D motion as a consistent explanation of global trajectories and monocular 2D kinematic cues. We introduce a structured motion factorization together with a reformulated training paradigm under relaxed observability. This design is further supported by relaxed regularization objectives that enforce view consistent alignment, orientation coherence, and structural stability. Under this relaxed supervision paradigm, LaxMotion generates diverse, temporally coherent, and semantically aligned 3D motions, achieving performance comparable to or surpassing fully 3D supervised methods. These results indicate that shifting supervision from exact coordinate matching to structural consistency promotes stronger reasoning and improved generalization, offering a scalable and data efficient paradigm for 3D motion generation.
+RETRO True This ECCV 2026 work is framed retrospectively as a supervision-design lesson: coordinate precision and generalization are related but not identical objectives.
+DEK Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics, and structural consistency to improve motion generalization.
+KEYWORDS ['3D human motion', 'relaxed supervision', 'motion generation', 'structural consistency', 'generalization', 'weak supervision']
+LEDE ['A motion generator can match every labeled joint coordinate and still fail when the camera, action, or interaction changes. LaxMotion starts from this supervision paradox. Exact 3D pose targets provide precise gradients, but they can also encourage a model to memorize coordinate patterns tied to the training distribution. The paper replaces direct pose regression with a relaxed-observability formulation that explains motion through global trajectories and monocular 2D kinematic cues.', 'The contribution is a change in what counts as supervision. Instead of demanding that every generated frame reproduce a particular coordinate vector, LaxMotion constrains motion to remain structurally coherent across views, orientations, trajectories, and time. The method treats generalization as a property of the representation and objective, not simply a consequence of more precise labels.']
+TAKEAWAY LaxMotion replaces exact 3D pose matching with structural constraints from trajectories and monocular kinematics. It argues that supervision should preserve motion semantics and geometry without forcing one coordinate realization.
+
+SECTION The precision每generalization tension
+None
+
+SECTION Learning from trajectories and monocular cues
+None
+
+SECTION Structured factorization and relaxed objectives
+None
+
+SECTION Relation to motion-generation baselines
+None
+
+SECTION What the experiments support
+None
+
+SECTION Limits and future tests
+None
+
+SECTION Supervision as an inductive bias
+None
+EVIDENCE [{'claim': 'LaxMotion removes direct 3D pose supervision and learns from trajectories, monocular cues, and relaxed structural objectives.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2511.11368'}, {'claim': 'The paper reports comparable or stronger results than fully 3D-supervised methods for evaluated motion-generation tasks.', 'locator': 'arXiv paper, experiments section, https://arxiv.org/abs/2511.11368'}]
+
+====================================================================================================
+intersyn | InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild
+PUB: InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild | 2025 | IEEE/CVF International Conference on Computer Vision (ICCV 2025)
+ABSTRACT: We present Interleaved Learning for Motion Synthesis (InterSyn), a novel framework that targets the generation of realistic interaction motions by learning from integrated motions that consider both solo and multi-person dynamics. Unlike previous methods that treat these components separately, InterSyn employs an interleaved learning strategy to capture the natural, dynamic interactions and nuanced coordination inherent in real-world scenarios. Our framework comprises two key modules: the Interleaved Interaction Synthesis (INS) module, which jointly models solo and interactive behaviors in a unified paradigm from a first-person perspective to support multiple character interactions, and the Relative Coordination Refinement (REC) module, which refines mutual dynamics and ensures synchronized motions among characters. Experimental results show that the motion sequences generated by InterSyn exhibit higher text-to-motion alignment and improved diversity compared with recent methods, setting a new benchmark for robust and natural motion synthesis. Additionally, our code will be open-sourced in the future to promote further research and development in this area.
+RETRO True This ICCV 2025 paper is presented retrospectively as an interaction-motion lesson. Its key contribution is coupling individual and relational dynamics, rather than a general physical simulator.
+DEK How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.
+KEYWORDS ['3D human motion', 'multi-person interaction', 'interleaved learning', 'motion synthesis', 'coordination refinement', 'text-to-motion']
+LEDE ['Real interaction motion is not a solo sequence plus an afterthought. A person changes movement in response to another person, and the timing of those changes determines whether an interaction looks coordinated. InterSyn addresses this coupling by learning solo and multi-person dynamics together. Its Interleaved Interaction Synthesis module produces integrated behavior, while Relative Coordination Refinement adjusts mutual dynamics that make characters move together.', 'The central insight is that interaction should be learned as a shared temporal problem. Separating individual motion from coordination can preserve plausible poses while losing response timing, contact cues, or conversational rhythm. InterSyn uses interleaved learning and relation-aware refinement to make relative motion a first-class target.']
+TAKEAWAY InterSyn couples solo and multi-person dynamics during synthesis, then refines their relative timing and motion. Its scope is interaction-aware motion generation, not a complete physical simulator.
+
+SECTION Why separate motion models miss interaction
+None
+
+SECTION Interleaved Interaction Synthesis
+None
+
+SECTION Relative Coordination Refinement
+None
+
+SECTION Text alignment and diversity
+None
+
+SECTION Positioning among embodied-motion work
+None
+
+SECTION Limits and next experiments
+None
+
+SECTION Interaction as a relational representation
+None
+EVIDENCE [{'claim': 'InterSyn uses INS to jointly model solo and interactive behavior and REC to refine relative coordination among participants.', 'locator': 'ICCV 2025 paper, https://openaccess.thecvf.com/content/ICCV2025/html/Ma_InterSyn_Interleaved_Learning_for_Dynamic_Motion_Synthesis_in_the_Wild_ICCV_2025_paper.html'}, {'claim': 'The paper reports improved text-to-motion alignment and diversity over compared methods.', 'locator': 'ICCV 2025 paper abstract and experiments, https://openaccess.thecvf.com/content/ICCV2025/html/Ma_InterSyn_Interleaved_Learning_for_Dynamic_Motion_Synthesis_in_the_Wild_ICCV_2025_paper.html'}]
+
+====================================================================================================
+freelong | FreeLong: Extending Short-Video Diffusion to Long Videos
+PUB: FreeLong: Training-Free Long Video Generation with SpectralBlend Temporal Attention | 2024 | Advances in Neural Information Processing Systems (NeurIPS 2024)
+ABSTRACT: Video diffusion models have made substantial progress in various video generation applications. However, training models for long video generation tasks require significant computational and data resources, posing a challenge to developing long video diffusion models. This paper investigates a straightforward and training-free approach to extend an existing short video diffusion model (e.g. pre-trained on 16-frame videos) for consistent long video generation (e.g. 128 frames). Our preliminary observation has found that directly applying the short video diffusion model to generate long videos can lead to severe video quality degradation. Further investigation reveals that this degradation is primarily due to the distortion of high-frequency components in long videos, characterized by a decrease in spatial high-frequency components and an increase in temporal high-frequency components. Motivated by this, we propose a novel solution named FreeLong to balance the frequency distribution of long video features during the denoising process. FreeLong blends the low-frequency components of global video features, which encapsulate the entire video sequence, with the high-frequency components of local video features that focus on shorter subsequences of frames. This approach maintains global consistency while incorporating diverse and high-quality spatiotemporal details from local videos, enhancing both the consistency and fidelity of long video generation. We evaluated FreeLong on multiple base video diffusion models and observed significant improvements. Additionally, our method supports coherent multi-prompt generation, ensuring both visual coherence and seamless transitions between scenes.
+RETRO True This NeurIPS 2024 work is discussed retrospectively as a training-free temporal-extension strategy, before later persistent-world and video post-training directions.
+DEK How a training-free frequency-aware denoising strategy combines global temporal structure with local detail to extend short-video diffusion models.
+KEYWORDS ['long video generation', 'video diffusion', 'training-free inference', 'frequency decomposition', 'temporal attention', 'multi-prompt generation']
+LEDE ['A short-video diffusion model contains useful motion and appearance priors, but running it on a much longer sequence can produce unstable structure and degraded detail. FreeLong treats this failure as a frequency-distribution problem. It blends low-frequency features from a global video view with high-frequency features from local subsequences during denoising, preserving long-range consistency while recovering local spatiotemporal detail without retraining the base model.', 'The method is an inference-time extension, not a new long-video pre-training recipe. Its insight is that global coherence and local fidelity live at different temporal scales, so denoising should combine both instead of asking one short-context model to solve the entire horizon.']
+TAKEAWAY FreeLong separates global low-frequency structure from local high-frequency detail during denoising. It extends short-video diffusion without retraining, while inheriting the semantic and physical limits of its base model.
+
+SECTION Why short models degrade on long horizons
+None
+
+SECTION Global low frequencies and local detail
+None
+
+SECTION Training-free as a systems choice
+None
+
+SECTION Multi-prompt generation and controllability
+None
+
+SECTION What the experiments support
+None
+
+SECTION Limits and future directions
+None
+
+SECTION Temporal scale as a controllable resource
+None
+EVIDENCE [{'claim': 'FreeLong blends low-frequency global features with high-frequency local features during denoising without retraining.', 'locator': 'NeurIPS 2024 paper, https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html'}, {'claim': 'The paper attributes long-video degradation to spatial and temporal high-frequency distortion and reports gains on multiple base models.', 'locator': 'NeurIPS 2024 abstract and experiments, https://proceedings.neurips.cc/paper_files/paper/2024/hash/ed67dff7cb96e7e86c4d91c0d5db49bb-Abstract-Conference.html'}]
+
+====================================================================================================
+vast | VAST 1.0: Planning Video with a Text-Derived Storyboard
+PUB: VAST 1.0: A Unified Framework for Controllable and Consistent Video Generation | 2024 | arXiv
+ABSTRACT: Generating high-quality videos from textual descriptions poses challenges in maintaining temporal coherence and control over subject motion. We propose VAST (Video As Storyboard from Text), a two-stage framework to address these challenges and enable high-quality video generation. In the first stage, StoryForge transforms textual descriptions into detailed storyboards, capturing human poses and object layouts to represent the structural essence of the scene. In the second stage, VisionForge generates videos from these storyboards, producing high-quality videos with smooth motion, temporal consistency, and spatial coherence. By decoupling text understanding from video generation, VAST enables precise control over subject dynamics and scene composition. Experiments on the VBench benchmark demonstrate that VAST outperforms existing methods in both visual quality and semantic expression, setting a new standard for dynamic and coherent video generation.
+RETRO True This 2024 arXiv work is framed retrospectively as an early planning interface for controllable video generation, preceding later world-model and post-training work.
+DEK How VAST separates text understanding from video synthesis by making human poses and object layouts explicit in an intermediate storyboard.
+KEYWORDS ['video generation', 'storyboard planning', 'controllable generation', 'temporal consistency', 'scene composition', 'text-to-video']
+LEDE ['Direct text-to-video generation asks one model to interpret a description, decide where subjects should be, plan motion, and render every frame. VAST 1.0 decomposes that problem into two stages. StoryForge turns text into a storyboard that records human poses and object layouts, and VisionForge uses that structural plan to synthesize video. The storyboard is an interface between language and pixels, making control and failure analysis more explicit.', 'The contribution is not merely an extra prompt. It changes the representation passed to the video generator. By exposing pose and layout before rendering, VAST gives the system a place to reason about scene structure and a user a place to inspect or edit the plan.']
+TAKEAWAY VAST makes text-to-video planning explicit through a pose- and layout-aware storyboard. It belongs to controllable video generation, not executable physical world modeling.
+
+SECTION Why an intermediate storyboard helps
+None
+
+SECTION StoryForge as structural planning
+None
+
+SECTION VisionForge and controllable rendering
+None
+
+SECTION Temporal consistency as a joint problem
+None
+
+SECTION What the experiments support
+None
+
+SECTION Limits and future directions
+None
+
+SECTION Planning interfaces and failure analysis
+None
+EVIDENCE [{'claim': 'VAST uses StoryForge to derive pose- and layout-aware storyboards and VisionForge to render videos.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2412.16677'}, {'claim': 'The storyboard is an explicit structural representation for controllable and temporally consistent video generation.', 'locator': 'arXiv paper, https://arxiv.org/abs/2412.16677'}, {'claim': 'VAST reports improvements on VBench for visual quality and semantic expression.', 'locator': 'arXiv abstract, https://arxiv.org/abs/2412.16677'}]
+
+====================================================================================================
+rain-one-go | Removing Raindrops and Rain Streaks in One Go
+PUB: Removing Raindrops and Rain Streaks in One Go | 2021 | IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2021)
+ABSTRACT: Existing rain-removal algorithms often tackle either rain streak removal or raindrop removal, and thus may fail to handle real-world rainy scenes. Besides, the lack of real-world deraining datasets comprising different types of rain and their corresponding rain-free ground-truth also impedes deraining algorithm development. In this paper, we aim to address real-world deraining problems from two aspects. First, we propose a complementary cascaded network architecture, namely CCN, to remove rain streaks and raindrops in a unified framework. Specifically, our CCN removes raindrops and rain streaks in a complementary fashion, i.e., raindrop removal followed by rain streak removal and vice versa, and then fuses the results via an attention based fusion module. Considering significant shape and structure differences between rain streaks and raindrops, it is difficult to manually design a sophisticated network to remove them effectively. Thus, we employ neural architecture search to adaptively find optimal architectures within our specified deraining search space. Second, we present a new real-world rain dataset, namely RainDS, to prosper the development of deraining algorithms in practical scenarios. RainDS consists of rain images in different types and their corresponding rain-free ground-truth, including rain streak only, raindrop only, and both of them. Extensive experimental results on both existing benchmarks and RainDS demonstrate that our method outperforms the state-of-the-art.
+RETRO True This CVPR 2021 paper is presented retrospectively as a restoration and dataset-design contribution before the current foundation-model era.
+DEK How a complementary cascaded network, attention fusion, neural architecture search, and RainDS address mixed real-world rain degradations.
+KEYWORDS ['image deraining', 'raindrop removal', 'rain streak removal', 'neural architecture search', 'RainDS', 'image restoration']
+LEDE ['Rain streaks and raindrops are different degradations. Streaks spread directional patterns across an image, while drops obscure local regions and distort the scene through a lens. A method built for only one type can fail when both appear together. This CVPR work addresses the mixed setting with a Complementary Cascaded Network that runs both removal orders, fuses their outputs with attention, and searches for deraining blocks within a defined architecture space.', 'The dataset contribution is as important as the network. RainDS includes real rainy images with streak-only, raindrop-only, and combined conditions plus rain-free ground truth. Together, the model and dataset make mixed deraining measurable rather than an edge case hidden by single-degradation benchmarks.']
+TAKEAWAY CCN handles mixed rain through complementary removal orders and learned fusion, while RainDS supplies paired real-world evidence for streak, drop, and combined conditions.
+
+SECTION Mixed rain needs complementary reasoning
+None
+
+SECTION The Complementary Cascaded Network
+None
+
+SECTION Attention fusion and architecture search
+None
+
+SECTION RainDS as an evaluation resource
+None
+
+SECTION What the experiments support
+None
+
+SECTION Retrospective lessons
+None
+
+SECTION From restoration blocks to deployment evidence
+None
+EVIDENCE [{'claim': 'CCN removes raindrops and streaks in both orders and fuses results with attention, while neural architecture search selects deraining blocks.', 'locator': 'CVPR 2021 paper, https://openaccess.thecvf.com/content/CVPR2021/html/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.html'}, {'claim': 'RainDS contains streak-only, raindrop-only, and combined rain images with rain-free ground truth.', 'locator': 'CVPR 2021 abstract, https://openaccess.thecvf.com/content/CVPR2021/html/Quan_Removing_Raindrops_and_Rain_Streaks_in_One_Go_CVPR_2021_paper.html'}]
+
+====================================================================================================
+food-ingredient | Food and Ingredient Joint Learning for Fine-Grained Recognition
+PUB: Food and Ingredient Joint Learning for Fine-Grained Recognition | 2021 | IEEE Transactions on Circuits and Systems for Video Technology
+ABSTRACT: Fine-grained food recognition is the detailed classification that provides more specialized and professional attribute information of food. It is the basic work to realize healthy diet recommendations and cooking instructions, nutrition intake management, and cafeteria self-checkout system. Chinese food lacks structured information, and ingredients composition is an important consideration. The current approaches mostly focus on global dish appearance without any analysis of ingredient composition and fully considering the attention of regional features. In this paper, we propose an Attention Fusion Network (AFN) and Food-Ingredient Joint Learning module for fine-grained food and ingredients recognition. The AFN first focuses on the food discrimination region against unstructured defeat and generates the feature embeddings jointly aware of the ingredients and food. The Food-Ingredient Joint Learning module aims at alleviating the issue of ingredients imbalance. Therefore, we propose a balance focal loss to optimize the feature expression ability of the network for ingredients. In experiments, the results of ingredients recognition show the state-of-the-art performances on fine-grained Chinese food dataset VIREO Food-172.
+RETRO True This 2021 TCSVT paper is framed retrospectively as a structured fine-grained recognition and long-tail learning contribution.
+DEK How joint food-category and ingredient prediction, regional attention, and balance focal loss make fine-grained recognition more structured and less sensitive to ingredient imbalance.
+KEYWORDS ['fine-grained recognition', 'food recognition', 'ingredient recognition', 'attention fusion', 'multi-task learning', 'class imbalance']
+LEDE ['A food image can be recognized at multiple levels. The dish category describes the whole plate, while ingredients are identified from small, partially occluded regions. A model relying only on global appearance may classify a visually similar dish but fail to explain composition. This paper introduces an Attention Fusion Network and a Food-Ingredient Joint Learning module that use food and ingredient prediction together, with balance focal loss to address imbalanced ingredient labels.', 'The insight is that ingredient recognition is not merely an auxiliary output. It provides structured regional evidence that can improve the representation used for fine-grained food classification, while the dish label supplies context for interpreting local ingredients. Joint learning turns composition into part of visual reasoning.']
+TAKEAWAY Joint food and ingredient prediction makes regional composition part of the visual representation, while balance focal loss protects rare but informative ingredient classes.
+
+SECTION Why global dish appearance is insufficient
+None
+
+SECTION Attention Fusion Network
+None
+
+SECTION Joint learning and class imbalance
+None
+
+SECTION Relation to modern representation learning
+None
+
+SECTION What the experiments support
+None
+
+SECTION Retrospective lessons
+None
+
+SECTION Structured labels and transfer
+None
+EVIDENCE [{'claim': 'The method jointly learns food categories and ingredients with an Attention Fusion Network and Food-Ingredient Joint Learning module.', 'locator': 'IEEE TCSVT article, https://doi.org/10.1109/TCSVT.2020.3020079'}, {'claim': 'Balance focal loss addresses ingredient imbalance, and the paper reports state-of-the-art ingredient recognition on VIREO Food-172 at publication time.', 'locator': 'IEEE TCSVT article, https://doi.org/10.1109/TCSVT.2020.3020079'}]

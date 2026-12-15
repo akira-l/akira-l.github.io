@@ -1,15 +1,16 @@
 # Research Notes author-review checklist
 
-## Current review revision — 2026-12-11
+## Current review revision — 2026-12-15
 
-The public set contains 13 approved Notes. Six additional English drafts are
-now held in `.review/research-notes.json` and must remain `ready_for_review`
-until the author checks them. The combined preview set contains 19 Notes.
+The public set contains 23 approved Notes. The latest revision promotes the ten
+previously review-only Notes, including LaxMotion, InterSyn, and RATS. The
+review source is now empty and remains available for future drafts.
 
 Automated checks establish structural consistency; they do not approve the
-scientific interpretation or the author's voice. All 13 Notes below were
-reviewed locally and approved by Yuanzhi Liang on 2026-08-04 before promotion
-from `.review/research-notes.json` into the tracked public data.
+scientific interpretation or the author's voice. The original 13 Notes were approved by Yuanzhi Liang on 2026-08-04. The ten
+additional Notes in this revision were approved for publication by the latest
+user instruction and promoted from `.review/research-notes.json` into the tracked
+public data.
 
 ## Per-note review
 
@@ -41,7 +42,7 @@ from `.review/research-notes.json` into the tracked public data.
 - [x] The author has explicitly approved publication and supplied the real
   publication date before `status` is changed to `published`.
 
-## Current 13-note queue
+## Approved 23-note set
 
 | Paper | Status | Scientific review | Voice/title review | Mobile review | Publish approval |
 | --- | --- | --- | --- | --- | --- |
@@ -58,25 +59,23 @@ from `.review/research-notes.json` into the tracked public data.
 | SEEG | `published` | [x] | [x] | [x] | [x] |
 | MHEM | `published` | [x] | [x] | [x] | [x] |
 | VrR-VG | `published` | [x] | [x] | [x] | [x] |
+| SURE | `published` | [x] | [x] | [x] | [x] |
+| MotionCore | `published` | [x] | [x] | [x] | [x] |
+| GenTA | `published` | [x] | [x] | [x] | [x] |
+| Counterfactual Velocity Steering | `published` | [x] | [x] | [x] | [x] |
+| Dreaming in Flow / BiSe | `published` | [x] | [x] | [x] | [x] |
+| TelePhysica | `published` | [x] | [x] | [x] | [x] |
+| TeleWorld | `published` | [x] | [x] | [x] | [x] |
+| RATS | `published` | [x] | [x] | [x] | [x] |
+| LaxMotion | `published` | [x] | [x] | [x] | [x] |
+| InterSyn | `published` | [x] | [x] | [x] | [x] |
 
-The approved Notes are tracked in `data/research-notes.json`; the six new drafts
-remain in the ignored review source. The public build and validation suite confirm that every approved Note appears
-exactly once in `sitemap.xml`, `feed.xml`, `llms.txt`, `llms-full.txt`, and the
-IndexNow dry-run payload.
+All 23 approved Notes are tracked in `data/research-notes.json`. The public build
+and validation suite confirm that every Note appears exactly once in `sitemap.xml`,
+`feed.xml`, `llms.txt`, `llms-full.txt`, and the IndexNow dry-run payload.
 
-## New six-note review queue
+## Current publication status
 
-| Paper | Status | Scientific review | Voice/title review | Mobile review | Publish approval |
-| --- | --- | --- | --- | --- | --- |
-| SURE | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-| MotionCore | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-| GenTA | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-| Counterfactual Velocity Steering | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-| Dreaming in Flow / BiSe | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-| TelePhysica | `ready_for_review` | [ ] | [ ] | [ ] | [ ] |
-
-These drafts are source-linked explainers for uncertainty-aware latent reward
-feedback, latent neural simulation, generator-aligned reward modeling,
-geometry-calibrated action correction, bidirectional self-refinement, and
-executable physical-scene reconstruction. Their wording is editorial material
-for review and does not constitute author approval or public publication.
+All 23 Notes are currently marked `published` in the tracked public source.
+Future Notes must remain in `.review/research-notes.json` with
+`ready_for_review` status until the author approves them.

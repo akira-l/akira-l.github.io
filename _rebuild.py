@@ -83,7 +83,7 @@ def meta_description(value: str, limit: int = 180) -> str:
 def paper_page_title(paper: dict[str, Any], language: str) -> str:
     """Keep paper titles descriptive while preserving a compact search snippet."""
     if language != "en":
-        return f"{paper['short_title']} | 论文解读 | 梁远智"
+        return f"{paper['short_title']} | 论文解读 "
     suffix = " | Paper overview | Yuanzhi Liang"
     label_budget = 100 - len(suffix)
     full_title = paper["title"]
@@ -433,6 +433,21 @@ def highwire_meta(paper: dict[str, Any]) -> str:
         f'  <meta name="citation_keywords" content="{esc("; ".join(paper["keywords"]))}">',
         f'  <meta name="citation_abstract" content="{esc(paper["abstract"])}">',
     ]
+    # Expose repository-provided full-text locators through Highwire metadata.
+    # This helps scholarly crawlers connect the canonical record to the paper
+    # HTML/PDF without duplicating bibliographic data in another source file.
+    pdf_link = next(
+        (link["url"] for link in paper.get("links", []) if link.get("label", "").lower() == "pdf"),
+        None,
+    )
+    html_link = next(
+        (link["url"] for link in paper.get("links", []) if link.get("label", "").lower() == "html"),
+        None,
+    )
+    if pdf_link:
+        lines.append(f'  <meta name="citation_pdf_url" content="{esc(pdf_link)}">')
+    if html_link:
+        lines.append(f'  <meta name="citation_fulltext_html_url" content="{esc(html_link)}">')
     if paper["kind"] == "journal":
         lines.append(
             f'  <meta name="citation_journal_title" content="{esc(citation_container(paper))}">'
@@ -885,9 +900,9 @@ def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, 
     home_label = "Home" if language == "en" else "主页"
     collection_label = "Publications" if language == "en" else "论文"
     description = (
-        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning."
+        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, 3D human motion generation, virtual human synthesis, and multimodal learning."
         if language == "en"
-        else "梁远智关于物理智能、世界模型、视频扩散后训练、虚拟人合成、三维动作和多模态学习的论文与解读。"
+        else "关于物理智能、世界模型、视频扩散后训练、三维人体动作生成、虚拟人合成和多模态学习的论文与解读。"
     )
     latest = max(paper["source_checked"] for paper in papers)
     return {
@@ -897,7 +912,7 @@ def collection_schema(papers: list[dict[str, Any]], language: str) -> dict[str, 
                 "@type": "CollectionPage",
                 "@id": f"{url}#collection",
                 "url": url,
-                "name": "Publications by Yuanzhi Liang" if language == "en" else "梁远智的论文与解读",
+                "name": "Publications by Yuanzhi Liang" if language == "en" else "论文与解读",
                 "description": description,
                 "dateModified": latest,
                 "inLanguage": "en" if language == "en" else "zh-CN",
@@ -959,12 +974,12 @@ def render_collection(
     title = (
         "Publications | Physical AI, World Models & Video Diffusion | Yuanzhi Liang"
         if is_en
-        else "论文与解读 | 物理智能、世界模型与视频扩散后训练 | 梁远智"
+        else "论文与解读 | 物理智能、世界模型与视频扩散后训练 "
     )
     desc = (
-        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning."
+        "Publications by Yuanzhi Liang on physical AI, world models, video diffusion post-training, 3D human motion generation, virtual human synthesis, and multimodal learning."
         if is_en
-        else "梁远智关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作和多模态学习的论文目录与中文解读，包含摘要和引用。"
+        else "关于物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、三维人体动作生成和多模态学习的论文目录与中文解读，包含摘要和引用。"
     )
     desc = meta_description(desc)
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -1016,9 +1031,9 @@ def render_collection(
     labels = {
         "heading": "Publications" if is_en else "论文与解读",
         "intro": (
-            "Browse publications on physical AI, world models, video diffusion post-training, virtual human synthesis, 3D motion, and multimodal learning. Every page includes sources and citations."
+            "Browse publications on physical AI, world models, video diffusion post-training, 3D human motion generation, virtual human synthesis, and multimodal learning. Every page includes sources and citations."
             if is_en
-            else "按年份浏览物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、多模态学习和三维人体动作论文。每篇页面包含摘要、解读、来源和引用下载。"
+            else "按年份浏览物理智能、世界模型、视频扩散后训练、视觉偏好优化、奖励建模、多模态学习和三维人体动作生成论文。每篇页面包含摘要、解读、来源和引用下载。"
         ),
         "search": "Search title, author, venue, or topic" if is_en else "搜索标题、作者、会议或主题",
         "count": f"{len(papers)} records" if is_en else f"共 {len(papers)} 条",
@@ -1373,6 +1388,10 @@ def research_notes_collection_schema(
     notes: list[dict[str, Any]], papers_by_slug: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
     url = f"{BASE_URL}/research-notes/"
+    latest = max(
+        (note.get("published_on") or note.get("drafted_on") or "")
+        for note in notes
+    )
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -1382,6 +1401,7 @@ def research_notes_collection_schema(
                 "url": url,
                 "name": "Research Notes by Yuanzhi Liang",
                 "description": "Source-linked Research Notes on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.",
+                "dateModified": latest,
                 "inLanguage": "en",
                 "isPartOf": {"@id": WEBSITE_ID},
                 "about": {"@id": PERSON_ID},
@@ -1462,8 +1482,11 @@ def render_research_notes_collection(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Notes | Yuanzhi Liang</title>
   <meta name="description" content="Source-linked Research Notes by Yuanzhi Liang on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.">
-  <meta name="robots" content="{robots}">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="{robots},max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="{url}">
+  <link rel="alternate" type="application/atom+xml" title="Yuanzhi Liang research updates" href="/feed.xml">
+  <link rel="alternate" type="text/plain" title="Plain-text research index" href="/llms.txt">
   <link rel="license" href="{CC_BY_URL}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research Notes | Yuanzhi Liang">
@@ -1471,10 +1494,14 @@ def render_research_notes_collection(
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE_URL}/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1359">
+  <meta property="og:site_name" content="Yuanzhi Liang">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Research Notes | Yuanzhi Liang">
   <meta name="twitter:description" content="Source-linked Research Notes by Yuanzhi Liang on world models, video diffusion post-training, visual preference optimization, reward modeling, and embodied interaction.">
   <meta name="twitter:image" content="{BASE_URL}/img/liangyzh.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Yuanzhi Liang">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
 {json_script(schema)}
@@ -1519,7 +1546,7 @@ def research_hub_schema(
                 "description": content.get("meta_description", content["dek"]) if content else (
                     "Research paths by Yuanzhi Liang."
                     if language == "en"
-                    else "梁远智的研究方向。"
+                    else "研究方向。"
                 ),
                 **({"dateModified": hub["published_on"]} if hub and hub.get("published_on") else {}),
                 "inLanguage": "en" if language == "en" else "zh-CN",
@@ -1697,8 +1724,8 @@ def render_research_hub(
         title = content.get("meta_title", f"{content['title']} | Yuanzhi Liang")
         description = meta_description(content.get("meta_description", content["dek"]))
     else:
-        title = "Research | Yuanzhi Liang" if is_en else "研究方向 | 梁远智"
-        description = "Research paths by Yuanzhi Liang." if is_en else "梁远智的研究方向。"
+        title = "Research | Yuanzhi Liang" if is_en else "研究方向 "
+        description = "Research paths by Yuanzhi Liang." if is_en else "研究方向。"
         body = (
             "<header class=\"research-hero\"><p class=\"eyebrow\">Research map</p><h1>Research</h1>"
             "<p class=\"research-dek\">The research-path overview is under author review.</p></header>"
@@ -2841,6 +2868,16 @@ def render_homepage_research(
     papers_by_slug = {paper["slug"]: paper for paper in papers}
     notes_by_slug = {note["paper_slug"]: note for note in notes}
     memberships = path_memberships(paths)
+    homepage_focus_labels = {
+        "telephysica": "Physical AI & physical world models",
+        "motioncore": "Physical AI & neural simulation",
+        "uni-inter": "Semantic motion & embodied interaction",
+        "teleworld": "World models & video generation",
+        "teleboost": "Video model post-training",
+        "vipo": "Trustworthy post-training & credit assignment",
+        "genta": "Data curation for visual post-training",
+        "bise": "RSI & self-improving multimodal models",
+    }
     areas = []
     item_lists = []
     for area in homepage["en"]["areas"]:
@@ -2850,13 +2887,35 @@ def render_homepage_research(
             paper = papers_by_slug[slug]
             note = notes_by_slug.get(slug)
             path_links = "".join(
-                f'<a class="homepage-paper-path" href="{research_path_url(path, "en")}">'
+                f'<a class="homepage-paper-context-link homepage-paper-path" href="{research_path_url(path, "en")}">'
                 f'{esc(path["en"]["short_title"])}</a>'
                 for path, _member in memberships.get(slug, [])
             )
-            note_link = (
-                f'<a class="homepage-paper-note" href="{research_note_url(note)}">Research Note</a>'
-                if note
+            if note:
+                note_link = (
+                    f'<a class="homepage-paper-context-link homepage-paper-note" href="{research_note_url(note)}">'
+                    f'{"Read the Research Note" if note["status"] == "published" else "Open Research Note draft"}</a>'
+                )
+            else:
+                note_link = '<span class="homepage-paper-note-status">Research Note in author review</span>'
+            note_row = (
+                f'<div class="homepage-context-group"><span class="homepage-context-label">Research Note</span>'
+                f'<div class="homepage-context-links">{note_link}</div></div>'
+            )
+            path_row = (
+                f'<div class="homepage-context-group"><span class="homepage-context-label">Research path</span>'
+                f'<div class="homepage-context-links">{path_links}</div></div>'
+                if path_links
+                else ""
+            )
+            focus_row = (
+                f'<div class="homepage-context-group"><span class="homepage-context-label">Research focus</span>'
+                f'<div class="homepage-context-links"><span class="homepage-paper-focus">'
+                f'{esc(homepage_focus_labels.get(slug, area["title"]))}</span></div></div>'
+            )
+            context_row = (
+                f'<div class="homepage-paper-context" aria-label="Research links">{focus_row}{note_row}{path_row}</div>'
+                if focus_row or note_row or path_row
                 else ""
             )
             primary_link = primary_url(paper)
@@ -2877,8 +2936,9 @@ def render_homepage_research(
                 f'''<article class="homepage-paper-card">
   <h4><a href="{page_url(paper, "en")}">{esc(paper["title"])}</a></h4>
   <p class="homepage-paper-meta">{esc(venue_line(paper, "en"))}</p>
-  <p>{esc(paper["en"]["summary"])}</p>
-  <p class="homepage-paper-links"><a class="homepage-paper-overview" href="{page_url(paper, "en")}">Paper overview</a>{project_anchor}<a href="{esc(primary_link)}" target="_blank" rel="noopener noreferrer">Primary paper</a>{note_link}{path_links}</p>
+  <p class="homepage-paper-summary">{esc(paper["en"]["summary"])}</p>
+  <div class="homepage-paper-actions" aria-label="Paper resources"><a class="homepage-paper-overview" href="{page_url(paper, "en")}">Paper overview</a>{project_anchor}<a href="{esc(primary_link)}" target="_blank" rel="noopener noreferrer">Primary paper</a></div>
+  {context_row}
 </article>'''
             )
             item_elements.append(
@@ -3210,8 +3270,8 @@ def validate_research_notes(
     notes = data.get("notes")
     if data.get("schema_version") != 1 or not isinstance(notes, list):
         raise ValueError("data/research-notes.json must use schema_version 1 and contain notes")
-    if len(notes) > 19:
-        raise ValueError(f"expected at most 19 Research Notes, found {len(notes)}")
+    if len(notes) > 23:
+        raise ValueError(f"expected at most 23 Research Notes, found {len(notes)}")
     if expected_count is not None and len(notes) != expected_count:
         raise ValueError(f"expected {expected_count} Research Notes, found {len(notes)}")
     required = {
@@ -3704,7 +3764,7 @@ def main() -> int:
         notes = validate_research_notes(
             {"schema_version": 1, "notes": merge_unique_records(public_notes, review_notes, "paper_slug", "Research Note")},
             papers_by_slug,
-            expected_count=19,
+            expected_count=23,
         )
         if REVIEW_PATHS_PATH.exists():
             review_path_data = json.loads(REVIEW_PATHS_PATH.read_text(encoding="utf-8"))

@@ -40,6 +40,7 @@
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="visual generation; GRPO; reward uncertainty; Bayesian prior; semantic alignment">
   <meta name="citation_abstract" content="Group Relative Policy Optimization (GRPO) has emerged as an effective and lightweight framework for post-training visual generative models. However, its performance is fundamentally limited by the ambiguity of textual visual correspondence: a single prompt may validly describe diverse visual outputs, and a single image or video may support multiple equally correct interpretations. This many to many relationship leads reward models to generate uncertain and weakly discriminative signals, causing GRPO to underutilize reliable feedback and overfit noisy ones. We introduce Bayesian Prior-Guided Optimization (BPGO), a novel extension of GRPO that explicitly models reward uncertainty through a semantic prior anchor. BPGO adaptively modulates optimization trust at two levels: inter-group Bayesian trust allocation emphasizes updates from groups consistent with the prior while down-weighting ambiguous ones, and intra-group prior-anchored renormalization sharpens sample distinctions by expanding confident deviations and compressing uncertain scores. Across both image and video generation tasks, BPGO delivers consistently stronger semantic alignment, enhanced perceptual fidelity, and faster convergence than standard GRPO and recent variants.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2511.18919">
   <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
   <meta name="citation_firstpage" content="34408">
   <meta name="citation_lastpage" content="34417">
@@ -243,7 +244,7 @@
 
 <section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/bpgo/">Read the long-form Research Note: BPGO: Learning What to Trust under Reward Uncertainty</a></p></section>
 
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Core work</span><p>BPGO uses a semantic prior to weight group-level and within-group reward comparisons, reducing the influence of comparisons judged to be uncertain.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Post-Training &amp; Credit Assignment</a><span class="path-role">Core work</span><p>BPGO uses a semantic prior to weight group-level and within-group reward comparisons, reducing the influence of comparisons judged to be uncertain.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>

@@ -62,6 +62,7 @@
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="4D world model; video generation; dynamic reconstruction; long-term memory; real-time synthesis">
   <meta name="citation_abstract" content="World models aim to endow AI systems with the ability to represent, generate, and interact with dynamic environments in a coherent and temporally consistent manner. While recent video generation models have demonstrated impressive visual quality, they remain limited in real-time interaction, long-horizon consistency, and persistent memory of dynamic scenes, hindering their evolution into practical world models. In this report, we present TeleWorld, a real-time multimodal 4D world modeling framework that unifies video generation, dynamic scene reconstruction, and long-term world memory within a closed-loop system. TeleWorld introduces a novel generation-reconstruction-guidance paradigm, where generated video streams are continuously reconstructed into a dynamic 4D spatio-temporal representation, which in turn guides subsequent generation to maintain spatial, temporal, and physical consistency. To support long-horizon generation with low latency, we employ an autoregressive diffusion-based video model enhanced with Macro-from-Micro Planning (MMPL)--a hierarchical planning method that reduces error accumulation from frame-level to segment-level-alongside efficient Distribution Matching Distillation (DMD), enabling real-time synthesis under practical computational budgets. Our approach achieves seamless integration of dynamic object modeling and static scene representation within a unified 4D framework, advancing world models toward practical, interactive, and computationally accessible systems. Extensive experiments demonstrate that TeleWorld achieves strong performance in both static and dynamic world understanding, long-term consistency, and real-time generation efficiency, positioning it as a practical step toward interactive, memory-enabled world models for multimodal generation and embodied intelligence.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2601.00051">
   <meta name="citation_arxiv_id" content="2601.00051">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -348,9 +349,9 @@
         <p>TeleWorld links video generation with persistent 4D world reconstruction, using accumulated scene state to guide long-horizon multimodal synthesis.</p>
       </section>
 
+<section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/teleworld/">Read the long-form Research Note: TeleWorld: Persistent 4D World Modeling for Long-Horizon Video Synthesis</a></p></section>
 
-
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Video Generation and World Models</a><span class="path-role">Core work</span><p>TeleWorld closes a loop between video generation, dynamic reconstruction, and persistent 4D memory so later synthesis can depend on an accumulated world state.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Physical AI, World Models &amp; Video Generation</a><span class="path-role">Core work</span><p>TeleWorld closes a loop between video generation, dynamic reconstruction, and persistent 4D memory so later synthesis can depend on an accumulated world state.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>

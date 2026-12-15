@@ -24,7 +24,7 @@ EXPECTED_PATHS = {
     },
     "trustworthy-visual-post-training": {
         "vrr-vg", "elp", "mhem", "icocap", "vipo",
-        "bpgo", "taros", "otca", "rats", "teleboost", "sure", "genta", "bise",
+        "bpgo", "taros", "otca", "rats", "sure", "genta", "bise",
     },
     "semantic-motion-embodied-interaction": {
         "seeg", "maal", "intersyn", "uni-inter", "laxmotion",
@@ -189,8 +189,8 @@ def main() -> int:
                 errors.append("published homepage still contains Embodied Brains")
             if "Embodied Motion" in homepage_text:
                 errors.append("published homepage still contains the old Embodied Motion label")
-            if "Physical AI, World Models &amp; Embodied Interaction" not in homepage_text:
-                errors.append("published homepage is missing the Embodied Interaction area label")
+            if "Physical AI &amp; Physical World Models" not in homepage_text:
+                errors.append("published homepage is missing the physical-world-model area label")
             if "My research lies at the intersection of computer vision" not in homepage_text:
                 errors.append("published homepage is missing the aligned research profile")
             if "My research lies at the intersection of computer vision" not in (ROOT / "research" / "index.html").read_text(encoding="utf-8"):

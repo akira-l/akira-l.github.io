@@ -20,11 +20,10 @@ from tests.validate_site import graph_types, parse_page  # noqa: E402
 EXPECTED_SLUGS = {
     "teleboost", "vipo", "bpgo", "otca", "taros", "uni-inter",
     "anteval", "maal", "icocap", "elp", "seeg", "mhem", "vrr-vg",
-}
-REVIEW_SLUGS = {
     "sure", "motioncore", "genta", "counterfactual-velocity-steering",
-    "bise", "telephysica",
+    "bise", "telephysica", "teleworld", "rats", "laxmotion", "intersyn",
 }
+REVIEW_SLUGS = set()
 PROTECTED_KEYS = (
     "title", "dek", "retrospective", "retrospective_context", "keywords",
     "lede", "takeaway", "sections", "evidence",
@@ -214,14 +213,14 @@ def main() -> int:
                     ),
                 },
                 papers_by_slug,
-                expected_count=19,
+                    expected_count=23,
             )
         except ValueError as exc:
             print(f"Review Research Note validation failed: {exc}", file=sys.stderr)
             return 1
         expected_slugs = EXPECTED_SLUGS | REVIEW_SLUGS
         if {note["paper_slug"] for note in notes} != expected_slugs:
-            errors.append("combined public/review Note slugs differ from the protected 19-note set")
+            errors.append("combined public/review Note slugs differ from the protected 23-note set")
         for note in notes:
             if any(str(year) in note["title"] for year in range(1900, 2100)):
                 errors.append(f"{note['paper_slug']}: Research Note title foregrounds a year")

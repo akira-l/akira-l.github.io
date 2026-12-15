@@ -90,8 +90,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
       },
       "names": {
-        "en": "Video Generation and World Models",
-        "zh-CN": "视频生成与世界模型"
+        "en": "Physical AI, World Models & Video Generation",
+        "zh-CN": "物理智能、世界模型与视频生成"
       },
       "relationship": {
         "en": "TaRoS keeps composite video rewards informative when components disagree, group comparisons are sparse, or a metric has saturated during optimization.",
@@ -106,8 +106,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
       },
       "names": {
-        "en": "Trustworthy Visual Generation Post-Training",
-        "zh-CN": "可信视觉生成后训练"
+        "en": "Trustworthy Visual Post-Training & Credit Assignment",
+        "zh-CN": "可信视觉后训练与信用分配"
       },
       "relationship": {
         "en": "TaRoS changes reward-component influence when comparisons become sparse, objectives disagree, or a component saturates as training progresses.",

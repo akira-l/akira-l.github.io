@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reward-Aware Trajectory Shaping for Few-Step Visual Generation | Yuanzhi Liang</title>
+  <meta name="description" content="How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/rats/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/rats/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reward-Aware Trajectory Shaping for Few-Step Visual Generation | Yuanzhi Liang">
+  <meta property="og:description" content="How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/rats/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Reward-Aware Trajectory Shaping for Few-Step Visual Generation | Yuanzhi Liang">
+  <meta name="twitter:description" content="How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/rats/#webpage",
+      "url": "https://akira-l.github.io/research-notes/rats/",
+      "name": "Reward-Aware Trajectory Shaping for Few-Step Visual Generation",
+      "description": "How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/rats/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/rats/#article",
+      "url": "https://akira-l.github.io/research-notes/rats/",
+      "headline": "Reward-Aware Trajectory Shaping for Few-Step Visual Generation",
+      "description": "How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/rats/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/rats/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/rats/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/rats/",
+      "dateModified": "2026-12-15",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "few-step generation",
+        "trajectory distillation",
+        "preference alignment",
+        "reward-aware gating",
+        "diffusion models",
+        "student–teacher training"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/rats/#paper",
+      "url": "https://akira-l.github.io/publications/rats/",
+      "name": "Reward-Aware Trajectory Shaping for Few-step Visual Generation",
+      "headline": "Reward-Aware Trajectory Shaping for Few-step Visual Generation",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Bingyu Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "XueLong Li"
+        }
+      ],
+      "datePublished": "2026",
+      "inLanguage": "en",
+      "keywords": [
+        "few-step generation",
+        "trajectory distillation",
+        "preference alignment",
+        "reward-aware gating",
+        "diffusion models",
+        "student–teacher training"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "ACM Multimedia 2026 (accepted) · 2026 · forthcoming"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/rats/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Reward-Aware Trajectory Shaping for Few-Step Visual Generation",
+          "item": "https://akira-l.github.io/research-notes/rats/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">RATS</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>Reward-Aware Trajectory Shaping for Few-Step Visual Generation</h1>
+      <p class="subtitle">How RATS relaxes rigid teacher imitation by gating trajectory distillation with relative preference rewards, allowing a few-step student to improve beyond a fixed teacher target.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/rats/">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Rui Li, Bingyu Li, Yuanzhi Liang, Haibin Huang, Chi Zhang, XueLong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> ACM Multimedia 2026 (accepted) · 2026 · forthcoming</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">few-step generation</span><span class="tag">trajectory distillation</span><span class="tag">preference alignment</span><span class="tag">reward-aware gating</span><span class="tag">diffusion models</span><span class="tag">student–teacher training</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/video-generation-world-models/">World models &amp; video generation</a><a class="path-chip" href="/research/trustworthy-visual-post-training/">Trustworthy post-training</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#the-teacher-ceiling-in-few-step-distillation">The teacher ceiling in few-step distillation</a></li><li><a href="#horizon-matching-aligns-comparable-states">Horizon matching aligns comparable states</a></li><li><a href="#the-reward-aware-gate">The reward-aware gate</a></li><li><a href="#efficiency-without-extra-test-time-machinery">Efficiency without extra test-time machinery</a></li><li><a href="#what-the-experiments-support">What the experiments support</a></li><li><a href="#limits-and-next-experiments">Limits and next experiments</a></li><li><a href="#beyond-fixed-teacher-imitation">Beyond fixed teacher imitation</a></li><li><a href="#a-practical-analysis-of-rats">A practical analysis of RATS</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>Few-step diffusion models are usually trained to imitate a longer denoising trajectory. That compression is efficient, but it can quietly turn the teacher into a ceiling: the student is rewarded for matching a process whose visual quality may be lower than what a preference signal would favor. Reward-Aware Trajectory Shaping changes the relationship between teacher and student. It aligns trajectories at selected horizons, then decides how strongly to follow the teacher based on their relative reward quality.</p><p>RATS is best understood as conditional distillation. Teacher guidance remains useful when the teacher is better under the chosen reward, but it is relaxed when the student matches or surpasses the teacher. The method preserves few-step inference while making preference alignment part of training rather than an afterthought.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>RATS combines horizon-matched trajectory distillation with a reward-aware gate. Teacher imitation is conditional on relative quality, so the student can retain an improvement instead of being pulled back to a fixed teacher target.</p></section>
+      <section id="the-teacher-ceiling-in-few-step-distillation"><h2>The teacher ceiling in few-step distillation</h2><p>Distillation compresses a multi-step denoising process into a shorter trajectory so generation becomes cheaper at inference. A direct imitation objective is attractive because the teacher supplies a dense target. The problem is that the student inherits the teacher’s preferred outputs and errors. If a student discovers a sample that scores better under a relevant preference model, an objective that always pulls it back toward the teacher discards that evidence.</p><p>This is a credit-assignment issue across the trajectory. The student is learning how to allocate a small number of denoising updates, not only what the final image should look like. A fixed teacher target gives a strong local signal but does not tell the student when a deviation is beneficial. RATS introduces a gate so teacher supervision is treated as evidence whose strength depends on outcome quality.</p></section><section id="horizon-matching-aligns-comparable-states"><h2>Horizon matching aligns comparable states</h2><p>Teacher and student trajectories can have different numbers of denoising steps, so comparing them at arbitrary indices creates a misleading target. RATS uses horizon matching to align key stages of the two processes. The goal is to compare states that represent similar progress toward the final sample, rather than forcing a short trajectory to copy positions with no temporal counterpart.</p><p>Once states are paired at comparable horizons, their eventual or intermediate reward can inform how much guidance should be applied. This design illustrates a broader principle for diffusion post-training: process-level supervision should respect denoising geometry and schedule, otherwise a reward-aware update may correct the wrong step.</p></section><section id="the-reward-aware-gate"><h2>The reward-aware gate</h2><p>The gate compares teacher and student quality under the selected reward. When the teacher receives the higher reward, stronger guidance transfers preference-relevant behavior into the student. When the student catches up or exceeds the teacher, the gate relaxes imitation so the student can retain its advantage. Distillation becomes conditional on evidence instead of an unconditional command to copy.</p><p>The gate does not make the reward a ground-truth judge. It uses the reward as a relative signal for deciding when teacher guidance is useful. If the reward model is biased, the gate can preserve or amplify that bias. RATS therefore belongs with reward-aware post-training methods that need diagnostics for coverage, calibration, and exploitation.</p></section><section id="efficiency-without-extra-test-time-machinery"><h2>Efficiency without extra test-time machinery</h2><p>RATS combines trajectory shaping, reward-aware gating, and preference alignment during training, so the student can retain a few-step sampling budget at inference. A method that improves quality only by adding a reward model, reranking loop, or extra denoising steps at test time solves a different systems problem. RATS attempts to move computation into training while keeping the generated path compact.</p><p>The relevant trade-off is quality per denoising step. A good evaluation should report student quality, teacher quality, sampling steps, training overhead, and the reward protocol used for the gate. Efficiency claims are meaningful only at matched inference budgets and when the reward does not silently introduce an expensive test-time dependency.</p></section><section id="what-the-experiments-support"><h2>What the experiments support</h2><p>The paper reports a narrower quality gap between few-step students and stronger multi-step generators, together with an improved efficiency–quality trade-off. The evidence is tied to evaluated diffusion backbones, horizons, rewards, and benchmark settings. Readers should inspect whether gains come from the gate, horizon alignment, or their combination, and whether the student remains stable when prompts or preference distributions change.</p><p>The bounded conclusion is that reward-aware teacher guidance can improve few-step visual generation under the paper’s setup. It does not show that the student always surpasses the teacher, that relative rewards are reliable across domains, or that the learned trajectory is physically or semantically correct. Those questions require independent evaluation and failure-case analysis.</p></section><section id="limits-and-next-experiments"><h2>Limits and next experiments</h2><p>The gate inherits teacher and reward-model bias. If a teacher is strong on one attribute but weak on another, a scalar comparison can produce ambiguous guidance. The method also assumes teacher and student can be paired at useful horizons. Aggressive step reduction, domain shifts, or long video tasks may violate that assumption.</p><p>Next experiments should test multiple rewards, calibrated uncertainty, explicit disagreement handling, and prompt-level transfer. It would also be useful to examine per-step attribution and whether a student retains gains after the reward model changes. Those tests connect trajectory distillation to trustworthy post-training and clarify when conditional imitation is safer than fixed teacher matching.</p></section><section id="beyond-fixed-teacher-imitation"><h2>Beyond fixed teacher imitation</h2><p>RATS also suggests a useful way to think about distillation data. The student and teacher are not simply two networks producing targets; they are competing hypotheses evaluated by a preference signal. A training system can preserve examples where the teacher is clearly stronger, inspect disagreements where the student is better, and allocate compute to ambiguous cases. This connects trajectory shaping to data curation and coreset design: the most useful updates may be the comparisons that reveal where the student should depart from the teacher.</p><p>For video generation, the next challenge is separating preference improvement from temporal shortcuts. A reward may favor sharp frames while ignoring identity drift or implausible motion. Reward-aware gating should therefore be paired with temporal consistency checks, per-step diagnostics, and evaluation on prompts that stress long-range structure. These additions would turn RATS from a conditional imitation mechanism into a component of a broader, evidence-aware post-training stack.</p></section><section id="a-practical-analysis-of-rats"><h2>A practical analysis of RATS</h2><p>When reproducing RATS, separate horizon matching, reward-aware gating, and the underlying distillation objective. Compare a fixed teacher target, an always-on preference update, and the conditional gate at matched sampling budgets. Track prompt fidelity, diversity, temporal consistency, and reward calibration rather than one score. This shows whether the gate improves the intended trade-off or simply shifts the reward distribution.</p><p>The method is relevant when a student is smaller or faster than its teacher. Conditional guidance can preserve the teacher’s useful prior while allowing the student to explore a better local solution. The remaining question is whether that solution is robust to changes in reward model, prompt distribution, and visual domain. Those tests define the boundary between efficient distillation and reliable post-training.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Li et al. introduce Reward-Aware Trajectory Shaping (RATS), combining horizon-matched teacher–student trajectories with a reward-aware gate that conditionally adjusts teacher guidance for preference-aligned few-step visual generation.</blockquote>
+        <p><strong>Scope:</strong> The gate inherits the assumptions and possible biases of the reward signal used to compare teacher and student. The paper targets few-step visual generation; transfer to other distillation settings requires separate validation.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>RATS uses horizon matching and a reward-aware gate to condition teacher guidance on relative teacher–student reward quality.</td><td>RATS paper, Method Sections 3.1–3.2 on horizon matching and reward-aware gating; arXiv:2604.14910.</td></tr><tr><td>The paper reports improved efficiency–quality trade-offs and a reduced gap to stronger multi-step generators.</td><td>arXiv paper, experiments section, https://arxiv.org/abs/2604.14910</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/rats/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Rui Li, Bingyu Li, Yuanzhi Liang, Haibin Huang, Chi Zhang, and XueLong Li. “Reward-Aware Trajectory Shaping for Few-step Visual Generation.” 34th ACM International Conference on Multimedia (ACM Multimedia 2026) (2026, forthcoming). arXiv:2604.14910.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/rats/citation.bib">BibTeX</a><a href="/publications/rats/citation.ris">RIS</a><a href="/publications/rats/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

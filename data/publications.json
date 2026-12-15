@@ -2033,14 +2033,14 @@
       "arxiv_updated": "2026-11-25",
       "keywords": [
         "physical AI",
-        "neural simulator",
+        "neural simulation",
+        "latent neural operator",
         "rigid-body dynamics",
-        "video generation",
-        "latent dynamics",
-        "physics-aware generation",
-        "video diffusion",
         "physical state prediction",
-        "trajectory control"
+        "trajectory control",
+        "video generation",
+        "video diffusion",
+        "physics-aware generation"
       ],
       "abstract": "Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.",
       "source": {
@@ -2064,7 +2064,7 @@
         }
       ],
       "en": {
-        "summary": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+        "summary": "MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.",
         "problem": "Video generators can produce realistic appearance while violating rigid-body motion. Visual fidelity alone does not provide a transferable representation of physical dynamics or trajectory obedience.",
         "contributions": [
           "Learns a latent neural simulator for object-level physical state evolution.",
@@ -2073,11 +2073,11 @@
         ],
         "evidence": "The paper reports improved physical consistency and trajectory obedience in evaluated rigid-body settings with comparable visual quality. Exact benchmark protocols and comparisons should be taken from the paper.",
         "limitations": "The demonstrated scope centers on rigid-body video generation and the reported synthetic-data and benchmark settings. More complex materials, contact modes, deformable bodies, and real-world deployment require separate validation.",
-        "positioning": "MotionCore is a physical-dynamics interface for video generation. Its contribution lies in separating state evolution from appearance synthesis rather than treating physics as an unstructured visual prior.",
+        "positioning": "MotionCore is a neural-simulation approach to physical AI for video generation. A latent neural operator predicts object-level rigid-body state evolution, and the resulting trajectory becomes a spatially aligned control signal for the visual generator.",
         "citation_ready": "Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation."
       },
       "zh": {
-        "summary": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+        "summary": "MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。",
         "problem": "视频生成器可以产生外观连贯的画面，却可能违反物体运动规律。仅靠视觉重建损失难以提供可迁移的动力学表示，也无法稳定约束长时轨迹。",
         "contributions": [
           "学习物体级状态演化的 latent neural simulator。",
@@ -2086,7 +2086,7 @@
         ],
         "evidence": "论文在多种物理视频生成设置中报告了更好的运动一致性和轨迹遵循，同时比较了视觉质量、动力学指标与不同控制组件。具体 benchmark 协议和数字应以原文为准。",
         "limitations": "研究范围主要由合成视频数据和 benchmark 设置决定。材料、接触模式、相机变化和真实部署中的传感器噪声仍可能带来未覆盖的误差。",
-        "positioning": "MotionCore 连接了神经模拟与视频生成，重点是将状态演化编码为可控生成信号，而不是把视频生成器直接宣称为完整物理模拟器。",
+        "positioning": "MotionCore 是面向视频生成物理智能的神经模拟方法。latent neural operator 预测物体级刚体状态演化，再将得到的轨迹转换为空间对齐的控制信号输入视觉生成器。",
         "citation_ready": "Wang 等人提出 MotionCore，通过 latent neural simulator 预测物体状态演化，并将其转化为空间对齐的控制信号以生成更符合动力学的视频。"
       }
     },
@@ -2113,13 +2113,15 @@
       "arxiv_updated": "2026-12-02",
       "keywords": [
         "reward modeling",
+        "generator-aligned data curation",
+        "generator-guided example selection",
+        "content-matched comparisons",
+        "target-anchored optimization",
         "visual generation",
         "video generation",
         "instruction following",
         "bounded optimization",
-        "post-training",
-        "generator-aligned reward modeling",
-        "target-aware bounded optimization"
+        "post-training"
       ],
       "abstract": "Reward-guided post-training has substantially improved the generation quality and instruction-following capabilities of visual generative models. However, fine-grained visual-attribute instruction following remains challenging, even when the desired attributes are already within the pretrained generator's capabilities. Addressing this challenge requires reward supervision that captures subtle attribute differences while remaining relevant to the generator's output distribution. Moreover, unconstrained reward maximization may lead to overoptimization and degrade generation quality. We propose GenTA, a Generator-relevant and Target-Anchored reward post-training framework for fine-grained visual-attribute instruction following. GenTA consists of two complementary components. Generator-guided Discriminative Reward Modeling (GDRM) constructs generator-relevant supervision through generator-guided real-example selection and content-matched comparisons, enabling reward models to distinguish fine-grained visual attributes from unrelated content variations. Target-Anchored Reward Optimization (TARO) calibrates a smooth, upper-bounded reward objective using real positive examples, reducing excessive optimization as the target reward level is approached. TARO is optimizer-independent and supports both direct reward-gradient and policy-based post-training. Experiments on image and video generation demonstrate that GenTA improves fine-grained visual-attribute instruction following while maintaining competitive generation quality, highlighting the complementary benefits of generator-relevant reward learning and target-anchored optimization.",
       "source": {
@@ -2143,7 +2145,7 @@
         }
       ],
       "en": {
-        "summary": "GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.",
+        "summary": "GenTA curates generator-relevant reward data through generator-guided example selection and content-matched comparisons, then uses target-anchored bounded optimization for fine-grained image and video instruction following.",
         "problem": "Reward models can miss subtle attribute differences when their comparisons are unrelated to the generator's actual outputs. Unbounded reward maximization can also overoptimize a proxy and reduce generation quality.",
         "contributions": [
           "Uses Generator-guided Discriminative Reward Modeling to select relevant real examples and content-matched comparisons.",
@@ -2152,11 +2154,11 @@
         ],
         "evidence": "The paper reports improved fine-grained attribute instruction following while maintaining competitive visual quality. Exact datasets, rewards, and effect sizes should be checked in the current experimental tables.",
         "limitations": "GenTA depends on generator-relevant comparison data, the selected positive targets, and the reward model's coverage of visual attributes. Bounded objectives reduce excessive optimization but do not guarantee semantic completeness.",
-        "positioning": "GenTA connects reward-model design with optimization control. It is especially relevant to post-training systems that need feedback aligned with a generator's reachable output distribution.",
+        "positioning": "GenTA links reward-model data curation to bounded post-training. It selects generator-relevant real examples and content-matched comparisons before optimization, then anchors the reward objective around positive targets to improve fine-grained attribute following without unbounded proxy maximization.",
         "citation_ready": "Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following."
       },
       "zh": {
-        "summary": "GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。",
+        "summary": "GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。",
         "problem": "训练 reward model 时，比较样本可能与生成器实际产生的样本无关，导致模型忽略细微的视觉差异。即使 reward maximization 受到了约束，也可能沿错误目标过度优化。",
         "contributions": [
           "通过 Generator-guided Discriminative Reward Modeling 选择与生成器分布匹配的比较样本。",
@@ -2165,7 +2167,7 @@
         ],
         "evidence": "论文报告了更好的细粒度视觉偏好建模，并在图像和视频指令跟随与视觉质量数据集上评估效果。具体实验结论应结合当前论文中的数据集、指标和基线阅读。",
         "limitations": "GenTA 仍依赖与生成器相关的比较数据、选定的优化目标和 reward model。目标锚定可以限制过度优化，但不能保证奖励完全覆盖用户偏好。",
-        "positioning": "GenTA 位于 reward-model 训练与生成优化的交界处，关注训练分布与优化边界如何影响视觉生成系统，而不是提出新的通用生成架构。",
+        "positioning": "GenTA 将奖励模型数据构造与有界后训练连接起来。它先筛选与生成器相关的真实样本并构造内容匹配的比较，再围绕正向目标锚定奖励目标，从而改进细粒度属性遵循，避免无界地最大化视觉代理。",
         "citation_ready": "Weng 等人提出 GenTA，将 generator-guided discriminative reward modeling 与 target-anchored bounded optimization 结合，为视觉生成后训练提供更细粒度的反馈。"
       }
     },
@@ -2277,13 +2279,14 @@
       "arxiv_updated": "2026-10-25",
       "keywords": [
         "unified multimodal models",
-        "self-refinement",
-        "flow matching",
-        "semantic replay",
-        "image generation",
-        "visual understanding",
+        "self-improvement",
+        "self-generated visual episodes",
         "bidirectional self-refinement",
-        "flow-direction feedback"
+        "flow-direction feedback",
+        "semantic replay",
+        "flow matching",
+        "image generation",
+        "visual understanding"
       ],
       "abstract": "Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model's response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.",
       "source": {
@@ -2307,7 +2310,7 @@
         }
       ],
       "en": {
-        "summary": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+        "summary": "BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.",
         "problem": "Unified multimodal models often train generation and interpretation with separate supervision, leaving the two pathways weakly coupled and making paired image–text data expensive to obtain.",
         "contributions": [
           "Aligns prompt-conditioned generation with image-conditioned prediction and repair responses.",
@@ -2316,11 +2319,11 @@
         ],
         "evidence": "The paper reports improvements in text-to-image compositionality across three unified backbones and visual understanding on two evaluated backbones. Exact datasets and metric values should be read from the paper.",
         "limitations": "Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.",
-        "positioning": "BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.",
+        "positioning": "BiSe is a bidirectional self-refinement method for unified multimodal models. Its distinguishing idea is to turn self-generated visual episodes into training evidence for both generation and understanding, with flow-direction feedback, semantic replay, and frozen initial predictions limiting drift.",
         "citation_ready": "Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data."
       },
       "zh": {
-        "summary": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+        "summary": "BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。",
         "problem": "统一多模态模型通常依赖异构监督来覆盖生成与理解能力，但为每条模态路径获取高质量数据的成本很高，单向训练也可能在能力之间产生不平衡。",
         "contributions": [
           "把 prompt-conditioned generation、image-conditioned prediction 与 repair response 组织为可重放的 episode。",
@@ -2329,7 +2332,7 @@
         ],
         "evidence": "论文在统一 backbone 上报告了 text-to-image compositionality 的改进，并在视觉理解任务上进行评估。数据集、指标和 backbone 选择应结合论文实验表格解释。",
         "limitations": "生成的 episode 可能复制初始模型的偏差和盲点。现有证据集中于给定 backbone 与任务，能否扩展到更广泛的多模态迁移仍需要验证。",
-        "positioning": "BiSe 属于统一多模态模型的 self-training 与 representation alignment 方法，核心特点是把自生成视觉 episode 同时作为生成和理解的反馈来源。",
+        "positioning": "BiSe 是面向统一多模态模型的双向自我改进方法。其核心是把自生成视觉 episode 转化为生成与理解两条路径共同使用的训练证据，并通过 flow-direction feedback、semantic replay 和冻结的初始模型预测限制漂移。",
         "citation_ready": "Hao 等人提出 BiSe，将 flow-direction feedback 与 semantic replay 结合，通过双向自我改进扩展统一多模态模型在图像生成和视觉理解中的训练信号。"
       }
     },
@@ -2357,16 +2360,15 @@
       "arxiv_updated": "2026-11-13",
       "keywords": [
         "physical AI",
+        "agentic physical AI",
+        "executable physical scenes",
+        "physical scene reconstruction",
+        "equilibrium verification",
         "interactive 3D scenes",
         "world models",
         "physics simulation",
-        "video generation",
-        "embodied interaction",
-        "scene reconstruction",
-        "executable scene reconstruction",
-        "physical verification",
         "trajectory-grounded video synthesis",
-        "rigid-body dynamics"
+        "embodied interaction"
       ],
       "abstract": "Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.",
       "source": {
@@ -2394,7 +2396,7 @@
         }
       ],
       "en": {
-        "summary": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+        "summary": "TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.",
         "problem": "Direct image-to-video generation lacks persistent mechanical state and counterfactual force control. Single-pass scene reconstruction can also produce visually plausible but physically unstable or interpenetrating worlds.",
         "contributions": [
           "Uses a vision-language coding agent to create separable visual meshes and declarative physical models.",
@@ -2403,11 +2405,11 @@
         ],
         "evidence": "The paper reports equilibrium-verified recovery on a 100-scene benchmark, constitutive ablations for deformable materials, and trajectory-conditioned video results under force reversals. Exact figures and definitions belong to the paper.",
         "limitations": "Material parameters are initialized from priors, so a stable reconstruction is not automatically a physically identified world. Results depend on the benchmark, solver, verification thresholds, and trajectory-conditioning setup.",
-        "positioning": "TelePhysica connects inverse scene reconstruction, physical simulation, world modeling, and video generation through an explicit verification loop. It is a strong systems example of physical AI grounded by executable state.",
+        "positioning": "TelePhysica is an agentic physical-AI system that couples single-image scene reconstruction, executable simulation, equilibrium verification, and trajectory-grounded video synthesis. It makes physical state and verified consequences explicit interfaces for interaction.",
         "citation_ready": "Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation."
       },
       "zh": {
-        "summary": "TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。",
+        "summary": "TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。",
         "problem": "普通图像或视频生成缺少持久的物理状态与可执行约束。即使重建结果视觉上合理，也可能无法产生符合接触、材质和运动规律的稳定未来。",
         "contributions": [
           "使用 vision-language coding agent 生成可执行的视觉场景描述和物理模型。",
@@ -2416,7 +2418,7 @@
         ],
         "evidence": "论文在 100 个场景的物理验证设置中报告重建结果，并通过材质参数、接触和轨迹条件的消融分析视觉质量与动力学响应。",
         "limitations": "实验规模、场景类型和验证程序仍由当前 benchmark 定义。真实环境中的遮挡、识别错误、未建模物理过程和长时轨迹误差需要进一步评估。",
-        "positioning": "TelePhysica 通过显式验证连接场景重建、物理模拟和视频生成，强调以可执行状态作为系统接口，而不是只以视觉相似度衡量未来。",
+        "positioning": "TelePhysica 是物理智能体系统，将单图场景重建、可执行模拟、平衡验证和轨迹驱动视频合成连接起来。它把物理状态与经过验证的行动后果作为交互中的显式接口。",
         "citation_ready": "Shu 等人提出 TelePhysica，从图像重建并验证可执行物理场景，再以物理轨迹条件控制视频生成，从而支持状态一致的未来预测。"
       }
     }

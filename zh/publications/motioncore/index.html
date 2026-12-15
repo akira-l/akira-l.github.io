@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MotionCore | 论文解读 | 梁远智</title>
-  <meta name="description" content="MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。">
+  <title>MotionCore | 论文解读 </title>
+  <meta name="description" content="MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/motioncore/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/motioncore/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MotionCore | 论文解读 | 梁远智">
-  <meta property="og:description" content="MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。">
+  <meta property="og:title" content="MotionCore | 论文解读 ">
+  <meta property="og:description" content="MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/motioncore/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MotionCore | 论文解读 | 梁远智">
-  <meta name="twitter:description" content="MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。">
+  <meta name="twitter:title" content="MotionCore | 论文解读 ">
+  <meta name="twitter:description" content="MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -40,7 +40,7 @@
       "@id": "https://akira-l.github.io/zh/publications/motioncore/#webpage",
       "url": "https://akira-l.github.io/zh/publications/motioncore/",
       "name": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
-      "description": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+      "description": "MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -57,17 +57,17 @@
       "@id": "https://akira-l.github.io/zh/publications/motioncore/#explainer",
       "url": "https://akira-l.github.io/zh/publications/motioncore/",
       "headline": "论文解读：MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
-      "description": "MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。",
+      "description": "MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。",
       "keywords": [
         "physical AI",
-        "neural simulator",
+        "neural simulation",
+        "latent neural operator",
         "rigid-body dynamics",
-        "video generation",
-        "latent dynamics",
-        "physics-aware generation",
-        "video diffusion",
         "physical state prediction",
-        "trajectory control"
+        "trajectory control",
+        "video generation",
+        "video diffusion",
+        "physics-aware generation"
       ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-11",
@@ -128,14 +128,14 @@
       "inLanguage": "en",
       "keywords": [
         "physical AI",
-        "neural simulator",
+        "neural simulation",
+        "latent neural operator",
         "rigid-body dynamics",
-        "video generation",
-        "latent dynamics",
-        "physics-aware generation",
-        "video diffusion",
         "physical state prediction",
-        "trajectory control"
+        "trajectory control",
+        "video generation",
+        "video diffusion",
+        "physics-aware generation"
       ],
       "identifier": [
         {
@@ -207,7 +207,7 @@
       <h1>MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics</h1>
       <p class="paper-authors"><strong>作者:</strong> Zheng Wang, Zhengwei Gong, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">neural simulator</span><span class="tag">rigid-body dynamics</span><span class="tag">video generation</span><span class="tag">latent dynamics</span><span class="tag">physics-aware generation</span><span class="tag">video diffusion</span><span class="tag">physical state prediction</span><span class="tag">trajectory control</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">neural simulation</span><span class="tag">latent neural operator</span><span class="tag">rigid-body dynamics</span><span class="tag">physical state prediction</span><span class="tag">trajectory control</span><span class="tag">video generation</span><span class="tag">video diffusion</span><span class="tag">physics-aware generation</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/publications/motioncore/" lang="en" hreflang="en">English</a>
         <a class="primary" href="https://arxiv.org/abs/2611.08904" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.08904" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -232,12 +232,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。</p>
+        <p>MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。</p>
       </section>
 
+<section class="related-note"><h2>英文 Research Note</h2><p><a class="primary" href="/research-notes/motioncore/">阅读英文 Research Note 长文: MotionCore: Latent Neural Simulation for Rigid-Body Video Generation</a></p></section>
 
-
-<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/video-generation-world-models/">视频生成与世界模型</a><span class="path-role">核心工作</span><p>MotionCore 将 latent physical state evolution 与外观合成分开，为视频生成提供面向刚体动力学和轨迹控制的神经模拟器。</p></li></ul></section>
+<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/video-generation-world-models/">物理智能、世界模型与视频生成</a><span class="path-role">核心工作</span><p>MotionCore 面向物理智能进行神经模拟，预测潜空间中的刚体状态演化，并把轨迹转换为空间对齐的视频生成控制。</p></li></ul></section>
 
       <section>
         <h2>研究问题</h2>
@@ -261,7 +261,7 @@
 
       <section>
         <h2>Related work 定位</h2>
-        <p>MotionCore 连接了神经模拟与视频生成，重点是将状态演化编码为可控生成信号，而不是把视频生成器直接宣称为完整物理模拟器。</p>
+        <p>MotionCore 是面向视频生成物理智能的神经模拟方法。latent neural operator 预测物体级刚体状态演化，再将得到的轨迹转换为空间对齐的控制信号输入视觉生成器。</p>
       </section>
 
       <section class="citation-ready">

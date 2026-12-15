@@ -1,6 +1,6 @@
 # Codex handoff: Research Notes and Research Paths
 
-## Current homepage revision — 2026-12-14
+## Current homepage revision — 2026-12-15
 
 The publication source now contains 29 author-verified records. Six new records
 cover SURE, MotionCore, GenTA, Counterfactual Velocity Steering, Dreaming in
@@ -9,23 +9,22 @@ are generated from `data/publications.json`.
 
 The homepage and Research hub revision is now in the tracked public source after
 the author's explicit request to replace the old homepage lists. The selected
-cards are grouped as Physical AI, World Models & Embodied Interaction, and Video
-Diffusion Post-Training & Unified Multimodal Models. Embodied Brains remains in
+cards are grouped as Physical AI & Physical World Models, and Video Models:
+Post-Training, Credit Assignment & RSI. Embodied Brains remains in
 the full catalog and existing Research Path membership but is absent from the
 selected homepage cards.
 
-Six new English Research Notes are held in `.review/research-notes.json` with
-`ready_for_review` status. They are linked in the preview paper pages and
-selected cards only. They must be checked for scientific interpretation, author
-voice, evidence locators, and responsive presentation before any promotion.
+The ten Notes added in this revision were promoted to the tracked public source
+after the user requested that all displayed Notes be treated as approved. The
+review source is now empty. They are included in public paper pages, the Research
+Notes collection, sitemap, feeds, `llms*`, and IndexNow output.
 
 The generator now emits selected-area ItemList JSON-LD with stable homepage
 anchors, breadcrumb entities for collection and Research pages, explicit paper-page
 relations, concise search descriptions, and area relationships in generated
 publication records. Selected cards link to the related Research Paths when a
-public path explains the paper. The six new Notes remain review-only and are excluded from the public
-build, sitemap, feeds, `llms*`, and IndexNow payload until article-by-article
-approval.
+public path explains the paper. All 23 Notes are now included in the public build, sitemap, feeds, `llms*`,
+and IndexNow payload.
 
 ## External retrieval audit — 2026-12-14
 
@@ -34,16 +33,20 @@ queries, topic queries for world models, physical AI, video diffusion
 post-training, visual preference optimization, reward modeling, unified
 multimodal models, motion generation, and virtual human synthesis, together
 with metadata, JSON-LD, sitemap, robots, feed, and `llms*` inspection. The
-local preview exposes 29 papers, 83 public HTML pages, 45 Atom entries, 83
-canonical sitemap URLs, and all six new paper URLs across the discovery files.
+local and deployed build exposes 29 papers, 83 public HTML pages, 45 Atom
+entries, 83 canonical sitemap URLs, and all six new paper URLs across the
+discovery files. The live homepage now exposes the Selected Research areas,
+and the live publication catalog reports 29 records.
 
-The deployed GitHub Pages site remains the earlier 23-record build. Its live
-homepage still exposes the former Recent Work and Selected Publications lists,
-its `llms.txt` still reports 23 records, and the six new publication URLs are
-not deployed. No commit, push, deployment, or public promotion was performed
-in this review pass. External search and AI retrieval can reflect the revised
-content only after this reviewed build is promoted and the resulting sitemap
-and changed URLs are submitted through the normal webmaster workflows.
+The new paper URLs return HTTP 200 and have descriptive titles, canonical
+URLs, bilingual alternates, ScholarlyArticle metadata, source links, and
+internal Research Path links where the public data supports them. Topic
+queries already return the homepage, Research hub, Research Paths, and older
+paper pages. Exact-title searches for the six newly added papers are still
+inconsistent, which is consistent with normal indexing delay after the manual
+GitHub Pages upload. Search Console and Bing Webmaster URL inspection can be
+used to request recrawls. The repository changes in this audit were not
+committed or pushed by Codex.
 
 ## Current baseline
 
@@ -54,7 +57,7 @@ and changed URLs are submitted through the normal webmaster workflows.
 - Yuanzhi Liang approved the Research hub/homepage copy, all three bilingual
   Research Paths, and all 13 Research Notes for publication on 2026-08-04.
 - The approved publication and Research hub records are tracked public data.
-  `.review/research-notes.json` contains six new `ready_for_review` Notes.
+  `.review/research-notes.json` is empty after promoting the ten requested Notes.
 
 `C:\Users\liang\Documents\pr_draft` remains read-only and was not modified.
 No X, LinkedIn, or other platform copy was created, and no paper figure or table
@@ -71,7 +74,7 @@ for future drafts.
 - Tracked `data/research-notes.json` contains 13 approved `published` Notes.
 - Tracked `data/research-paths.json` contains the published Research hub,
   homepage selection, and three approved bilingual Paths.
-- Ignored `.review/research-notes.json` contains six review-only Notes.
+- Ignored `.review/research-notes.json` is retained as an empty future-draft queue.
   `.review/research-paths.json` was promoted and removed.
 - `python _rebuild.py --preview` merges public and review records into ignored
   `.preview-site/`. The default build never reads `.review/`.
@@ -114,10 +117,11 @@ questions. Relationship roles are limited to `foundation`, `core`, `bridge`,
 Publication metadata continues to come only from `data/publications.json`.
 
 The revised Path openings are intentionally framed as research interests rather
-than inventories of techniques. The video path distinguishes temporally coherent
-generation from action-conditioned world modeling. The post-training path studies
-reward validity, uncertainty, and spatial or temporal credit assignment without
-equating reward optimization with environment interaction. The semantic-motion
+than inventories of techniques. The physical/world-model path distinguishes executable physical scenes, latent
+neural simulation, persistent 4D state, and video generation. The post-training
+path separates data curation, spatial and temporal credit assignment, uncertainty,
+and recursive self-improvement without equating reward optimization with
+environment interaction. The semantic-motion
 path studies semantic alignment, action-conditioned affordance, multi-entity
 coordination, and execution verification. Their common long-term connection is
 stated as a causal action–observation–update loop rather than as a list of
@@ -125,9 +129,15 @@ unrelated technical concepts.
 
 The Research hub, Paths, publication collection, bilingual publication pages,
 Research Notes collection, and Note pages link to one another where applicable.
-The video/world-model Path now includes MotionCore, TelePhysica, and
-Counterfactual Velocity Steering. The visual post-training Path now includes
-SURE, GenTA, and BiSe, so selected cards have a crawlable path relationship.
+The physical/world-model Path includes TelePhysica and MotionCore as physical
+AI systems, TeleWorld as persistent 4D world modeling, Uni-Inter as semantic
+motion and embodied interaction, and Counterfactual Velocity Steering as an
+action-conditioned world-model study. The trustworthy post-training Path
+includes ViPO credit assignment, GenTA data curation, SURE, and BiSe
+recursive self-improvement. TeleBoost remains in the video/world-model Path
+because its contribution is staged video-model post-training rather than
+generator-aligned data curation. Selected cards expose paper-specific focus
+labels and a crawlable path relationship.
 `/research/paths.json`, `publications/records.json`, and each paper `record.json`
 derive `research_paths` from the same source contract. CSL, BibTeX, and RIS are
 unchanged.
@@ -178,11 +188,11 @@ python _notify_updates.py --dry-run
 Latest public-build results:
 
 ```text
-Generated 209 files from 29 publication records, 13 published Research Notes, and 3 published Research Paths.
-Checked 209 files from 29 publication records, 13 published Research Notes, and 3 published Research Paths.
+Generated 219 files from 29 publication records, 23 published Research Notes, and 3 published Research Paths.
+Checked 219 files from 29 publication records, 23 published Research Notes, and 3 published Research Paths.
 Validated 29 bilingual research records, 83 HTML files, discovery feeds, citations, and internal links.
 Validated 29 records across 87 BibTeX/RIS/CSL citation artifacts.
-Validated 13 published and 6 review-only Research Notes with public/preview isolation and protected content.
+Validated 23 published and 0 review-only Research Notes with public discovery and protected content.
 Validated 3 published and 0 review-only bilingual Research Paths, relationship data, reciprocal links, and public isolation.
 Validated title and description budgets, canonical URLs, social metadata, sitemap completeness, and crawler discovery surfaces.
 ```
@@ -198,7 +208,7 @@ console error was found. The temporary server was stopped.
 ## Review and approval boundary
 
 - `RESEARCH_NOTES_REVIEW.md` records approval of all 13 existing Notes and the
-  review queue for six new Notes.
+  promotion of ten Notes into the public set in this revision.
 - `RESEARCH_PATHS_REVIEW.md` records approval of the Research hub/homepage pair
   and all three bilingual Path pairs.
 - Future Notes may still be promoted independently. Future Paths require both

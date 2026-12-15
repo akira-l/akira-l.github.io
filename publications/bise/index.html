@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang</title>
-  <meta name="description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <title>BiSe: unified multimodal models · self-improvement | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="BiSe turns self-generated visual episodes into bidirectional self-refinement signals.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/bise/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/bise/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang">
-  <meta property="og:description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <meta property="og:title" content="BiSe: unified multimodal models · self-improvement | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="BiSe turns self-generated visual episodes into bidirectional self-refinement signals.">
   <meta property="og:url" content="https://akira-l.github.io/publications/bise/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="BiSe: unified multimodal models · self-refinement | Paper overview | Yuanzhi Liang">
-  <meta name="twitter:description" content="BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.">
+  <meta name="twitter:title" content="BiSe: unified multimodal models · self-improvement | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="BiSe turns self-generated visual episodes into bidirectional self-refinement signals.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models">
   <meta name="citation_author" content="Ke Hao">
@@ -41,8 +41,9 @@
   <meta name="citation_publication_date" content="2026-09-08">
   <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/bise/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="unified multimodal models; self-refinement; flow matching; semantic replay; image generation; visual understanding; bidirectional self-refinement; flow-direction feedback">
+  <meta name="citation_keywords" content="unified multimodal models; self-improvement; self-generated visual episodes; bidirectional self-refinement; flow-direction feedback; semantic replay; flow matching; image generation; visual understanding">
   <meta name="citation_abstract" content="Unified multimodal models can generate images and interpret them, but their two capabilities are usually optimized with separate supervision. We introduce Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay (BiSe), a post-training method that uses self-generated visual episodes to construct feedback for both pathways. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the model&#x27;s response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, and learns a stable semantic evidence profile across the replayed images while separating an independent episode. Flow-matching and source-prompt objectives remain active, and frozen initial-model predictions limit drift. BiSe requires no paired image--text data during post-training. It improves text-to-image compositionality across three unified backbones and visual understanding on the two backbones evaluated for that task.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.08282">
   <meta name="citation_arxiv_id" content="2609.08282">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -54,7 +55,7 @@
       "@id": "https://akira-l.github.io/publications/bise/#webpage",
       "url": "https://akira-l.github.io/publications/bise/",
       "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
-      "description": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+      "description": "BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -71,16 +72,17 @@
       "@id": "https://akira-l.github.io/publications/bise/#explainer",
       "url": "https://akira-l.github.io/publications/bise/",
       "headline": "Paper explainer: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
-      "description": "BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.",
+      "description": "BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.",
       "keywords": [
         "unified multimodal models",
-        "self-refinement",
-        "flow matching",
-        "semantic replay",
-        "image generation",
-        "visual understanding",
+        "self-improvement",
+        "self-generated visual episodes",
         "bidirectional self-refinement",
-        "flow-direction feedback"
+        "flow-direction feedback",
+        "semantic replay",
+        "flow matching",
+        "image generation",
+        "visual understanding"
       ],
       "inLanguage": "en",
       "dateModified": "2026-12-11",
@@ -153,13 +155,14 @@
       "inLanguage": "en",
       "keywords": [
         "unified multimodal models",
-        "self-refinement",
-        "flow matching",
-        "semantic replay",
-        "image generation",
-        "visual understanding",
+        "self-improvement",
+        "self-generated visual episodes",
         "bidirectional self-refinement",
-        "flow-direction feedback"
+        "flow-direction feedback",
+        "semantic replay",
+        "flow matching",
+        "image generation",
+        "visual understanding"
       ],
       "identifier": [
         {
@@ -231,7 +234,7 @@
       <h1>Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</h1>
       <p class="paper-authors"><strong>Authors:</strong> Ke Hao, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">unified multimodal models</span><span class="tag">self-refinement</span><span class="tag">flow matching</span><span class="tag">semantic replay</span><span class="tag">image generation</span><span class="tag">visual understanding</span><span class="tag">bidirectional self-refinement</span><span class="tag">flow-direction feedback</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">unified multimodal models</span><span class="tag">self-improvement</span><span class="tag">self-generated visual episodes</span><span class="tag">bidirectional self-refinement</span><span class="tag">flow-direction feedback</span><span class="tag">semantic replay</span><span class="tag">flow matching</span><span class="tag">image generation</span><span class="tag">visual understanding</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/zh/publications/bise/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <a class="primary" href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.08282" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -256,12 +259,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.</p>
+        <p>BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.</p>
       </section>
 
+<section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/bise/">Read the long-form Research Note: Recursive Self-Improvement from Self-Generated Visual Episodes</a></p></section>
 
-
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Bridge</span><p>BiSe uses self-generated visual episodes to refine generation and understanding together, extending post-training feedback beyond a single output pathway.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Post-Training &amp; Credit Assignment</a><span class="path-role">Bridge</span><p>BiSe is the recursive self-improvement branch, using self-generated visual episodes, bidirectional self-refinement, and semantic replay to improve generation and understanding together.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>
@@ -285,7 +288,7 @@
 
       <section>
         <h2>Positioning for related work</h2>
-        <p>BiSe is a self-training and representation-alignment method for unified multimodal models. Its distinguishing idea is to use generated visual episodes as feedback for both directions of the model rather than optimizing only one pathway.</p>
+        <p>BiSe is a bidirectional self-refinement method for unified multimodal models. Its distinguishing idea is to turn self-generated visual episodes into training evidence for both generation and understanding, with flow-direction feedback, semantic replay, and frozen initial predictions limiting drift.</p>
       </section>
 
       <section class="citation-ready">

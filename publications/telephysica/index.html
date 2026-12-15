@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TelePhysica: physical AI · interactive 3D scenes | Paper overview | Yuanzhi Liang</title>
-  <meta name="description" content="TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.">
+  <title>TelePhysica: physical AI · agentic physical AI | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/telephysica/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/telephysica/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="TelePhysica: physical AI · interactive 3D scenes | Paper overview | Yuanzhi Liang">
-  <meta property="og:description" content="TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.">
+  <meta property="og:title" content="TelePhysica: physical AI · agentic physical AI | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes.">
   <meta property="og:url" content="https://akira-l.github.io/publications/telephysica/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="TelePhysica: physical AI · interactive 3D scenes | Paper overview | Yuanzhi Liang">
-  <meta name="twitter:description" content="TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.">
+  <meta name="twitter:title" content="TelePhysica: physical AI · agentic physical AI | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="TelePhysica: Agentic Reconstruction of Physically Interactive Scenes">
   <meta name="citation_author" content="Ruiqi Shu">
@@ -39,8 +39,9 @@
   <meta name="citation_publication_date" content="2026-11-13">
   <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/telephysica/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="physical AI; interactive 3D scenes; world models; physics simulation; video generation; embodied interaction; scene reconstruction; executable scene reconstruction; physical verification; trajectory-grounded video synthesis; rigid-body dynamics">
+  <meta name="citation_keywords" content="physical AI; agentic physical AI; executable physical scenes; physical scene reconstruction; equilibrium verification; interactive 3D scenes; world models; physics simulation; trajectory-grounded video synthesis; embodied interaction">
   <meta name="citation_abstract" content="Direct image-to-video diffusion models entangle pixel synthesis with implicit latent motion, precluding persistent 3D mechanical equilibrium, mid-rollout intervention, and counterfactual force control. Conversely, single-pass programmatic 3D reconstruction from an uncalibrated photograph leaves monocular depth and support clearance underconstrained, causing reconstructed scenes to interpenetrate or collapse under gravity. We present TelePhysica, a closed-loop framework that reconstructs an executable, multi-regime physical world from a single photograph to drive stateful 3D interaction and trajectory-grounded video synthesis. A vision-language coding agent synthesizes separable visual meshes and declarative physical models within a two-stage verification loop that pairs pixel-aligned silhouette critique with a zero-force gravitational equilibrium preflight. The verified world compiles into a unified solver coupling rigid bodies, articulated chains, co-dimensional cloth shells, and 3D tetrahedral elastodynamics, whose simulated rollouts condition pretrained video diffusion models through pixel-aligned structural streams. On a 100-scene single-image benchmark, closed-loop execution raises equilibrium-verified world recovery from 0% in single-pass synthesis to 81%. Controlled constitutive ablations show over an order-of-magnitude larger localized corner displacement and out-of-plane pleating in finite-element cloth than in matched rigid-plate proxies. Conditioning video diffusion on simulated trajectories increases dynamic motion-mask overlap by 2x–5x and preserves motion direction under counterfactual force reversals where direct image-to-video models fail.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.18078">
   <meta name="citation_arxiv_id" content="2611.18078">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -52,7 +53,7 @@
       "@id": "https://akira-l.github.io/publications/telephysica/#webpage",
       "url": "https://akira-l.github.io/publications/telephysica/",
       "name": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
-      "description": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+      "description": "TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -69,19 +70,18 @@
       "@id": "https://akira-l.github.io/publications/telephysica/#explainer",
       "url": "https://akira-l.github.io/publications/telephysica/",
       "headline": "Paper explainer: TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
-      "description": "TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.",
+      "description": "TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.",
       "keywords": [
         "physical AI",
+        "agentic physical AI",
+        "executable physical scenes",
+        "physical scene reconstruction",
+        "equilibrium verification",
         "interactive 3D scenes",
         "world models",
         "physics simulation",
-        "video generation",
-        "embodied interaction",
-        "scene reconstruction",
-        "executable scene reconstruction",
-        "physical verification",
         "trajectory-grounded video synthesis",
-        "rigid-body dynamics"
+        "embodied interaction"
       ],
       "inLanguage": "en",
       "dateModified": "2026-12-11",
@@ -146,16 +146,15 @@
       "inLanguage": "en",
       "keywords": [
         "physical AI",
+        "agentic physical AI",
+        "executable physical scenes",
+        "physical scene reconstruction",
+        "equilibrium verification",
         "interactive 3D scenes",
         "world models",
         "physics simulation",
-        "video generation",
-        "embodied interaction",
-        "scene reconstruction",
-        "executable scene reconstruction",
-        "physical verification",
         "trajectory-grounded video synthesis",
-        "rigid-body dynamics"
+        "embodied interaction"
       ],
       "identifier": [
         {
@@ -228,7 +227,7 @@
       <h1>TelePhysica: Agentic Reconstruction of Physically Interactive Scenes</h1>
       <p class="paper-authors"><strong>Authors:</strong> Ruiqi Shu, Xufeng Zhan, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">interactive 3D scenes</span><span class="tag">world models</span><span class="tag">physics simulation</span><span class="tag">video generation</span><span class="tag">embodied interaction</span><span class="tag">scene reconstruction</span><span class="tag">executable scene reconstruction</span><span class="tag">physical verification</span><span class="tag">trajectory-grounded video synthesis</span><span class="tag">rigid-body dynamics</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">agentic physical AI</span><span class="tag">executable physical scenes</span><span class="tag">physical scene reconstruction</span><span class="tag">equilibrium verification</span><span class="tag">interactive 3D scenes</span><span class="tag">world models</span><span class="tag">physics simulation</span><span class="tag">trajectory-grounded video synthesis</span><span class="tag">embodied interaction</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/zh/publications/telephysica/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <a class="primary" href="https://interactive4d.vercel.app/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/abs/2611.18078" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.18078" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -253,12 +252,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.</p>
+        <p>TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.</p>
       </section>
 
+<section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/telephysica/">Read the long-form Research Note: TelePhysica: Executable Reconstruction of Physically Interactive Scenes</a></p></section>
 
-
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Video Generation and World Models</a><span class="path-role">Core work</span><p>TelePhysica reconstructs and verifies executable physical scenes, then uses simulated trajectories to condition video diffusion under interventions and counterfactual forces.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Physical AI, World Models &amp; Video Generation</a><span class="path-role">Core work</span><p>TelePhysica is an agentic physical-AI system that reconstructs and verifies executable scenes, then uses simulated trajectories to guide video synthesis under interaction.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>
@@ -282,7 +281,7 @@
 
       <section>
         <h2>Positioning for related work</h2>
-        <p>TelePhysica connects inverse scene reconstruction, physical simulation, world modeling, and video generation through an explicit verification loop. It is a strong systems example of physical AI grounded by executable state.</p>
+        <p>TelePhysica is an agentic physical-AI system that couples single-image scene reconstruction, executable simulation, equilibrium verification, and trajectory-grounded video synthesis. It makes physical state and verified consequences explicit interfaces for interaction.</p>
       </section>
 
       <section class="citation-ready">

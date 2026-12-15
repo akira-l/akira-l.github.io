@@ -95,12 +95,12 @@
         "zh-CN": "https://akira-l.github.io/zh/research/trustworthy-visual-post-training/"
       },
       "names": {
-        "en": "Trustworthy Visual Generation Post-Training",
-        "zh-CN": "可信视觉生成后训练"
+        "en": "Trustworthy Visual Post-Training & Credit Assignment",
+        "zh-CN": "可信视觉后训练与信用分配"
       },
       "relationship": {
-        "en": "SURE estimates latent reward uncertainty and uses it to weight local denoising feedback, making reward reliability explicit in diffusion post-training.",
-        "zh-CN": "SURE 估计 latent reward 的不确定性，并据此加权局部去噪反馈，使 diffusion 后训练中的奖励可靠性成为显式变量。"
+        "en": "SURE makes reward reliability explicit by estimating latent uncertainty and using it to weight dense denoising feedback in visual post-training.",
+        "zh-CN": "SURE 通过估计潜空间不确定性并据此加权密集去噪反馈，使视觉后训练中的奖励可靠性成为显式变量。"
       }
     }
   ],

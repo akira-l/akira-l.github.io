@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interleaved Learning for Synchronized Multi-Person Motion | Yuanzhi Liang</title>
+  <meta name="description" content="How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/intersyn/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/intersyn/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Interleaved Learning for Synchronized Multi-Person Motion | Yuanzhi Liang">
+  <meta property="og:description" content="How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/intersyn/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Interleaved Learning for Synchronized Multi-Person Motion | Yuanzhi Liang">
+  <meta name="twitter:description" content="How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/intersyn/#webpage",
+      "url": "https://akira-l.github.io/research-notes/intersyn/",
+      "name": "Interleaved Learning for Synchronized Multi-Person Motion",
+      "description": "How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/intersyn/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/intersyn/#article",
+      "url": "https://akira-l.github.io/research-notes/intersyn/",
+      "headline": "Interleaved Learning for Synchronized Multi-Person Motion",
+      "description": "How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/intersyn/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/intersyn/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/intersyn/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/intersyn/",
+      "dateModified": "2026-12-15",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "3D human motion",
+        "multi-person interaction",
+        "interleaved learning",
+        "motion synthesis",
+        "coordination refinement",
+        "text-to-motion"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/intersyn/#paper",
+      "url": "https://akira-l.github.io/publications/intersyn/",
+      "name": "InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild",
+      "headline": "InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Yiyi Ma"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Xiu Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2025",
+      "inLanguage": "en",
+      "keywords": [
+        "3D human motion",
+        "multi-person interaction",
+        "interleaved learning",
+        "motion synthesis",
+        "coordination refinement",
+        "text-to-motion"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "IEEE/CVF International Conference on Computer Vision (ICCV 2025) · 2025 · pp. 12832-12841"
+      },
+      "pagination": "12832-12841"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/intersyn/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Interleaved Learning for Synchronized Multi-Person Motion",
+          "item": "https://akira-l.github.io/research-notes/intersyn/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">InterSyn</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>Interleaved Learning for Synchronized Multi-Person Motion</h1>
+      <p class="subtitle">How InterSyn jointly models solo and multi-person motion, then refines relative coordination so generated interactions remain synchronized and text-aligned.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/intersyn/">InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Yiyi Ma, Yuanzhi Liang, Xiu Li, Chi Zhang, Xuelong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> IEEE/CVF International Conference on Computer Vision (ICCV 2025) · 2025 · pp. 12832-12841</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">3D human motion</span><span class="tag">multi-person interaction</span><span class="tag">interleaved learning</span><span class="tag">motion synthesis</span><span class="tag">coordination refinement</span><span class="tag">text-to-motion</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/semantic-motion-embodied-interaction/">Semantic and embodied interaction</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#why-separate-motion-models-miss-interaction">Why separate motion models miss interaction</a></li><li><a href="#interleaved-interaction-synthesis">Interleaved Interaction Synthesis</a></li><li><a href="#relative-coordination-refinement">Relative Coordination Refinement</a></li><li><a href="#text-alignment-and-diversity">Text alignment and diversity</a></li><li><a href="#positioning-among-embodied-motion-work">Positioning among embodied-motion work</a></li><li><a href="#limits-and-next-experiments">Limits and next experiments</a></li><li><a href="#interaction-as-a-relational-representation">Interaction as a relational representation</a></li><li><a href="#relational-metrics-for-interaction">Relational metrics for interaction</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>Real interaction motion is not a solo sequence plus an afterthought. A person changes movement in response to another person, and the timing of those changes determines whether an interaction looks coordinated. InterSyn addresses this coupling by learning solo and multi-person dynamics together. Its Interleaved Interaction Synthesis module produces integrated behavior, while Relative Coordination Refinement adjusts mutual dynamics that make characters move together.</p><p>The central insight is that interaction should be learned as a shared temporal problem. Separating individual motion from coordination can preserve plausible poses while losing response timing, contact cues, or conversational rhythm. InterSyn uses interleaved learning and relation-aware refinement to make relative motion a first-class target.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>InterSyn couples solo and multi-person dynamics during synthesis, then refines their relative timing and motion. Its scope is interaction-aware motion generation, not a complete physical simulator.</p></section>
+      <section id="why-separate-motion-models-miss-interaction"><h2>Why separate motion models miss interaction</h2><p>Many motion pipelines learn an individual body sequence first and add another person or interaction constraint later. This decomposition can treat the second character as an external condition instead of a source of dynamics. Timing errors then accumulate: one person anticipates a gesture too early, a response arrives too late, or relative spacing changes without a plausible cause.</p><p>InterSyn starts from the opposite premise. Solo behavior and multi-person interaction are related observations of motion, so representation and objective should preserve the relationship between individual dynamics and mutual coordination. This does not mean every frame contains multiple people; it means the model sees both local and relational patterns in one learning process.</p></section><section id="interleaved-interaction-synthesis"><h2>Interleaved Interaction Synthesis</h2><p>The INS module jointly models solo and interactive behaviors from a first-person interaction perspective. That perspective helps represent what one participant does while responding to another, rather than treating interaction as an unordered collection of poses. The interleaved design exposes the model to individual and relational motion patterns within a unified paradigm.</p><p>The practical benefit is a shared motion space in which generated sequences can move between solo behavior and interaction without changing modeling language. This matters for text-to-motion systems because prompts combine actions, roles, and relations. A description such as two people exchanging an object requires local body plausibility and a consistent temporal relation.</p></section><section id="relative-coordination-refinement"><h2>Relative Coordination Refinement</h2><p>INS provides a joint synthesis proposal, but it does not guarantee that generated participants remain synchronized. REC addresses this by refining relative coordination and mutual dynamics. Its target is relational: distances, timing, and changes between characters should form a coherent interaction even when each individual trajectory looks plausible in isolation.</p><p>The separation between synthesis and refinement is conceptually useful. A generator can model broad behavior and then apply a relation-aware correction. The correction is not a generic smoothness filter. It focuses on coupling that defines an interaction, including synchronization, relative motion, and response timing.</p></section><section id="text-alignment-and-diversity"><h2>Text alignment and diversity</h2><p>The paper evaluates text-to-motion alignment and diversity, objectives that can conflict. A model may generate varied sequences by ignoring the prompt, or follow it by collapsing to a narrow mode. Integrated dynamics and coordination refinement aim to improve both: the prompt describes the interaction, while the model retains multiple plausible realizations.</p><p>The interpretation is task-specific. Reported improvements support stronger alignment and diversity on evaluated benchmarks and protocols. They do not imply that every generated interaction is physically grounded, socially appropriate, or executable by a real character. Those properties require separate evaluation of contacts, identity, body proportions, environment constraints, and semantics.</p></section><section id="positioning-among-embodied-motion-work"><h2>Positioning among embodied-motion work</h2><p>InterSyn studies multi-person motion synthesis, not a complete human–object–scene simulator. Uni-Inter unifies human–human, human–object, and human–scene interactions in a shared spatial volume, while LaxMotion studies relaxed supervision for 3D motion. InterSyn’s distinctive axis is interleaved learning of solo and multi-person dynamics plus refinement of relative coordination.</p><p>This distinction matters for research synthesis. A model that coordinates two characters may still lack object affordance or scene geometry. Conversely, a scene-aware motion model may need an interaction module to synchronize agents. Keeping these axes separate makes it easier to combine methods without claiming that one paper solves all embodied motion problems.</p></section><section id="limits-and-next-experiments"><h2>Limits and next experiments</h2><p>The demonstrated setting is motion synthesis from integrated solo and multi-person data. The abstract does not establish performance for arbitrary numbers of people, long-horizon social interaction, object contacts, or environments with strict physical constraints. Relative coordination can improve synchronization while still producing foot sliding, collisions, or semantically incorrect responses.</p><p>Future work could evaluate cross-dataset transfer, variable group size, object-mediated interaction, and explicit contact validity. A useful extension would connect REC to a world model or simulator that checks generated motion consequences. Such tests would show whether interleaved learning supports controllable and executable interaction, not only convincing coordination.</p></section><section id="interaction-as-a-relational-representation"><h2>Interaction as a relational representation</h2><p>InterSyn’s relational emphasis suggests that multi-person motion should be represented with both individual state and pairwise or group state. A participant’s velocity, orientation, and gesture are meaningful partly because of how they change relative to another participant. This representation can support editing: one character can respond earlier, move closer, or change role while the system preserves the other trajectories. It also gives evaluators more informative diagnostics than a single pose error.</p><p>The next step is to connect relational motion with objects and scenes. Human–human coordination does not cover the affordances of a table, tool, or articulated object, and visually synchronized motion can still violate contact or balance. A unified model could combine interleaved character dynamics with scene state, object affordances, and a simulator that verifies transitions. That would extend InterSyn’s core lesson from synchronized bodies to interaction graphs whose nodes include people, objects, and environments.</p></section><section id="relational-metrics-for-interaction"><h2>Relational metrics for interaction</h2><p>InterSyn should be evaluated with relational metrics in addition to per-joint error. Measure relative distance, phase alignment, response latency, collision rate, and whether one participant’s action causes the expected change in another. Text alignment and diversity remain important, but they cannot reveal whether an exchange is coordinated. These diagnostics expose cases where two individually plausible trajectories fail as an interaction.</p><p>The same evaluation can support world-model research. If a model predicts how participants respond to one another, its latent state may serve as a compact interaction representation. A simulator or scene-aware verifier can then test object contact, balance, and environmental constraints, extending interleaved character learning toward a broader action–observation–update loop.</p><p>Where the claim should stop. InterSyn does not establish that interleaved learning solves social reasoning or physical interaction. The abstract supports better text alignment and diversity for the evaluated motion-synthesis setting, while its method targets synchronized character dynamics. Claims about intention, contact, or safe execution need additional evidence. The paper is most useful as a representation and training lesson: relational motion should be present during synthesis, not reconstructed after independent trajectories have already been generated. That lesson can inform virtual-human systems, interaction-aware video models, and future simulators without expanding the paper into a general embodied agent claim. Implementation questions. Interleaved learning raises a useful implementation question: how should batches mix solo and interactive sequences so that relational supervision is neither too sparse nor too dominant? The answer affects optimization, data balance, and the meaning of a coordination loss. Reporting this composition is important for reproducing the reported gains and for understanding whether the model learns a general interaction prior or specializes to the observed group patterns. A second question concerns controllable generation. If a user edits one participant’s role or timing, the model should update the coupled trajectory without destroying the other motions. Testing such counterfactual edits would connect InterSyn to interactive motion planning and reveal whether the learned relation is represented explicitly or only emerges in the final samples.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Ma et al. propose InterSyn, which interleaves solo and multi-person motion learning through an interaction-synthesis module and refines relative coordination to improve synchronized, text-aligned interaction motion.</blockquote>
+        <p><strong>Scope:</strong> The demonstrated scope is motion synthesis from integrated solo and multi-person data. The abstract does not establish generality to arbitrary numbers of people, environments, or interaction semantics outside the evaluated distributions.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>InterSyn uses INS to jointly model solo and interactive behavior and REC to refine relative coordination among participants.</td><td>InterSyn paper, Method Sections 3–4 on INS and REC; ICCV 2025 version of record.</td></tr><tr><td>The paper reports improved text-to-motion alignment and diversity over compared methods.</td><td>InterSyn paper, Abstract and Experiments Section 5; ICCV 2025 version of record.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/intersyn/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Yiyi Ma, Yuanzhi Liang, Xiu Li, Chi Zhang, and Xuelong Li. “InterSyn: Interleaved Learning for Dynamic Motion Synthesis in the Wild.” 2025 IEEE/CVF International Conference on Computer Vision (ICCV) (2025), 12832-12841. https://doi.org/10.1109/ICCV51701.2025.01192.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/intersyn/citation.bib">BibTeX</a><a href="/publications/intersyn/citation.ris">RIS</a><a href="/publications/intersyn/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

@@ -42,6 +42,7 @@
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="diffusion post-training; latent reward model; uncertainty estimation; video generation; preference optimization; reward reliability; uncertainty-guided diffusion post-training; latent reward uncertainty">
   <meta name="citation_abstract" content="Latent reward models can supervise visual diffusion models without decoding intermediate states into pixel space. This makes alignment with human preferences more efficient. However, existing latent reward models output only scalar scores. They do not estimate the uncertainty of each prediction. The generator therefore cannot determine which feedback is reliable. This can drive optimization in the wrong direction and lead to reward hacking. We propose SURE, a unified latent-space framework for image and video diffusion models. It learns reward distributions and directly uses their reliability to guide dense post-training. First, we propose sample-adaptive latent reward model (SURE-LRM). It predicts a Gaussian utility for each noisy latent. Its mean predicts the reward score. Its variance reflect the uncertainty of prediction without human annotation. The learned distribution then guides post-training through uncertainty-guided reward feedback learning (SURE-REFL). This method provides uncertainty-guided dense feedback along the denoising trajectory. At selected transitions, SURE-REFL queries the frozen SURE-LRM. It converts detached variance into reliability weights for samples at the same transition. Each weighted reward is backpropagated only through its local transition. The entire process remains in latent space and requires neither pixel-space decoding nor the full denoising graph. Experiments show that SURE-LRM improves preference prediction over strong baselines. SURE-REFL achieves the sota performance among various metrics and further improves optimization stability. It also achieves the highest VBench quality, semantic, and total scores among the evaluated methods.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.06125">
   <meta name="citation_conference_title" content="Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027)">
   <meta name="citation_publisher" content="AAAI">
   <meta name="citation_arxiv_id" content="2608.06125">
@@ -261,9 +262,9 @@
         <p>SURE models latent rewards as distributions and uses uncertainty to weight dense feedback along denoising transitions in image and video diffusion post-training.</p>
       </section>
 
+<section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/sure/">Read the long-form Research Note: SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training</a></p></section>
 
-
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Core work</span><p>SURE estimates latent reward uncertainty and uses it to weight local denoising feedback, making reward reliability explicit in diffusion post-training.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Post-Training &amp; Credit Assignment</a><span class="path-role">Core work</span><p>SURE makes reward reliability explicit by estimating latent uncertainty and using it to weight dense denoising feedback in visual post-training.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TelePhysica: Executable Reconstruction of Physically Interactive Scenes | Yuanzhi Liang</title>
+  <meta name="description" content="An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/telephysica/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/telephysica/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="TelePhysica: Executable Reconstruction of Physically Interactive Scenes | Yuanzhi Liang">
+  <meta property="og:description" content="An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/telephysica/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TelePhysica: Executable Reconstruction of Physically Interactive Scenes | Yuanzhi Liang">
+  <meta name="twitter:description" content="An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/telephysica/#webpage",
+      "url": "https://akira-l.github.io/research-notes/telephysica/",
+      "name": "TelePhysica: Executable Reconstruction of Physically Interactive Scenes",
+      "description": "An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/telephysica/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/telephysica/#article",
+      "url": "https://akira-l.github.io/research-notes/telephysica/",
+      "headline": "TelePhysica: Executable Reconstruction of Physically Interactive Scenes",
+      "description": "An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/telephysica/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/telephysica/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/telephysica/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/telephysica/",
+      "dateModified": "2026-12-11",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "TelePhysica",
+        "physical AI",
+        "world action models",
+        "scene reconstruction",
+        "physical verification",
+        "video synthesis"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/telephysica/#paper",
+      "url": "https://akira-l.github.io/publications/telephysica/",
+      "name": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+      "headline": "TelePhysica: Agentic Reconstruction of Physically Interactive Scenes",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ruiqi Shu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xufeng Zhan"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-11-13",
+      "inLanguage": "en",
+      "keywords": [
+        "TelePhysica",
+        "physical AI",
+        "world action models",
+        "scene reconstruction",
+        "physical verification",
+        "video synthesis"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "arXiv · 2026"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/telephysica/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TelePhysica: Executable Reconstruction of Physically Interactive Scenes",
+          "item": "https://akira-l.github.io/research-notes/telephysica/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">TelePhysica</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>TelePhysica: Executable Reconstruction of Physically Interactive Scenes</h1>
+      <p class="subtitle">An overview of how TelePhysica connects scene reconstruction, physical verification, and trajectory-grounded video synthesis for interactive 4D environments.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/telephysica/">TelePhysica: Agentic Reconstruction of Physically Interactive Scenes</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Ruiqi Shu, Xufeng Zhan, Yuanzhi Liang, Haibin Huang, Chi Zhang, Xuelong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> arXiv · 2026</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">TelePhysica</span><span class="tag">physical AI</span><span class="tag">world action models</span><span class="tag">scene reconstruction</span><span class="tag">physical verification</span><span class="tag">video synthesis</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/video-generation-world-models/">World models &amp; video generation</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#from-a-single-photograph-to-an-executable-physical-state">From a single photograph to an executable physical state</a></li><li><a href="#trajectories-as-a-test-of-executable-scene-state">Trajectories as a test of executable scene state</a></li><li><a href="#physical-verification-and-model-revision">Physical verification and model revision</a></li><li><a href="#video-synthesis-grounded-in-interaction">Video synthesis grounded in interaction</a></li><li><a href="#evidence-limitations-and-next-steps">Evidence, limitations, and next steps</a></li><li><a href="#what-the-verification-loop-actually-tests">What the verification loop actually tests</a></li><li><a href="#physical-ai-scope-and-limitations">Physical-AI scope and limitations</a></li><li><a href="#single-image-scope-and-solver-assumptions">Single-image scope and solver assumptions</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>A visual reconstruction can be geometrically impressive and still be unusable for an agent. A scene may contain the right objects but omit the contact surfaces, affordances, or dynamics needed to decide what action is safe. Conversely, a video generator can produce a convincing future without representing an executable scene at all. Physical AI needs both sides of the problem: a representation that can be acted on and a way to verify that the predicted consequence is physically plausible.</p><p>TelePhysica, “Agentic Reconstruction of Physically Interactive Scenes,” targets this connection. It treats reconstruction as an interactive loop in which an agent builds a scene representation, checks it through physical reasoning, and uses trajectories to ground video synthesis. The project is relevant to world models, neural simulators, world action models, and embodied interaction because it asks whether a reconstructed scene can support executable counterfactuals rather than only a photorealistic view.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>TelePhysica links 4D scene reconstruction to executable trajectories and physical verification, using action consequences to ground interactive video synthesis.</p></section>
+      <section id="from-a-single-photograph-to-an-executable-physical-state"><h2>From a single photograph to an executable physical state</h2><p>A single photograph leaves depth, support clearance, and material behavior underconstrained. A visually plausible reconstruction can therefore interpenetrate or collapse under gravity when an agent tries to interact with it. TelePhysica addresses this problem by reconstructing an executable multi-regime physical world from one image, rather than treating image-to-video synthesis as a sufficient representation of the scene.</p><p>A vision-language coding agent synthesizes separable visual meshes and declarative physical models. The reconstruction then passes through two checks: pixel-aligned silhouette critique and a zero-force gravitational-equilibrium preflight. These checks are concrete constraints on the reconstructed state. They do not make the scene fully identified, but they reject visually plausible hypotheses that are mechanically inconsistent before trajectories are used for video synthesis.</p></section><section id="trajectories-as-a-test-of-executable-scene-state"><h2>Trajectories as a test of executable scene state</h2><p>A reconstructed scene becomes more credible when simulated trajectories remain consistent with its geometry and physical model. TelePhysica uses this connection to guide stateful video diffusion. Instead of generating an unconstrained future from pixels, the system conditions synthesis on trajectories produced by the verified solver. A wrong depth or support relation can therefore be exposed by motion that violates contact or equilibrium.</p><p>Trajectory grounding makes reconstruction falsifiable, but it does not imply every generated trajectory is physically correct. The solver and material parameters define available checks. The contribution is the explicit connection between reconstructed state, simulation, and video synthesis, creating a measurable interface for physical AI.</p></section><section id="physical-verification-and-model-revision"><h2>Physical verification and model revision</h2><p>Verification supplies feedback about a candidate reconstruction. Silhouette critique checks image alignment, while zero-force equilibrium checks whether the declarative physical model is stable under gravity. A failed check identifies an inconsistency in the scene hypothesis or its parameters. The closed loop can then revise the executable representation before trajectories are used for video synthesis.</p><p>The verifier is not an oracle for every aspect of reality. It can reject interpenetration or instability under the implemented solver while missing hidden mechanisms, unknown materials, or unmodeled deformation. Reporting rejected reconstructions and corrected models is as important as successful renderings because it shows which assumptions the loop can actually test.</p></section><section id="video-synthesis-grounded-in-interaction"><h2>Video synthesis grounded in interaction</h2><p>Video generation becomes more informative when the motion and scene state are linked to an action trajectory. The output can show what an interaction would look like while preserving the spatial relationships required by the executable scene. This is different from unconstrained video prediction, where a plausible continuation may drift away from the object’s physical state. TelePhysica’s synthesis component is valuable as a bridge between visual imagination and planning, provided the trajectory remains a source of constraints rather than a decorative conditioning signal.</p><p>The same framework can support world action models that answer “what if” questions in visual form. An agent could compare trajectories, inspect their predicted consequences, and choose an intervention. For this to work, generated video should be checked against the reconstructed state and not evaluated only by perceptual similarity. Physical verification can serve as a guardrail, while human or task-level evaluation can assess whether the imagined consequence is useful for decisions.</p></section><section id="evidence-limitations-and-next-steps"><h2>Evidence, limitations, and next steps</h2><p>The evidence should be read across single-image reconstruction, equilibrium verification, constitutive material behavior, and trajectory-conditioned video synthesis. The 100-scene benchmark, deformable-cloth ablations, and force-reversal demonstrations test different parts of the system. A strong result is one where verification and simulation expose errors that ordinary view-synthesis metrics would miss.</p><p>TelePhysica does not establish a complete physical simulator for the open world. Material identification, articulated contacts, deformable bodies, long-horizon planning, and real sensor noise remain difficult. The representation may inherit biases from reconstruction data and solver priors. Future work should test transfer across scenes and embodiments while measuring physical validity and visual fidelity separately.</p></section><section id="what-the-verification-loop-actually-tests"><h2>What the verification loop actually tests</h2><p>TelePhysica’s verification loop uses two concrete checks. Pixel-aligned silhouette critique tests whether reconstructed meshes explain the photograph, while zero-force gravitational-equilibrium preflight tests whether the declarative physical model remains stable without an applied force. The paper reports equilibrium-verified recovery on a 100-scene single-image benchmark, improving from 0% for single-pass synthesis to 81% for the closed-loop system. This is evidence about executable reconstruction under the stated solver and thresholds.</p><p>The compiled world includes rigid bodies, articulated chains, co-dimensional cloth shells, and tetrahedral elastodynamics. Constitutive ablations compare deformable cloth behavior with matched rigid-plate proxies, and simulated trajectories condition video diffusion through pixel-aligned structural streams. These details make TelePhysica a physical-AI system with explicit simulation and verification interfaces. They do not imply that material parameters are fully identified or that the solver covers every real-world contact and deformation.</p></section><section id="physical-ai-scope-and-limitations"><h2>Physical-AI scope and limitations</h2><p>TelePhysica’s single-image reconstruction and solver interface target executable physical scenes, but material parameters are initialized from priors and verification thresholds. A stable equilibrium is evidence that a scene satisfies selected mechanical checks, not proof that every hidden property matches the real object. Transfer to unfamiliar materials, articulated contacts, deformable surfaces, and real sensor noise remains an open physical-identification problem.</p><p>The trajectory-conditioned video result is similarly bounded. Simulated trajectories provide structural streams that preserve motion direction under counterfactual force reversals in the reported setup, but video quality does not replace a physical measurement. The strongest interpretation is that TelePhysica makes scene state, simulation, and verification explicit interfaces for physical AI, creating a testable foundation for later embodied systems.</p></section><section id="single-image-scope-and-solver-assumptions"><h2>Single-image scope and solver assumptions</h2><p>TelePhysica begins from a single uncalibrated photograph, where monocular depth and support clearance are underconstrained. The vision-language coding agent creates separable meshes and declarative physical models, then the verification loop checks silhouette alignment and zero-force gravitational equilibrium. This is a concrete test of whether a scene is executable under the chosen solver, not a claim that every hidden material property has been recovered.</p><p>The multi-regime solver includes rigid bodies, articulated chains, cloth shells, and tetrahedral elastodynamics. Constitutive ablations show why deformable materials should not be replaced by rigid proxies when the research question concerns physical response. Simulated trajectories then condition video diffusion through pixel-aligned structural streams. The complete pipeline connects reconstruction, verification, simulation, and visual synthesis while leaving transfer to real scenes as an open question.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation.</blockquote>
+        <p><strong>Scope:</strong> Material parameters are initialized from priors, so a stable reconstruction is not automatically a physically identified world. Results depend on the benchmark, solver, verification thresholds, and trajectory-conditioning setup.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>The paper defines reconstruction in relation to physically interactive and executable scene state.</td><td>TelePhysica paper, abstract and scene-reconstruction formulation; Section 4</td></tr><tr><td>Trajectory-grounded synthesis is evaluated with interaction or physical-consistency evidence.</td><td>TelePhysica paper, Experiments section, trajectory demonstrations and physical-verification results.</td></tr><tr><td>The closed-loop agent revises the procedural scene program after silhouette and equilibrium checks before trajectory synthesis.</td><td>TelePhysica paper, agentic reconstruction pipeline Section 3.2 and ablation analysis Section 4.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/telephysica/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Ruiqi Shu, Xufeng Zhan, Yuanzhi Liang, Haibin Huang, Chi Zhang, and Xuelong Li. “TelePhysica: Agentic Reconstruction of Physically Interactive Scenes.” arXiv (2026). arXiv:2611.18078.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/telephysica/citation.bib">BibTeX</a><a href="/publications/telephysica/citation.ris">RIS</a><a href="/publications/telephysica/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

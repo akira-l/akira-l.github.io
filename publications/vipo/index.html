@@ -42,6 +42,7 @@
   <meta name="citation_language" content="en">
   <meta name="citation_keywords" content="visual generation; GRPO; pixel-level advantage; preference optimization; structured feedback; visual preference optimization; visual alignment; pixel-level advantage maps; perceptual structuring module">
   <meta name="citation_abstract" content="Reinforcement learning (RL) has become a powerful tool for post-training visual generative models, with Group Relative Policy Optimization (GRPO) increasingly used to align generators with human preferences. However, existing GRPO pipelines rely on a single scalar reward per sample, treating each image or video as a holistic entity and ignoring the rich spatial and temporal structure of visual content. This coarse supervision hinders the correction of localized artifacts and the modeling of fine-grained perceptual cues. We introduce Visual Preference Policy Optimization (ViPO), a GRPO variant that lifts scalar feedback into structured, pixel-level advantages. ViPO employs a Perceptual Structuring Module that uses pretrained vision backbones to construct spatially and temporally aware advantage maps, redistributing optimization pressure toward perceptually important regions while preserving the stability of standard GRPO. Across both image and video benchmarks, ViPO consistently outperforms vanilla GRPO, improving in-domain alignment with human-preference rewards and enhancing generalization on out-of-domain evaluations. The method is architecture-agnostic, lightweight, and fully compatible with existing GRPO training pipelines, providing a more expressive and informative learning signal for visual generation.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2511.18719">
   <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition">
   <meta name="citation_firstpage" content="27260">
   <meta name="citation_lastpage" content="27269">
@@ -261,7 +262,7 @@
 
 <section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/vipo/">Read the long-form Research Note: ViPO: From Scalar Rewards to Pixel-Level Advantage Maps</a></p></section>
 
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Generation Post-Training</a><span class="path-role">Core work</span><p>ViPO uses perceptual features to convert a sample-level GRPO advantage into spatial or spatiotemporal advantages, changing where the optimization update is applied.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/trustworthy-visual-post-training/">Trustworthy Visual Post-Training &amp; Credit Assignment</a><span class="path-role">Core work</span><p>ViPO studies trustworthy visual post-training through spatial and temporal credit assignment, turning scalar preference feedback into perceptually structured updates.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>

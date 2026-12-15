@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies | Yuanzhi Liang</title>
+  <meta name="description" content="How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/counterfactual-velocity-steering/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/counterfactual-velocity-steering/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies | Yuanzhi Liang">
+  <meta property="og:description" content="How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/counterfactual-velocity-steering/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies | Yuanzhi Liang">
+  <meta name="twitter:description" content="How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/#webpage",
+      "url": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/",
+      "name": "Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies",
+      "description": "How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/#article",
+      "url": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/",
+      "headline": "Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies",
+      "description": "How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+      "dateModified": "2026-12-11",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "Counterfactual Velocity Steering",
+        "flow-based robot policies",
+        "world action models",
+        "same-state references",
+        "orthogonal debiasing",
+        "velocity fields",
+        "action debiasing"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/counterfactual-velocity-steering/#paper",
+      "url": "https://akira-l.github.io/publications/counterfactual-velocity-steering/",
+      "name": "Counterfactual Velocity Steering for World Action Models",
+      "headline": "Counterfactual Velocity Steering for World Action Models",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Xufeng Zhan"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Ye Lu"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-11-23",
+      "inLanguage": "en",
+      "keywords": [
+        "Counterfactual Velocity Steering",
+        "flow-based robot policies",
+        "world action models",
+        "same-state references",
+        "orthogonal debiasing",
+        "velocity fields",
+        "action debiasing"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "arXiv · 2026"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies",
+          "item": "https://akira-l.github.io/research-notes/counterfactual-velocity-steering/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Counterfactual Velocity Steering</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>Counterfactual Velocity Steering: Geometry-Calibrated Debiasing for Flow Policies</h1>
+      <p class="subtitle">How same-state reference residuals and orthogonal geometry correction debias flow-based world-action policies during fine-tuning.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/counterfactual-velocity-steering/">Counterfactual Velocity Steering for World Action Models</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, Xuelong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> arXiv · 2026</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">Counterfactual Velocity Steering</span><span class="tag">flow-based robot policies</span><span class="tag">world action models</span><span class="tag">same-state references</span><span class="tag">orthogonal debiasing</span><span class="tag">velocity fields</span><span class="tag">action debiasing</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/video-generation-world-models/">World models &amp; video generation</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#why-full-vector-subtraction-is-unsafe">Why full-vector subtraction is unsafe</a></li><li><a href="#same-state-residuals-and-shrinkage">Same-state residuals and shrinkage</a></li><li><a href="#orthogonal-geometry-calibrated-correction">Orthogonal geometry-calibrated correction</a></li><li><a href="#what-the-controlled-results-support">What the controlled results support</a></li><li><a href="#limits-and-transfer">Limits and transfer</a></li><li><a href="#interpretation-and-evaluation-boundaries">Interpretation and evaluation boundaries</a></li><li><a href="#fine-tuning-objective-and-practical-boundary">Fine-tuning objective and practical boundary</a></li><li><a href="#what-the-paper-contributes">What the paper contributes</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>Flow-based robot policies generate actions by repeatedly evaluating a conditional velocity field. A natural debiasing idea is to query the policy under a task-agnostic condition and subtract that velocity from the task-conditioned prediction. Counterfactual Velocity Steering shows that this subtraction can be wrong because the reference contains a large shared transport component as well as task-irrelevant bias. Removing the full vector can damage useful action flow.</p><p>The paper introduces a same-state diagnostic and shrinkage analysis. It measures how reference and task-conditioned velocities align, then removes only the residual component orthogonal to the task velocity. A small task-dependent scale is predicted from instruction geometry, and the correction is incorporated by reweighting the supervised video-action objective during fine-tuning. The contribution is a geometry-calibrated debiasing principle for flow-based world action models, with deliberately modest and non-monotonic gains.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>Counterfactual Velocity Steering separates shared transport from task-irrelevant flow residuals, then applies a small orthogonal correction during supervised policy fine-tuning.</p></section>
+      <section id="why-full-vector-subtraction-is-unsafe"><h2>Why full-vector subtraction is unsafe</h2><p>A task-agnostic reference velocity is not necessarily pure bias. It can contain transport shared with the task-conditioned policy, such as moving through a common action manifold or maintaining scene-compatible flow. Subtracting the entire reference therefore removes useful motion together with any harmful residual. The same-state condition is necessary because a reference from another state mixes policy bias with state mismatch.</p><p>The paper frames debiasing as a geometry problem. Compare velocities at the same state, measure their alignment and norm, and identify which component is orthogonal to the task direction. This avoids treating the reference vector as an unconditional correction target and gives a reproducible diagnostic before any fine-tuning update.</p></section><section id="same-state-residuals-and-shrinkage"><h2>Same-state residuals and shrinkage</h2><p>The same-state diagnostic exposes whether a reference signal contains a meaningful residual. On Fast-WAM across the reported RoboTwin tasks, task-agnostic and task-conditioned velocities are strongly aligned, and averaging completed-state references retains most of the individual norm. These observations explain why aggressive subtraction damages generation.</p><p>Shrinkage analysis asks how much correction is justified by reference signal-to-noise. The correction should be small when the residual is uncertain and larger only when geometry supports it. This is a calibration rule for flow fields, not a claim that one fixed coefficient works across tasks or states.</p></section><section id="orthogonal-geometry-calibrated-correction"><h2>Orthogonal geometry-calibrated correction</h2><p>The proposed correction removes the component orthogonal to the task velocity while preserving aligned transport. Its scale is task-dependent and predicted from instruction geometry. This construction respects the directional structure of a flow policy: it changes the component most plausibly associated with task-irrelevant bias without discarding motion that carries the policy toward requested behavior.</p><p>The correction is applied through a reweighted supervised video-action objective during fine-tuning. This makes the method distinct from a test-time vector subtraction heuristic. The policy is trained with a calibrated residual signal, and the resulting change can be evaluated with the same action and success metrics as the original flow policy.</p></section><section id="what-the-controlled-results-support"><h2>What the controlled results support</h2><p>The paper reports that corrupted instructions still permit measurable success in the stated Fast-WAM and RoboTwin setting, while dynamic visual corruption nearly eliminates success. A fixed centered orthogonal correction reaches 92.7% versus a 92.1% baseline in one randomized 1000-trial sweep. An angular-scale pilot reports an offline oracle-gated bound of 94.5% and a best learned online realization of 92.5%.</p><p>These numbers support a diagnostic and correction principle, not a universal improvement claim. Gains are non-monotonic and some differences fall within run-to-run variation. The defensible conclusion is that preserving shared transport and calibrating the residual can be safer than full-vector subtraction under evaluated flow-policy conditions.</p></section><section id="limits-and-transfer"><h2>Limits and transfer</h2><p>The method depends on same-state references, a meaningful task velocity, and instruction geometry that predicts a useful correction scale. If the state is mismatched or visual input is corrupted, orthogonal debiasing cannot recover missing information. The paper targets flow-based world-action policies, so transfer to other policy parameterizations requires new evidence.</p><p>Future tests should vary reference quality, state matching, task geometry, and fine-tuning data. Independent runs and larger task suites are important because reported gains are small. The broader direction is to make flow-policy corrections inspectable, separating transport, task direction, and residual bias before updating a world-action model.</p></section><section id="interpretation-and-evaluation-boundaries"><h2>Interpretation and evaluation boundaries</h2><p>The same-state diagnostic should be run before fine-tuning. It measures whether task-conditioned and task-agnostic velocities share a transport direction and whether the reference residual has enough signal-to-noise to justify a correction. If the reference is collected from another state, the residual is confounded by state mismatch. The paper’s geometry-calibrated scale is meaningful only after this matching condition is satisfied.</p><p>The reported results are deliberately modest. Instruction corruption remains partly recoverable, while dynamic visual corruption nearly eliminates success. The centered orthogonal correction improves one randomized sweep by a small amount, and the learned angular scale remains close to baseline. These findings support careful debiasing of flow fields, not a general claim that counterfactual steering solves perception or policy robustness.</p></section><section id="fine-tuning-objective-and-practical-boundary"><h2>Fine-tuning objective and practical boundary</h2><p>The correction is integrated by reweighting the supervised video-action objective during fine-tuning. This changes the learned flow field rather than applying an unverified vector operation only at deployment. The objective can preserve shared task transport while reducing the residual component identified by same-state geometry. Evaluation should compare original and reweighted objectives with identical data and training budgets.</p><p>The method cannot compensate for missing visual state. Dynamic visual corruption nearly eliminates success in the reported setup, marking a boundary between flow debiasing and perception. Future work should combine the diagnostic with uncertainty over state estimates, then test whether the learned scale transfers across tasks without relying on an offline oracle.</p></section><section id="what-the-paper-contributes"><h2>What the paper contributes</h2><p>The paper’s main contribution is a reproducible diagnosis of shared transport in flow-based world-action models and a correction that respects velocity geometry. Its evidence shows why an intuitive intervention can fail, how an orthogonal residual can be defined, and how a small learned scale can be inserted into supervised fine-tuning.</p><p>This is a focused result with clear boundaries. It does not claim to solve perception, dynamics identification, or all policy robustness. Its value is methodological: counterfactual references should be measured at the same state and decomposed before they are used to change a flow field.</p><p>A diagnostic before a correction. The same-state reference condition turns an intuitive policy intervention into a measurable hypothesis. Before changing the objective, compare the task velocity, reference velocity, residual angle, residual norm, and resulting success. This sequence can reveal whether a failure comes from shared transport, a noisy reference, or a corrupted visual state. That diagnostic is useful for world-action-model research because it separates representation mismatch from optimization error. A correction can be small and still be valuable if it improves the policy without erasing transport. Conversely, a large benchmark gain should be treated cautiously when it depends on an oracle scale or a narrow randomized sweep. The resulting workflow is conservative by design: diagnose the flow, isolate the residual, reweight supervised learning, and verify transfer across tasks.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Zhan et al. study counterfactual velocity correction in world action models and propose geometry-calibrated orthogonal debiasing that preserves shared transport while reducing task-irrelevant components.</blockquote>
+        <p><strong>Scope:</strong> The gains are non-monotonic and some differences remain within run-to-run variation. The method targets flow-based action policies and depends on state matching, reference quality, and geometry estimates.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>The same-state diagnostic compares task-conditioned and task-agnostic policy velocities and quantifies shared transport before correction.</td><td>Counterfactual Velocity Steering paper, Method Section 3.1 on same-state references and shrinkage.</td></tr><tr><td>The correction preserves aligned transport and removes an orthogonal residual whose scale is predicted from instruction geometry.</td><td>Counterfactual Velocity Steering paper, Method Section 3.2 and Section 3.3 on orthogonal correction and geometry scaling.</td></tr><tr><td>Controlled instruction and dynamic-visual corruption sweeps evaluate the correction on Fast-WAM and RoboTwin.</td><td>Counterfactual Velocity Steering paper, Experiments Section 4 and Table 2; ablations Section 4.3.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/counterfactual-velocity-steering/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Xufeng Zhan, Yuanzhi Liang, Ye Lu, Haibin Huang, Chi Zhang, and Xuelong Li. “Counterfactual Velocity Steering for World Action Models.” arXiv (2026). arXiv:2611.30204.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/counterfactual-velocity-steering/citation.bib">BibTeX</a><a href="/publications/counterfactual-velocity-steering/citation.ris">RIS</a><a href="/publications/counterfactual-velocity-steering/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

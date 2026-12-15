@@ -88,8 +88,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
       },
       "names": {
-        "en": "Video Generation and World Models",
-        "zh-CN": "视频生成与世界模型"
+        "en": "Physical AI, World Models & Video Generation",
+        "zh-CN": "物理智能、世界模型与视频生成"
       },
       "relationship": {
         "en": "The Embodied Brains roadmap places predictive world and action models inside a larger stack of shared contracts, physical harnesses, verification, and closed-loop learning.",

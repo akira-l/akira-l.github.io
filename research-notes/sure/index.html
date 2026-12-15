@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training | Yuanzhi Liang</title>
+  <meta name="description" content="How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/sure/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/sure/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training | Yuanzhi Liang">
+  <meta property="og:description" content="How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/sure/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training | Yuanzhi Liang">
+  <meta name="twitter:description" content="How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/sure/#webpage",
+      "url": "https://akira-l.github.io/research-notes/sure/",
+      "name": "SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training",
+      "description": "How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/sure/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/sure/#article",
+      "url": "https://akira-l.github.io/research-notes/sure/",
+      "headline": "SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training",
+      "description": "How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/sure/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/sure/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/sure/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/sure/",
+      "dateModified": "2026-12-11",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "SURE",
+        "latent reward modeling",
+        "Gaussian utility",
+        "sample variance",
+        "diffusion post-training",
+        "local credit assignment"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/sure/#paper",
+      "url": "https://akira-l.github.io/publications/sure/",
+      "name": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+      "headline": "Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Ke Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Ziqiao Weng"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "XueLong Li"
+        }
+      ],
+      "datePublished": "2027",
+      "inLanguage": "en",
+      "keywords": [
+        "SURE",
+        "latent reward modeling",
+        "Gaussian utility",
+        "sample variance",
+        "diffusion post-training",
+        "local credit assignment"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "AAAI 2027 (accepted) · 2027 · forthcoming"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/sure/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training",
+          "item": "https://akira-l.github.io/research-notes/sure/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">SURE</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>SURE: Uncertainty-Guided Latent Rewards for Diffusion Post-Training</h1>
+      <p class="subtitle">How SURE predicts Gaussian latent rewards and applies detached inverse-standard-deviation reliability weights at matched denoising transitions for diffusion post-training.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/sure/">Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Rui Li, Yuanzhi Liang, Ke Hao, Ziqiao Weng, Haibin Huang, Chi Zhang, XueLong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> AAAI 2027 (accepted) · 2027 · forthcoming</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">SURE</span><span class="tag">latent reward modeling</span><span class="tag">Gaussian utility</span><span class="tag">sample variance</span><span class="tag">diffusion post-training</span><span class="tag">local credit assignment</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/trustworthy-visual-post-training/">Trustworthy post-training</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#why-a-scalar-latent-reward-is-incomplete">Why a scalar latent reward is incomplete</a></li><li><a href="#sure-lrm-gaussian-utility-per-noisy-latent">SURE-LRM: Gaussian utility per noisy latent</a></li><li><a href="#sure-refl-and-matched-transition-credit">SURE-REFL and matched-transition credit</a></li><li><a href="#what-the-experiments-support">What the experiments support</a></li><li><a href="#what-a-careful-reproduction-should-record">What a careful reproduction should record</a></li><li><a href="#limits-and-extensions">Limits and extensions</a></li><li><a href="#reliability-and-credit-assignment">Reliability and credit assignment</a></li><li><a href="#reproduction-checklist">Reproduction checklist</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>Latent reward models can supervise diffusion models without decoding every intermediate state into pixels, but a scalar score does not reveal whether a particular prediction is reliable. SURE-LRM addresses this uncertainty directly. For each noisy latent, it predicts a Gaussian utility distribution: the mean estimates the reward and the variance reflects uncertainty without requiring new human annotations. The distribution gives post-training a way to distinguish a confident signal from a fragile one.</p><p>SURE-REFL uses that distribution to guide dense latent feedback. At matched denoising transitions, it detaches the variance, converts inverse standard deviation into a reliability weight, and backpropagates the weighted reward only through the local transition. The result is a latent-space post-training method for image and video diffusion that makes uncertainty and credit assignment explicit while avoiding pixel decoding and a full denoising graph.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>SURE combines Gaussian latent reward modeling with detached inverse-variance weighting and matched-transition local gradients for uncertainty-guided diffusion post-training.</p></section>
+      <section id="why-a-scalar-latent-reward-is-incomplete"><h2>Why a scalar latent reward is incomplete</h2><p>A latent reward model can evaluate a noisy latent efficiently, but a scalar output hides how certain the prediction is. Two latents may receive similar means while one lies in a well-supported region of the reward model and the other is ambiguous. If both signals are optimized equally, the generator may follow an unreliable ranking and amplify reward-model artifacts. SURE treats uncertainty as part of the feedback rather than an after-the-fact diagnostic.</p><p>The distinction is especially important for dense diffusion feedback. A final sample is produced through many noisy transitions, yet a scalar reward arrives after the full process. If uncertainty is ignored, a weak judgment can be propagated across the trajectory. SURE instead keeps a distributional reward representation available at each noisy latent so the update can remain local and sample-adaptive.</p></section><section id="sure-lrm-gaussian-utility-per-noisy-latent"><h2>SURE-LRM: Gaussian utility per noisy latent</h2><p>SURE-LRM predicts a Gaussian utility for each noisy latent. Its mean is the estimated reward score, while its variance measures predictive uncertainty without human uncertainty labels. The model therefore gives the optimizer two distinct quantities: what the latent appears to satisfy and how stable that estimate is. This is not an ensemble of final image scores; it is a latent reward distribution tied to the diffusion state.</p><p>The Gaussian formulation makes the reliability transformation explicit. A low-variance prediction can receive stronger feedback, while a high-variance prediction is treated cautiously. The variance does not prove that the mean is semantically correct or unbiased. It is evidence about prediction reliability, and its value must be checked against preference accuracy and downstream generation quality.</p></section><section id="sure-refl-and-matched-transition-credit"><h2>SURE-REFL and matched-transition credit</h2><p>SURE-REFL queries the frozen SURE-LRM at selected denoising transitions. It converts detached variance into inverse-standard-deviation reliability weights for samples at the same transition. The weighted reward is then backpropagated only through the local transition. This gives dense feedback a clear credit boundary and avoids constructing gradients through the entire denoising graph.</p><p>The local rule is more than an efficiency trick. It links a reward estimate to the noisy state where that estimate was made. A transition with uncertain utility contributes less to its own update, while a reliable transition can receive stronger pressure. The method thus combines uncertainty calibration with process-level credit assignment in latent space.</p></section><section id="what-the-experiments-support"><h2>What the experiments support</h2><p>The paper reports improved preference prediction for SURE-LRM and improved optimization stability for SURE-REFL across image and video diffusion settings. It also reports leading evaluated VBench quality, semantic, and total scores among compared methods. These claims are tied to the reported reward models, transition schedule, generators, and benchmark protocols.</p><p>The evidence supports uncertainty-guided local feedback under the stated setup. It does not show that variance is a universal measure of semantic correctness, that every noisy transition deserves the same schedule, or that higher VBench scores guarantee human preference or physical validity. Independent calibration and held-out preference tests remain important.</p></section><section id="what-a-careful-reproduction-should-record"><h2>What a careful reproduction should record</h2><p>A reproduction should record the latent layer, Gaussian utility parameterization, sample-variance estimator, transition-selection rule, and inverse-standard-deviation normalization. It should compare detached reliability weighting with fixed weights and a mean-only reward. Reporting preference prediction and generation metrics together reveals whether the reward distribution is useful before it is used for policy updates.</p><p>It is also important to separate sample uncertainty from transition uncertainty. A difficult sample can be ambiguous at every transition, while a single denoising state may be poorly predicted inside an otherwise stable trajectory. Those cases may require different schedules or diagnostic plots. The local-gradient design makes such analysis possible without decoding every intermediate latent.</p></section><section id="limits-and-extensions"><h2>Limits and extensions</h2><p>SURE depends on the latent reward distribution and the transitions selected for feedback. A calibrated variance can still accompany a biased reward model, and low variance can reflect certainty about a shortcut. The method also remains bounded by image and video domains represented in training and evaluation.</p><p>Future work can test uncertainty calibration under new generators, prompts, resolutions, and preference families. Combining reliability weights with spatial credit assignment or semantic verification may help, but such combinations need ablations to avoid double-counting confidence. The central lesson is that reliable diffusion post-training needs both a useful reward mean and an explicit account of how much that mean should be trusted.</p></section><section id="reliability-and-credit-assignment"><h2>Reliability and credit assignment</h2><p>SURE-REFL’s matched-transition rule links uncertainty to the place where the update is made. A high-variance Gaussian utility at one noisy latent should not reduce confidence in every other transition of the same sample. Conversely, a reliable transition can receive useful local pressure even when another transition is ambiguous. This prevents the reward model from collapsing a complex denoising process into one undifferentiated learning rate.</p><p>The approach also preserves a clean comparison between reward modeling and optimization. SURE-LRM estimates the distribution, while SURE-REFL consumes its detached reliability signal. A reproduction can therefore vary the estimator, the inverse-standard-deviation transform, and the transition schedule independently. Those ablations are essential for deciding whether gains come from better uncertainty or simply from a more conservative update.</p></section><section id="reproduction-checklist"><h2>Reproduction checklist</h2><p>A faithful reproduction should report the latent layer used by SURE-LRM, the Gaussian utility parameterization, and the estimator for sample variance. It should also state which transitions are selected, how inverse standard deviation is normalized, and whether variance is detached before weighting. These details determine the effective gradient distribution and cannot be treated as implementation trivia.</p><p>Comparisons should include a mean-only reward, fixed transition weights, and the full SURE-REFL rule. Preference prediction evaluates the reward model before optimization, while image and video metrics evaluate the generator after optimization. Keeping stages separate shows whether improvement comes from uncertainty estimation, local credit, or a conservative update.</p><p>Calibration boundary. A low predicted variance should be interpreted as confidence in the reward prediction, not as proof that the preference is correct. The reward can still encode a narrow or biased notion of quality. SURE’s contribution is to make this uncertainty visible and actionable at the transition level, so a new generator can be tested rather than silently optimized against an unexamined scalar. The same distinction matters when comparing image and video results. A leading benchmark score can coexist with failures on rare concepts or unusual motion. Held-out preference judgments, calibration curves, and error analysis should accompany the score so reliability remains an empirical question.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Li et al. propose SURE, a latent-space diffusion post-training framework that learns reward distributions and uses uncertainty-guided feedback to weight local denoising updates for image and video generation.</blockquote>
+        <p><strong>Scope:</strong> The method depends on the reward distribution learned by SURE-LRM and the selected transition schedule. Uncertainty can indicate model ambiguity without proving that a reward is semantically correct or free from bias.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>Latent uncertainty modulates the strength of diffusion post-training updates.</td><td>SURE paper, abstract and method section describing sample-adaptive latent reward weighting.</td></tr><tr><td>The method is evaluated against fixed-weight reward optimization under the paper’s stated generation and preference benchmarks.</td><td>SURE paper, Experiments section and main comparison tables.</td></tr><tr><td>The uncertainty estimator is consumed by optimization through detached reliability weighting at matched denoising transitions.</td><td>SURE paper, Section 4.4 uncertainty/reliability ablation, Table 6.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/sure/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Rui Li, Yuanzhi Liang, Ke Hao, Ziqiao Weng, Haibin Huang, Chi Zhang, and XueLong Li. “Sample-Adaptive Latent Rewards for Uncertainty-Guided Diffusion Post-Training.” Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2027) (2027, forthcoming). arXiv:2608.06125.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/sure/citation.bib">BibTeX</a><a href="/publications/sure/citation.ris">RIS</a><a href="/publications/sure/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

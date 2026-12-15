@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaxMotion: Learning 3D Motion with Relaxed Supervision | Yuanzhi Liang</title>
+  <meta name="description" content="Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/laxmotion/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/laxmotion/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LaxMotion: Learning 3D Motion with Relaxed Supervision | Yuanzhi Liang">
+  <meta property="og:description" content="Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/laxmotion/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LaxMotion: Learning 3D Motion with Relaxed Supervision | Yuanzhi Liang">
+  <meta name="twitter:description" content="Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/laxmotion/#webpage",
+      "url": "https://akira-l.github.io/research-notes/laxmotion/",
+      "name": "LaxMotion: Learning 3D Motion with Relaxed Supervision",
+      "description": "Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics, and structural consistency to improve motion generalization.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/laxmotion/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/laxmotion/#article",
+      "url": "https://akira-l.github.io/research-notes/laxmotion/",
+      "headline": "LaxMotion: Learning 3D Motion with Relaxed Supervision",
+      "description": "Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics, and structural consistency to improve motion generalization.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/laxmotion/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/laxmotion/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/laxmotion/",
+      "dateModified": "2026-12-15",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "3D human motion",
+        "relaxed supervision",
+        "motion generation",
+        "structural consistency",
+        "generalization",
+        "weak supervision"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/laxmotion/#paper",
+      "url": "https://akira-l.github.io/publications/laxmotion/",
+      "name": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
+      "headline": "LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Sheng Liu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Sidan Du"
+        }
+      ],
+      "datePublished": "2026",
+      "inLanguage": "en",
+      "keywords": [
+        "3D human motion",
+        "relaxed supervision",
+        "motion generation",
+        "structural consistency",
+        "generalization",
+        "weak supervision"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "European Conference on Computer Vision (ECCV 2026, accepted) · 2026 · forthcoming"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/laxmotion/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LaxMotion: Learning 3D Motion with Relaxed Supervision",
+          "item": "https://akira-l.github.io/research-notes/laxmotion/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">LaxMotion</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>LaxMotion: Learning 3D Motion with Relaxed Supervision</h1>
+      <p class="subtitle">Why exact 3D pose labels can encourage brittle coordinate fitting, and how LaxMotion uses trajectories, monocular kinematics, and structural consistency to improve motion generalization.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/laxmotion/">LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Sheng Liu, Yuanzhi Liang, Sidan Du</p>
+      <p class="paper-venue"><strong>Venue:</strong> European Conference on Computer Vision (ECCV 2026, accepted) · 2026 · forthcoming</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">3D human motion</span><span class="tag">relaxed supervision</span><span class="tag">motion generation</span><span class="tag">structural consistency</span><span class="tag">generalization</span><span class="tag">weak supervision</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/semantic-motion-embodied-interaction/">Semantic and embodied interaction</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#the-precision-generalization-tension">The precision–generalization tension</a></li><li><a href="#learning-from-trajectories-and-monocular-cues">Learning from trajectories and monocular cues</a></li><li><a href="#structured-factorization-and-relaxed-objectives">Structured factorization and relaxed objectives</a></li><li><a href="#relation-to-motion-generation-baselines">Relation to motion-generation baselines</a></li><li><a href="#what-the-experiments-support">What the experiments support</a></li><li><a href="#limits-and-future-tests">Limits and future tests</a></li><li><a href="#supervision-as-an-inductive-bias">Supervision as an inductive bias</a></li><li><a href="#transfer-and-evaluation">Transfer and evaluation</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>A motion generator can match every labeled joint coordinate and still fail when the camera, action, or interaction changes. LaxMotion starts from this supervision paradox. Exact 3D pose targets provide precise gradients, but they can also encourage a model to memorize coordinate patterns tied to the training distribution. The paper replaces direct pose regression with a relaxed-observability formulation that explains motion through global trajectories and monocular 2D kinematic cues.</p><p>The contribution is a change in what counts as supervision. Instead of demanding that every generated frame reproduce a particular coordinate vector, LaxMotion constrains motion to remain structurally coherent across views, orientations, trajectories, and time. The method treats generalization as a property of the representation and objective, not simply a consequence of more precise labels.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>LaxMotion replaces exact 3D pose matching with structural constraints from trajectories and monocular kinematics. It argues that supervision should preserve motion semantics and geometry without forcing one coordinate realization.</p></section>
+      <section id="the-precision-generalization-tension"><h2>The precision–generalization tension</h2><p>Direct 3D supervision exposes the target pose in metric coordinates, but a coordinate target can mix essential motion structure with incidental camera convention, global translation, or dataset statistics. A model may minimize error by reproducing those regularities without learning the semantic and geometric cues that explain why a motion is plausible.</p><p>LaxMotion frames this as a supervision-granularity problem. The question is not whether 3D labels are useful, but which parts of a label should constrain the generator and which parts should remain flexible. Relaxed supervision gives the model room to find multiple motions that satisfy the same structural evidence, which is valuable when the task is generation rather than deterministic reconstruction.</p></section><section id="learning-from-trajectories-and-monocular-cues"><h2>Learning from trajectories and monocular cues</h2><p>The method uses global trajectories and monocular 2D kinematic cues as observable evidence. Trajectories constrain how the body moves through space, while 2D cues expose relative joint structure and motion over time without fixing every depth coordinate. Together they provide a partial explanation of the motion. The generator must satisfy these constraints while retaining degrees of freedom that support diverse outputs.</p><p>This design connects 3D motion generation to representation learning under partial observability. The model is encouraged to infer coherent latent structure rather than copy a complete pose vector. The approach is relevant when large-scale 3D labels are expensive or when deployment views do not match the training camera distribution.</p></section><section id="structured-factorization-and-relaxed-objectives"><h2>Structured factorization and relaxed objectives</h2><p>LaxMotion combines structured motion factorization with objectives for view-consistent alignment, orientation coherence, and structural stability. Factorization makes assumptions inspectable: global movement, local kinematics, and orientation should explain different aspects of a sequence. The relaxed objectives test whether those factors remain consistent instead of measuring only coordinate distance.</p><p>These objectives matter because a sequence can be numerically close to a target while remaining physically or semantically implausible. View consistency asks whether the motion has a stable interpretation from another projection. Orientation coherence discourages discontinuous facing changes, and structural stability regularizes the body configuration. These are inductive biases for motion, not generic image losses.</p></section><section id="relation-to-motion-generation-baselines"><h2>Relation to motion-generation baselines</h2><p>LaxMotion is a supervision-design contribution. It does not claim that all direct 3D supervision is harmful, nor does it replace temporal modeling, text conditioning, or a motion prior. Its comparison is between exact coordinate targets and a relaxed set of constraints that better matches the ambiguity of generation. This framing distinguishes it from methods that improve motion by adding a larger backbone or a new sampling schedule.</p><p>The method complements interaction-aware work such as Uni-Inter and InterSyn. Those papers focus on people, objects, or multiple agents and the coordination they require. LaxMotion asks how a model should be supervised when desired motion is only partially observed. Combining relaxed supervision with interaction structure is natural, but the papers solve different bottlenecks.</p></section><section id="what-the-experiments-support"><h2>What the experiments support</h2><p>The paper reports diverse, temporally coherent, and semantically aligned 3D motions with results comparable to or better than fully supervised baselines in evaluated settings. These results support the claim that weaker labels can produce strong motion generation when constraints preserve relevant structure. The comparison should be read with ablations, because the benefit may depend on factorization and regularizers rather than label removal alone.</p><p>The evidence does not show that relaxed supervision dominates for every motion category or camera setup. Exact coordinate accuracy may remain important for applications requiring metric reconstruction or precise control. The bounded conclusion is that for generation and generalization under the paper protocols, structural consistency can be more useful than indiscriminate coordinate matching.</p></section><section id="limits-and-future-tests"><h2>Limits and future tests</h2><p>Relaxed observability introduces assumptions about trajectories, monocular cues, and structural regularizers. If the camera is unusual, depth is ambiguous, or motion contains contacts not visible in 2D, constraints may be insufficient or misleading. The model may learn a plausible structural explanation that differs from the true 3D state.</p><p>Future evaluations should test cross-camera transfer, unseen actions, object interaction, contact dynamics, and metric accuracy separately. It would be valuable to measure whether the representation supports editing, retargeting, or downstream control. Those tests would clarify when relaxed supervision provides genuine generalization and when exact 3D labels remain necessary.</p></section><section id="supervision-as-an-inductive-bias"><h2>Supervision as an inductive bias</h2><p>LaxMotion makes supervision itself an inductive bias. Exact coordinates encourage the model to treat one realization as the target, whereas relaxed constraints encourage it to preserve equivalence classes of motions that share trajectory and kinematic structure. That choice affects diversity, robustness, and the kinds of errors a model can express. It also changes what should be measured: a coordinate error may rise while semantic alignment, temporal coherence, or cross-view consistency improves. A balanced evaluation should report these dimensions separately.</p><p>The idea is relevant beyond human motion. Any generative task with ambiguous observations can benefit from distinguishing invariant structure from incidental coordinates. The hard part is specifying constraints that are strong enough to prevent invalid outputs and weak enough to permit legitimate variation. In future systems, learned representations, differentiable simulators, or language descriptions could supply additional constraints. The paper’s durable insight is that better supervision is not always more detailed supervision; it is supervision aligned with the generalization target.</p></section><section id="transfer-and-evaluation"><h2>Transfer and evaluation</h2><p>A complete evaluation should hold the motion backbone and data constant while varying supervision granularity. Compare exact pose targets, trajectory-only constraints, monocular cues, and the full structural objective. Report coordinate accuracy alongside generation diversity, cross-view consistency, semantic alignment, and transfer to unseen cameras. This separates a true representation benefit from a gain caused by extra capacity or regularization.</p><p>For downstream control, relaxed supervision needs a separate state-estimation or simulation test. A sequence can be semantically correct while its metric geometry is unsuitable for a robot or avatar. Keeping generation quality and executable accuracy as separate axes avoids overclaiming and makes the supervision lesson portable to embodied motion systems.</p><p>Where the claim should stop. The paper does not imply that metric 3D supervision is unnecessary in every application. Precise coordinates remain valuable for reconstruction, retargeting, and control when camera geometry and contact state are known. LaxMotion addresses a different objective: learning a generative motion distribution that generalizes beyond fixed coordinate patterns. This boundary should remain explicit when citing the work in motion-generation or embodied-AI surveys. Its strongest contribution is the alignment between supervision and task ambiguity. By making view consistency, orientation, and structural stability explicit, the method gives a model enough information to avoid implausible motion while preserving variation. That is a useful design pattern for future foundation models that must learn from mixed 2D, 3D, and trajectory data.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Liu et al. propose LaxMotion, a 3D human-motion generation framework that replaces direct 3D pose supervision with global-trajectory and monocular-kinematic constraints plus relaxed structural regularization.</blockquote>
+        <p><strong>Scope:</strong> Relaxed supervision trades exact coordinate targets for assumptions encoded in trajectories, monocular cues, and structural regularizers. Generalization to motion domains with different observability or camera conditions requires separate testing.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>LaxMotion removes direct 3D pose supervision and learns from trajectories, monocular cues, and relaxed structural objectives.</td><td>LaxMotion paper, Abstract and Method Section 3; arXiv:2511.11368.</td></tr><tr><td>The paper reports comparable or stronger results than fully 3D-supervised methods for evaluated motion-generation tasks.</td><td>arXiv paper, experiments section, https://arxiv.org/abs/2511.11368</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/laxmotion/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Sheng Liu, Yuanzhi Liang, and Sidan Du. “LaxMotion: Rethinking Supervision Granularity for 3D Human Motion Generation.” European Conference on Computer Vision (ECCV 2026) (2026, forthcoming). arXiv:2511.11368.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/laxmotion/citation.bib">BibTeX</a><a href="/publications/laxmotion/citation.ris">RIS</a><a href="/publications/laxmotion/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

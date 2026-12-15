@@ -39,8 +39,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2611.18078`
 - Checked source: [arXiv record](https://arxiv.org/abs/2611.18078) (arXiv:2611.18078v1)
 - Author verification: approved 2026-12-11.
-- English summary: TelePhysica reconstructs and verifies an executable physical scene, then uses simulated trajectories to guide stateful video diffusion under interaction.
-- 中文摘要：TelePhysica 重建并验证可执行的物理场景，再用模拟轨迹引导交互条件下具有状态一致性的视频 diffusion。
+- English summary: TelePhysica is an agentic physical-AI system that reconstructs and verifies executable physical scenes, then uses simulated trajectories to guide stateful video diffusion under interaction.
+- 中文摘要：TelePhysica 是一个物理智能体系统，能够重建并验证可执行的物理场景，再利用模拟轨迹在交互过程中引导具有状态一致性的视频 diffusion。
 - Citation-ready sentence: Shu et al. present TelePhysica, a closed-loop system that reconstructs and verifies executable physical scenes from images, then uses simulated trajectories to condition stateful video generation.
 
 ## [x] MotionCore — MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics
@@ -51,8 +51,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2611.08904`
 - Checked source: [arXiv record](https://arxiv.org/abs/2611.08904) (arXiv:2611.08904v3)
 - Author verification: approved 2026-12-11.
-- English summary: MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.
-- 中文摘要：MotionCore 在 latent space 预测物理状态演化，将物体级动力学与视觉渲染分开，并把状态转换为 video diffusion 控制信号。
+- English summary: MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.
+- 中文摘要：MotionCore 使用 latent neural operator 学习物体级刚体动力学，将预测的物理状态演化转换为空间对齐的控制信号，以驱动视频 diffusion 生成。
 - Citation-ready sentence: Wang et al. introduce MotionCore, a latent neural simulator that predicts rigid-body state evolution and converts it into spatially aligned controls for physically consistent video generation.
 
 ## [x] GenTA — Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation
@@ -63,8 +63,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2611.07648`
 - Checked source: [arXiv record](https://arxiv.org/abs/2611.07648) (arXiv:2611.07648v3)
 - Author verification: approved 2026-12-11.
-- English summary: GenTA aligns reward modeling with a generator’s output distribution and bounds optimization around positive targets for fine-grained image and video instruction following.
-- 中文摘要：GenTA 让奖励建模贴近生成器输出分布，并围绕正例目标设置有界优化，以改进图像和视频的细粒度指令跟随。
+- English summary: GenTA curates generator-relevant reward data through generator-guided example selection and content-matched comparisons, then uses target-anchored bounded optimization for fine-grained image and video instruction following.
+- 中文摘要：GenTA 通过生成器引导的样本筛选和内容匹配比较构造与生成器相关的奖励数据，再用目标锚定的有界优化改进图像与视频生成中的细粒度属性指令遵循。
 - Citation-ready sentence: Weng et al. propose GenTA, combining generator-guided discriminative reward modeling with target-anchored bounded optimization for fine-grained visual-attribute instruction following.
 
 ## [x] BiSe — Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models
@@ -75,8 +75,8 @@ Known corrections already incorporated include the current AntEval title and met
 - Identifiers: arXiv `2609.08282`
 - Checked source: [arXiv record](https://arxiv.org/abs/2609.08282) (arXiv:2609.08282v2)
 - Author verification: approved 2026-12-11.
-- English summary: BiSe uses self-generated visual episodes to refine image generation and visual understanding through flow-direction feedback and semantic replay.
-- 中文摘要：BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。
+- English summary: BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data.
+- 中文摘要：BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。
 - Citation-ready sentence: Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data.
 
 ## [x] Embodied Brains Roadmap — From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BiSe | 论文解读 | 梁远智</title>
-  <meta name="description" content="BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。">
+  <title>BiSe | 论文解读 </title>
+  <meta name="description" content="BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/zh/publications/bise/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/bise/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="BiSe | 论文解读 | 梁远智">
-  <meta property="og:description" content="BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。">
+  <meta property="og:title" content="BiSe | 论文解读 ">
+  <meta property="og:description" content="BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。">
   <meta property="og:url" content="https://akira-l.github.io/zh/publications/bise/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="BiSe | 论文解读 | 梁远智">
-  <meta name="twitter:description" content="BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。">
+  <meta name="twitter:title" content="BiSe | 论文解读 ">
+  <meta name="twitter:description" content="BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
 
   <link rel="stylesheet" href="/dist/css/screen.css">
@@ -40,7 +40,7 @@
       "@id": "https://akira-l.github.io/zh/publications/bise/#webpage",
       "url": "https://akira-l.github.io/zh/publications/bise/",
       "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
-      "description": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+      "description": "BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -57,16 +57,17 @@
       "@id": "https://akira-l.github.io/zh/publications/bise/#explainer",
       "url": "https://akira-l.github.io/zh/publications/bise/",
       "headline": "论文解读：Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
-      "description": "BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。",
+      "description": "BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。",
       "keywords": [
         "unified multimodal models",
-        "self-refinement",
-        "flow matching",
-        "semantic replay",
-        "image generation",
-        "visual understanding",
+        "self-improvement",
+        "self-generated visual episodes",
         "bidirectional self-refinement",
-        "flow-direction feedback"
+        "flow-direction feedback",
+        "semantic replay",
+        "flow matching",
+        "image generation",
+        "visual understanding"
       ],
       "inLanguage": "zh-CN",
       "dateModified": "2026-12-11",
@@ -139,13 +140,14 @@
       "inLanguage": "en",
       "keywords": [
         "unified multimodal models",
-        "self-refinement",
-        "flow matching",
-        "semantic replay",
-        "image generation",
-        "visual understanding",
+        "self-improvement",
+        "self-generated visual episodes",
         "bidirectional self-refinement",
-        "flow-direction feedback"
+        "flow-direction feedback",
+        "semantic replay",
+        "flow matching",
+        "image generation",
+        "visual understanding"
       ],
       "identifier": [
         {
@@ -217,7 +219,7 @@
       <h1>Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</h1>
       <p class="paper-authors"><strong>作者:</strong> Ke Hao, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, Xuelong Li</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">unified multimodal models</span><span class="tag">self-refinement</span><span class="tag">flow matching</span><span class="tag">semantic replay</span><span class="tag">image generation</span><span class="tag">visual understanding</span><span class="tag">bidirectional self-refinement</span><span class="tag">flow-direction feedback</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">unified multimodal models</span><span class="tag">self-improvement</span><span class="tag">self-generated visual episodes</span><span class="tag">bidirectional self-refinement</span><span class="tag">flow-direction feedback</span><span class="tag">semantic replay</span><span class="tag">flow matching</span><span class="tag">image generation</span><span class="tag">visual understanding</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/publications/bise/" lang="en" hreflang="en">English</a>
         <a class="primary" href="https://arxiv.org/abs/2609.08282" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2609.08282" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -242,12 +244,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">论文概要</h2>
-        <p>BiSe 使用自生成视觉 episode，通过 flow-direction feedback 和 semantic replay 同时细化图像生成与视觉理解。</p>
+        <p>BiSe 将自生成视觉 episode 转化为双向自我改进信号，通过 flow-direction feedback 和 semantic replay 同时改进图像生成与视觉理解，并且不需要配对图文后训练数据。</p>
       </section>
 
+<section class="related-note"><h2>英文 Research Note</h2><p><a class="primary" href="/research-notes/bise/">阅读英文 Research Note 长文: Recursive Self-Improvement from Self-Generated Visual Episodes</a></p></section>
 
-
-<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/trustworthy-visual-post-training/">可信视觉生成后训练</a><span class="path-role">衔接工作</span><p>BiSe 使用自生成视觉 episode 同时细化生成与理解，把后训练反馈扩展到彼此关联的两条能力路径。</p></li></ul></section>
+<section class="research-context"><h2>所属研究路径</h2><p>这篇论文在本站研究脉络中的位置。</p><ul class="path-link-list"><li><a href="/zh/research/trustworthy-visual-post-training/">可信视觉后训练与信用分配</a><span class="path-role">衔接工作</span><p>BiSe 是递归自我改进分支，利用自生成视觉 episode、双向自我细化与语义回放同时改进生成和理解。</p></li></ul></section>
 
       <section>
         <h2>研究问题</h2>
@@ -271,7 +273,7 @@
 
       <section>
         <h2>Related work 定位</h2>
-        <p>BiSe 属于统一多模态模型的 self-training 与 representation alignment 方法，核心特点是把自生成视觉 episode 同时作为生成和理解的反馈来源。</p>
+        <p>BiSe 是面向统一多模态模型的双向自我改进方法。其核心是把自生成视觉 episode 转化为生成与理解两条路径共同使用的训练证据，并通过 flow-direction feedback、semantic replay 和冻结的初始模型预测限制漂移。</p>
       </section>
 
       <section class="citation-ready">

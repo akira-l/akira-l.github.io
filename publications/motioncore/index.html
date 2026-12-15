@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MotionCore: physical AI · neural simulator | Paper overview | Yuanzhi Liang</title>
-  <meta name="description" content="MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.">
+  <title>MotionCore: physical AI · neural simulation | Paper overview | Yuanzhi Liang</title>
+  <meta name="description" content="MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.">
   <meta name="author" content="Yuanzhi Liang">
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
   <link rel="canonical" href="https://akira-l.github.io/publications/motioncore/">
@@ -17,8 +17,8 @@
   <link rel="alternate" type="application/json" title="Full research record" href="/publications/motioncore/record.json">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MotionCore: physical AI · neural simulator | Paper overview | Yuanzhi Liang">
-  <meta property="og:description" content="MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.">
+  <meta property="og:title" content="MotionCore: physical AI · neural simulation | Paper overview | Yuanzhi Liang">
+  <meta property="og:description" content="MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.">
   <meta property="og:url" content="https://akira-l.github.io/publications/motioncore/">
   <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta property="og:image:alt" content="Yuanzhi Liang">
@@ -26,8 +26,8 @@
   <meta property="og:image:height" content="1359">
   <meta property="article:modified_time" content="2026-12-11">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MotionCore: physical AI · neural simulator | Paper overview | Yuanzhi Liang">
-  <meta name="twitter:description" content="MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.">
+  <meta name="twitter:title" content="MotionCore: physical AI · neural simulation | Paper overview | Yuanzhi Liang">
+  <meta name="twitter:description" content="MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.">
   <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
   <meta name="citation_title" content="MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics">
   <meta name="citation_author" content="Zheng Wang">
@@ -38,8 +38,9 @@
   <meta name="citation_publication_date" content="2026-11-06">
   <meta name="citation_abstract_html_url" content="https://akira-l.github.io/publications/motioncore/">
   <meta name="citation_language" content="en">
-  <meta name="citation_keywords" content="physical AI; neural simulator; rigid-body dynamics; video generation; latent dynamics; physics-aware generation; video diffusion; physical state prediction; trajectory control">
+  <meta name="citation_keywords" content="physical AI; neural simulation; latent neural operator; rigid-body dynamics; physical state prediction; trajectory control; video generation; video diffusion; physics-aware generation">
   <meta name="citation_abstract" content="Video generation models can produce highly realistic videos while generating physically inconsistent object motion. This limitation suggests that visual modeling alone may not provide a transferable representation of physical dynamics. We introduce MotionCore, a framework for learning physical dynamics via a learnable latent neural operator which focuses on rigid-body video generation. We introduce a latent neural simulator learning to predict the evolution of object-level physical states from observed motion. Its predictions are then converted into spatially aligned latent controls for a controllable video diffusion model. The generator serves as a visual interface: it provides appearance and scene detail, while the learned dynamics model specifies the physical trajectory. We construct our training dataset comprising semi-realistic synthetic multi-object videos with rich annotations. We evaluate MotionCore on public physical video generation benchmarks and conduct controlled ablations to assess the contribution of learned dynamics relative to other priors. Results indicate that MotionCore improves physical consistency and trajectory obedience in the evaluated rigid-body settings, while maintaining comparable visual quality. MotionCore outperforms larger general and physics-aware video generators while using substantially fewer parameters.">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.08904">
   <meta name="citation_arxiv_id" content="2611.08904">
   <link rel="stylesheet" href="/dist/css/screen.css">
   <script type="application/ld+json">
@@ -51,7 +52,7 @@
       "@id": "https://akira-l.github.io/publications/motioncore/#webpage",
       "url": "https://akira-l.github.io/publications/motioncore/",
       "name": "MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
-      "description": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+      "description": "MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://akira-l.github.io/#website"
@@ -68,17 +69,17 @@
       "@id": "https://akira-l.github.io/publications/motioncore/#explainer",
       "url": "https://akira-l.github.io/publications/motioncore/",
       "headline": "Paper explainer: MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics",
-      "description": "MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.",
+      "description": "MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.",
       "keywords": [
         "physical AI",
-        "neural simulator",
+        "neural simulation",
+        "latent neural operator",
         "rigid-body dynamics",
-        "video generation",
-        "latent dynamics",
-        "physics-aware generation",
-        "video diffusion",
         "physical state prediction",
-        "trajectory control"
+        "trajectory control",
+        "video generation",
+        "video diffusion",
+        "physics-aware generation"
       ],
       "inLanguage": "en",
       "dateModified": "2026-12-11",
@@ -139,14 +140,14 @@
       "inLanguage": "en",
       "keywords": [
         "physical AI",
-        "neural simulator",
+        "neural simulation",
+        "latent neural operator",
         "rigid-body dynamics",
-        "video generation",
-        "latent dynamics",
-        "physics-aware generation",
-        "video diffusion",
         "physical state prediction",
-        "trajectory control"
+        "trajectory control",
+        "video generation",
+        "video diffusion",
+        "physics-aware generation"
       ],
       "identifier": [
         {
@@ -218,7 +219,7 @@
       <h1>MotionCore: A Latent Neural Simulator for Video Generation with Rigid-Body Dynamics</h1>
       <p class="paper-authors"><strong>Authors:</strong> Zheng Wang, Zhengwei Gong, <a href="https://akira-l.github.io/#person" rel="author">Yuanzhi Liang</a>, Haibin Huang, Chi Zhang</p>
       <p class="paper-venue">arXiv · 2026</p>
-      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">neural simulator</span><span class="tag">rigid-body dynamics</span><span class="tag">video generation</span><span class="tag">latent dynamics</span><span class="tag">physics-aware generation</span><span class="tag">video diffusion</span><span class="tag">physical state prediction</span><span class="tag">trajectory control</span></div>
+      <div class="note-tags" aria-label="Keywords"><span class="tag">physical AI</span><span class="tag">neural simulation</span><span class="tag">latent neural operator</span><span class="tag">rigid-body dynamics</span><span class="tag">physical state prediction</span><span class="tag">trajectory control</span><span class="tag">video generation</span><span class="tag">video diffusion</span><span class="tag">physics-aware generation</span></div>
       <div class="record-actions">
         <a href="https://akira-l.github.io/zh/publications/motioncore/" lang="zh-CN" hreflang="zh-CN">中文</a>
         <a class="primary" href="https://arxiv.org/abs/2611.08904" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.08904" target="_blank" rel="noopener noreferrer">PDF</a>
@@ -243,12 +244,12 @@
     <article class="note-body" aria-labelledby="interpretation-heading">
       <section class="note-callout">
         <h2 id="interpretation-heading">Summary</h2>
-        <p>MotionCore separates object-level dynamics from visual rendering by predicting physical state evolution in latent space and converting it into controls for video diffusion.</p>
+        <p>MotionCore learns object-level rigid-body dynamics with a latent neural operator and converts predicted physical states into spatially aligned controls for video diffusion.</p>
       </section>
 
+<section class="related-note"><h2>Research Note</h2><p><a class="primary" href="/research-notes/motioncore/">Read the long-form Research Note: MotionCore: Latent Neural Simulation for Rigid-Body Video Generation</a></p></section>
 
-
-<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Video Generation and World Models</a><span class="path-role">Core work</span><p>MotionCore separates latent physical state evolution from appearance synthesis, giving video generation a neural simulator for rigid-body dynamics and trajectory control.</p></li></ul></section>
+<section class="research-context"><h2>Research paths</h2><p>How this paper contributes to the site's broader research map.</p><ul class="path-link-list"><li><a href="/research/video-generation-world-models/">Physical AI, World Models &amp; Video Generation</a><span class="path-role">Core work</span><p>MotionCore is a physical-AI neural-simulation approach that predicts latent rigid-body state evolution and converts trajectories into spatially aligned controls for video generation.</p></li></ul></section>
 
       <section>
         <h2>Research question</h2>
@@ -272,7 +273,7 @@
 
       <section>
         <h2>Positioning for related work</h2>
-        <p>MotionCore is a physical-dynamics interface for video generation. Its contribution lies in separating state evolution from appearance synthesis rather than treating physics as an unstructured visual prior.</p>
+        <p>MotionCore is a neural-simulation approach to physical AI for video generation. A latent neural operator predicts object-level rigid-body state evolution, and the resulting trajectory becomes a spatially aligned control signal for the visual generator.</p>
       </section>
 
       <section class="citation-ready">

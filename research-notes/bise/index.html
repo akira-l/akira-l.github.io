@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursive Self-Improvement from Self-Generated Visual Episodes | Yuanzhi Liang</title>
+  <meta name="description" content="How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.">
+  <meta name="author" content="Yuanzhi Liang">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://akira-l.github.io/research-notes/bise/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="alternate" type="application/x-bibtex" title="Paper citation in BibTeX" href="/publications/bise/citation.bib">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Recursive Self-Improvement from Self-Generated Visual Episodes | Yuanzhi Liang">
+  <meta property="og:description" content="How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.">
+  <meta property="og:url" content="https://akira-l.github.io/research-notes/bise/">
+  <meta property="og:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <meta property="og:image:alt" content="Portrait of Yuanzhi Liang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Recursive Self-Improvement from Self-Generated Visual Episodes | Yuanzhi Liang">
+  <meta name="twitter:description" content="How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.">
+  <meta name="twitter:image" content="https://akira-l.github.io/img/liangyzh.jpg">
+  <link rel="stylesheet" href="/dist/css/screen.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akira-l.github.io/research-notes/bise/#webpage",
+      "url": "https://akira-l.github.io/research-notes/bise/",
+      "name": "Recursive Self-Improvement from Self-Generated Visual Episodes",
+      "description": "How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://akira-l.github.io/research-notes/bise/#article"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://akira-l.github.io/research-notes/bise/#article",
+      "url": "https://akira-l.github.io/research-notes/bise/",
+      "headline": "Recursive Self-Improvement from Self-Generated Visual Episodes",
+      "description": "How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://akira-l.github.io/#person",
+        "url": "https://akira-l.github.io/"
+      },
+      "isPartOf": {
+        "@id": "https://akira-l.github.io/#website"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://akira-l.github.io/research-notes/bise/#webpage"
+      },
+      "about": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      },
+      "citation": {
+        "@id": "https://akira-l.github.io/publications/bise/#paper"
+      },
+      "isBasedOn": "https://akira-l.github.io/publications/bise/",
+      "dateModified": "2026-12-11",
+      "creativeWorkStatus": "Published",
+      "keywords": [
+        "Dreaming in Flow",
+        "BiSe",
+        "image generation",
+        "visual understanding",
+        "self-refinement",
+        "semantic replay",
+        "representation learning"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "datePublished": "2026-12-15"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://akira-l.github.io/publications/bise/#paper",
+      "url": "https://akira-l.github.io/publications/bise/",
+      "name": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "headline": "Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Ke Hao"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuanzhi Liang",
+          "@id": "https://akira-l.github.io/#person",
+          "url": "https://akira-l.github.io/",
+          "sameAs": "https://orcid.org/0009-0008-2746-5947"
+        },
+        {
+          "@type": "Person",
+          "name": "Tingxi Chen"
+        },
+        {
+          "@type": "Person",
+          "name": "Rui Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Haibin Huang"
+        },
+        {
+          "@type": "Person",
+          "name": "Chi Zhang"
+        },
+        {
+          "@type": "Person",
+          "name": "Yun Gu"
+        },
+        {
+          "@type": "Person",
+          "name": "Xuelong Li"
+        }
+      ],
+      "datePublished": "2026-09-08",
+      "inLanguage": "en",
+      "keywords": [
+        "Dreaming in Flow",
+        "BiSe",
+        "image generation",
+        "visual understanding",
+        "self-refinement",
+        "semantic replay",
+        "representation learning"
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "name": "arXiv · 2026"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://akira-l.github.io/research-notes/bise/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://akira-l.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research Notes",
+          "item": "https://akira-l.github.io/research-notes/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Recursive Self-Improvement from Self-Generated Visual Episodes",
+          "item": "https://akira-l.github.io/research-notes/bise/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pub-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="pub-nav" aria-label="Main navigation">
+  <a class="pub-nav-brand" href="/">Yuanzhi Liang</a>
+  <ul class="pub-nav-links"><li><a href="/#about">Biography</a></li><li><a href="/publications/">Publications</a></li><li><a class="active" href="/research/">Research</a></li></ul>
+</nav>
+  <main id="main" class="note-container">
+    <nav class="page-home-return" aria-label="Return to homepage"><a href="/"><span aria-hidden="true">←</span>Back to homepage</a></nav>
+    <nav class="note-breadcrumb" aria-label="Breadcrumb">
+      <a href="/research-notes/">Research Notes</a><span aria-hidden="true">/</span>
+      <span aria-current="page">BiSe</span>
+    </nav>
+    <header class="note-header research-note-header">
+      <div class="kicker">Research Note</div>
+      <h1>Recursive Self-Improvement from Self-Generated Visual Episodes</h1>
+      <p class="subtitle">How BiSe uses self-generated visual episodes, flow-direction feedback, and semantic replay for recursive self-improvement of image generation and visual understanding.</p>
+      <p class="paper-venue"><strong>Paper:</strong> <a href="/publications/bise/">Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models</a></p>
+      <p class="paper-authors"><strong>Authors:</strong> Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, Xuelong Li</p>
+      <p class="paper-venue"><strong>Venue:</strong> arXiv · 2026</p>
+      <div class="note-tags" aria-label="Topics"><span class="tag">Dreaming in Flow</span><span class="tag">BiSe</span><span class="tag">image generation</span><span class="tag">visual understanding</span><span class="tag">self-refinement</span><span class="tag">semantic replay</span><span class="tag">representation learning</span></div>
+    </header>
+<aside class="note-path-context" aria-label="Research context"><strong>Research context</strong><div class="path-chips"><a class="path-chip" href="/research/trustworthy-visual-post-training/">Trustworthy post-training</a></div></aside>
+
+<nav class="note-toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#overview">Overview</a></li><li><a href="#in-one-sentence">In one sentence</a></li><li><a href="#why-a-unified-model-needs-self-generated-evidence">Why a unified model needs self-generated evidence</a></li><li><a href="#flow-and-replay-as-complementary-mechanisms">Flow and replay as complementary mechanisms</a></li><li><a href="#image-generation-and-visual-understanding">Image generation and visual understanding</a></li><li><a href="#evidence-and-limits-of-the-reported-gains">Evidence and limits of the reported gains</a></li><li><a href="#a-broader-view-of-self-refining-generators">A broader view of self-refining generators</a></li><li><a href="#recursive-self-improvement-without-paired-post-training-data">Recursive self-improvement without paired post-training data</a></li><li><a href="#what-an-independent-evaluation-should-test">What an independent evaluation should test</a></li><li><a href="#a-precise-self-improvement-claim">A precise self-improvement claim</a></li><li><a href="#related-work-summary">Related-work summary</a></li><li><a href="#evidence-map">Evidence map</a></li><li><a href="#cite-paper">Cite the paper</a></li></ol></nav>
+    <article class="note-body research-note-body">
+      <section id="overview" class="note-lede"><h2>Overview</h2><p>Generative models can improve a sample while leaving a semantic mistake untouched. An image may satisfy a broad prompt while misplacing an object, losing a relation, or omitting a compositional detail. Unified multimodal models face a second problem: their image-generation and visual-understanding capabilities are often optimized with separate supervision. BiSe treats the model’s own visual episodes as evidence for both pathways, creating a self-improvement loop that does not require paired image–text data during post-training.</p><p>Dreaming in Flow introduces Bidirectional Self-Refinement via Flow-Direction Feedback and Semantic Replay. Understanding-guided generation aligns prompt-conditioned flow with image-conditioned prediction and repair responses. Generation-guided understanding replays source intent through captioning and image generation, then learns a stable semantic evidence profile across replayed images while separating an independent episode. Frozen initial predictions limit drift, so the method improves generation and visual understanding through controlled recursive refinement.</p></section>
+      <section id="in-one-sentence" class="note-callout"><h2>In one sentence</h2><p>BiSe uses self-generated visual episodes, bidirectional flow feedback, and semantic replay for recursive self-refinement of image generation and visual understanding.</p></section>
+      <section id="why-a-unified-model-needs-self-generated-evidence"><h2>Why a unified model needs self-generated evidence</h2><p>Unified multimodal models often use separate supervision for image generation and visual understanding. That separation leaves the two pathways weakly coupled: a model may generate a plausible image without preserving the semantics needed for captioning, or understand an image without using that evidence to improve generation. BiSe treats the model’s own generated visual episodes as training evidence, so the generation and understanding pathways can check one another without paired image–text data during post-training.</p><p>The method has two directions. Understanding-guided generation aligns the prompt-conditioned flow direction with an image-conditioned prediction and with the response to a repair instruction. Generation-guided understanding replays the source intent through captioning and image generation, then learns a stable semantic evidence profile across replayed images while separating an independent episode. Frozen initial-model predictions constrain drift. This is recursive self-improvement through self-generated evidence, specifically for image generation and visual understanding.</p></section><section id="flow-and-replay-as-complementary-mechanisms"><h2>Flow and replay as complementary mechanisms</h2><p>Flow-based generation provides a continuous trajectory between a source representation and a generated sample. BiSe uses this trajectory to obtain signals from both directions. Semantic replay stores or reconstructs task-relevant information so that refinement can compare the current visual state with the intended content. The combination gives the model a memory of meaning while it changes image appearance while preserving semantic evidence.</p><p>Replay is useful only if the semantic representation is stable enough to guide correction. A representation that collapses fine distinctions may preserve a broad concept while losing identity or object relations. Conversely, replaying too much low-level detail can prevent legitimate visual variation. The paper’s design choices around feature extraction, replay timing, and conditioning determine whether the mechanism improves semantics or simply constrains the generator. Those choices should be made visible in an implementation report.</p></section><section id="image-generation-and-visual-understanding"><h2>Image generation and visual understanding</h2><p>BiSe evaluates compositional image generation and visual understanding as related but distinct outcomes. A model can preserve a caption-level concept while missing a relation between objects, and it can generate a visually coherent image without producing an accurate description. The replay pathway makes these errors visible to both directions: captioning checks what the generated image communicates, while image generation checks whether the recovered intent can be rendered again.</p><p>BiSe should be compared with recursive self-training, semantic consistency, and unified multimodal learning. Its contribution is recursive self-improvement for a unified image-and-understanding model, and its evidence is limited to the image and understanding tasks reported in the paper.</p></section><section id="evidence-and-limits-of-the-reported-gains"><h2>Evidence and limits of the reported gains</h2><p>The paper compares BiSe with one-pass or unidirectional generation baselines for text-to-image compositionality and visual understanding. The key evidence includes compositional metrics, understanding accuracy, and qualitative examples showing whether the same concepts and relations survive refinement. Ablations should be read for the contribution of the reverse flow direction and semantic replay separately, since either component could account for part of the result.</p><p>The supported claim is that bidirectional self-refinement improves the reported image-generation and understanding settings when the model and replay representation are matched. It is not evidence that every semantic error can be corrected after generation begins. Rare concepts, severe compositional failures, and unsupported model architectures may still exceed the representation. Independent evaluation is important because self-generated episodes can make a model appear more consistent with its own prior.</p></section><section id="a-broader-view-of-self-refining-generators"><h2>A broader view of self-refining generators</h2><p>BiSe suggests a precise post-training principle: evaluate an intermediate image against semantic evidence that should remain invariant, then update the unified model when the evidence supports a correction. The reverse flow direction provides a second view of generation, while replay makes source intent available to the understanding pathway. This is self-refinement grounded in image semantics, rather than a generic claim that additional optimization automatically improves a model.</p><p>Future systems could combine semantic replay with preference optimization or uncertainty estimates, but those additions would require separate evidence. The verifier must not become another shortcut that rewards easy visual regularities. Reporting generated episodes, replay representations, frozen-reference behavior, and failure cases would make recursive self-improvement auditable and clarify whether gains transfer beyond the model’s own distribution.</p></section><section id="recursive-self-improvement-without-paired-post-training-data"><h2>Recursive self-improvement without paired post-training data</h2><p>BiSe’s self-improvement loop is closed over model-generated evidence. The model creates visual episodes, interprets those images, and uses semantic evidence to refine both pathways. Frozen initial predictions serve as a reference that limits drift, while flow-matching and source-prompt objectives remain active. This combination matters because self-generated data can amplify a model’s errors and redefine the target around its current behavior.</p><p>The experiments report improved text-to-image compositionality across three unified backbones and improved visual understanding on two evaluated backbones. Those results support recursive self-refinement in the stated image and understanding tasks. They do not establish open-ended autonomous improvement beyond the evaluated objectives. Independent data, external evaluation, and broader task transfer are needed to distinguish genuine growth from self-consistent score improvement.</p></section><section id="what-an-independent-evaluation-should-test"><h2>What an independent evaluation should test</h2><p>A strong evaluation of BiSe should separate generation compositionality from understanding accuracy and report transfer across unified backbones. It should also compare self-generated episodes with paired-data baselines and measure whether frozen initial predictions reduce drift. Such tests distinguish the contribution of bidirectional feedback and semantic replay from ordinary multi-task regularization.</p><p>The most important boundary is evidence independence. Because BiSe trains on episodes created by the model itself, external prompts, human judgments, held-out concepts, and independent image–text pairs are needed to test whether the model learned beyond its own semantic prior. This is the right standard for recursive self-improvement: self-generated feedback can drive learning, but it cannot by itself certify capability growth.</p></section><section id="a-precise-self-improvement-claim"><h2>A precise self-improvement claim</h2><p>BiSe’s self-improvement claim is about using generated episodes to refine a unified model’s image-generation and visual-understanding objectives. It is not a claim that the model autonomously invents new goals or verifies physical consequences. That precision keeps semantic self-refinement distinct from general agentic autonomy and should remain explicit in future extensions to other modalities.</p><p>The distinction should remain visible in paper summaries and in any future extension to other modalities. Self-generated evidence can support recursive refinement, but independent tests are needed before describing the result as broader autonomous learning.</p><p>The appropriate comparison is therefore with methods for recursive self-training, semantic consistency, and unified multimodal learning. Any extension beyond the reported image and understanding objectives would need new task-specific evidence rather than an assumption that the image-level loop transfers unchanged.</p></section>
+      <section id="related-work-summary" class="citation-ready">
+        <h2>Related-work summary</h2>
+        <blockquote>Hao et al. introduce BiSe, a bidirectional self-refinement method that uses flow-direction feedback and semantic replay to improve generation and visual understanding in unified multimodal models without paired image–text post-training data.</blockquote>
+        <p><strong>Scope:</strong> Self-generated episodes can reproduce the biases and blind spots of the initial model. The evidence covers the evaluated unified backbones and tasks, while broader multimodal transfer requires further testing.</p>
+        <p class="fine-print">Use this short summary to identify the paper's contribution and scope. Consult the primary paper before citing a specific experimental result.</p>
+      </section>
+      <section id="evidence-map">
+        <h2>Evidence map</h2>
+        <p>The locations below point to the primary paper so readers can verify the method and reported evidence directly.</p>
+        <div class="table-wrap"><table><thead><tr><th>Claim to verify</th><th>Primary-paper location</th></tr></thead><tbody><tr><td>BiSe combines understanding-guided generation, generation-guided understanding, flow-direction feedback, and semantic replay.</td><td>Dreaming in Flow / BiSe paper, Method Section 3.1-Section 3.3 on bidirectional self-refinement.</td></tr><tr><td>The reported gains cover text-to-image compositionality and visual understanding across the evaluated unified backbones.</td><td>Dreaming in Flow / BiSe paper, Experiments Section 4 with GenEval and MME results.</td></tr><tr><td>Ablations separate the bidirectional path, semantic replay, and frozen-reference constraints.</td><td>Dreaming in Flow / BiSe paper, ablation study Section 4.4 and supplementary analysis.</td></tr></tbody></table></div>
+      </section>
+      <section id="cite-paper" class="citation-ready">
+        <h2>Cite the paper</h2>
+        <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
+        <p><a class="primary" href="/publications/bise/">Open the source-checked publication record</a></p>
+        <pre class="paper-citation">Ke Hao, Yuanzhi Liang, Tingxi Chen, Rui Li, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li. “Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models.” arXiv (2026). arXiv:2609.08282.</pre>
+        <div class="citation-downloads" aria-label="Download paper citation"><a href="/publications/bise/citation.bib">BibTeX</a><a href="/publications/bise/citation.ris">RIS</a><a href="/publications/bise/citation.json">CSL-JSON</a></div>
+      </section>
+      <section>
+        <h2>Reuse</h2>
+        <p>Original commentary in this note is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The paper title and bibliographic material retain their original rights.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><p>© Yuanzhi Liang · <a href="/LICENSE-CONTENT.md">Content license</a> · <a href="/feed.xml">Research feed</a></p></footer>
+  <script data-local-file-preview src="../../dist/js/file-preview.js"></script>
+</body>
+</html>

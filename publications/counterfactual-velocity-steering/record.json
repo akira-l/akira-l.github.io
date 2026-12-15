@@ -94,8 +94,8 @@
         "zh-CN": "https://akira-l.github.io/zh/research/video-generation-world-models/"
       },
       "names": {
-        "en": "Video Generation and World Models",
-        "zh-CN": "视频生成与世界模型"
+        "en": "Physical AI, World Models & Video Generation",
+        "zh-CN": "物理智能、世界模型与视频生成"
       },
       "relationship": {
         "en": "Counterfactual Velocity Steering studies how a world action model should correct flow-based actions without removing shared transport that remains useful for execution.",
