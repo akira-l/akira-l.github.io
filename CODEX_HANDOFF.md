@@ -1,6 +1,6 @@
 # Codex handoff: Research Notes and Research Paths
 
-## Current homepage revision — 2026-12-15
+## Current homepage revision — 2026-12-16
 
 The publication source now contains 29 author-verified records. Six new records
 cover SURE, MotionCore, GenTA, Counterfactual Velocity Steering, Dreaming in
@@ -25,6 +25,14 @@ relations, concise search descriptions, and area relationships in generated
 publication records. Selected cards link to the related Research Paths when a
 public path explains the paper. All 23 Notes are now included in the public build, sitemap, feeds, `llms*`,
 and IndexNow payload.
+
+The 2026-12-16 SEO/GEO pass removed the obsolete ClustrMaps visitor widget,
+refreshed homepage and Research hub `dateModified` metadata, and made the
+visible Research profile explicit about generator-aware data curation,
+credit assignment, and BiSe's recursive self-improvement from self-generated
+visual episodes. Publication title generation now retains the formal title
+whenever it fits the search-title budget. Three independent audits rechecked
+technical SEO, AI retrieval surfaces, and search snippets after the rebuild.
 
 ## External retrieval audit — 2026-12-14
 

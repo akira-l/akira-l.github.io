@@ -368,6 +368,9 @@ def main() -> int:
                 errors.append(f"publications/{slug}/{name}: missing")
 
     homepage_text, homepage = parse_page(ROOT / "index.html")
+    for obsolete_tracker in ("clustrmaps", "Visit tracker", "Visitor map"):
+        if obsolete_tracker.lower() in homepage_text.lower():
+            errors.append(f"index.html: obsolete visitor-tracker markup remains ({obsolete_tracker})")
     if "https://akira-l.github.io/img/liangyzh.jpg" not in homepage_text:
         errors.append("index.html: portrait missing from entity/social metadata")
     if "https://orcid.org/0009-0008-2746-5947" not in homepage_text:

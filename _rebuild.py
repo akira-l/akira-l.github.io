@@ -84,7 +84,10 @@ def paper_page_title(paper: dict[str, Any], language: str) -> str:
     """Keep paper titles descriptive while preserving a compact search snippet."""
     if language != "en":
         return f"{paper['short_title']} | 论文解读 "
-    suffix = " | Paper overview | Yuanzhi Liang"
+    # Keep the formal title in search titles whenever it fits the validator's
+    # 100-character budget. The visible page still identifies the page as a
+    # paper overview, while the exact title improves title-query matching.
+    suffix = " | Yuanzhi Liang"
     label_budget = 100 - len(suffix)
     full_title = paper["title"]
     short_title = paper["short_title"]
@@ -2815,6 +2818,16 @@ def render_homepage_research(
             public_robots,
             '<meta name="robots" content="noindex,nofollow">',
             1,
+        )
+    # Keep the ProfilePage dateModified aligned with the editorial source
+    # record so crawlers can distinguish a refreshed homepage from an older
+    # cached representation.
+    if hub.get("published_on"):
+        source = re.sub(
+            r'("dateModified"\s*:\s*")[^"]+("\s*[,}])',
+            rf'\g<1>{hub["published_on"]}\g<2>',
+            source,
+            count=1,
         )
     profile = "\n\n".join(
         f'\t\t\t<p>{esc(paragraph)}</p>' for paragraph in hub["en"]["profile_paragraphs"]
