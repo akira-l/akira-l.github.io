@@ -92,7 +92,7 @@
         "Haibin Huang",
         "Chi Zhang",
         "Yun Gu",
-        "XueLong Li"
+        "Xuelong Li"
       ],
       "kind": "conference",
       "venue": "ACM Multimedia 2026 (accepted)",
@@ -104,7 +104,7 @@
       "arxiv_id": "2604.19234",
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2026-04-21",
-      "arxiv_updated": "2026-04-27",
+      "arxiv_updated": "2026-09-04",
       "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
       "keywords": [
         "visual generation",
@@ -121,11 +121,11 @@
       "source": {
         "label": "arXiv record",
         "url": "https://arxiv.org/abs/2604.19234",
-        "version": "arXiv:2604.19234v2",
+        "version": "arXiv:2604.19234v3",
         "method_locator": "Abstract; method sections on Trajectory-Level Credit Decomposition and Multi-Objective Credit Allocation",
         "evidence_locator": "Abstract; image and video experiments"
       },
-      "source_checked": "2026-07-31",
+      "source_checked": "2026-12-16",
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
@@ -188,7 +188,7 @@
       "arxiv_id": "2604.14910",
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2026-04-16",
-      "arxiv_updated": "2026-04-27",
+      "arxiv_updated": "2026-09-04",
       "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
       "keywords": [
         "few-step generation",
@@ -201,11 +201,11 @@
       "source": {
         "label": "arXiv record",
         "url": "https://arxiv.org/abs/2604.14910",
-        "version": "arXiv:2604.14910v3",
+        "version": "arXiv:2604.14910v4",
         "method_locator": "Abstract; method sections on horizon matching and the reward-aware gate",
         "evidence_locator": "Abstract; few-step generation experiments"
       },
-      "source_checked": "2026-07-31",
+      "source_checked": "2026-12-16",
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [
@@ -875,7 +875,7 @@
       "arxiv_id": "2511.13032",
       "arxiv_primary_class": "cs.CV",
       "arxiv_posted": "2025-11-17",
-      "arxiv_updated": "2025-11-17",
+      "arxiv_updated": "2026-09-07",
       "keywords": [
         "3D human motion",
         "human-object interaction",
@@ -887,11 +887,11 @@
       "source": {
         "label": "ACM version of record",
         "url": "https://dl.acm.org/doi/10.1145/3757377.3763954",
-        "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract",
+        "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v2 used for accessible abstract",
         "method_locator": "Abstract; Unified Interactive Volume and probabilistic prediction sections",
         "evidence_locator": "Abstract; experiments across three interaction tasks"
       },
-      "source_checked": "2026-07-31",
+      "source_checked": "2026-12-16",
       "verification_status": "author-verified",
       "author_verified_on": "2026-07-31",
       "links": [

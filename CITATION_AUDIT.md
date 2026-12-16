@@ -1,6 +1,6 @@
 # Citation metadata audit
 
-Generated from `data/publications.json`. Last full source check: 2026-12-11.
+Generated from `data/publications.json`. Last full source check: 2026-12-16.
 
 Coverage: **29 records** — 14 published, 5 forthcoming, and 10 preprint records.
 
@@ -120,7 +120,7 @@ Coverage: **29 records** — 14 published, 5 forthcoming, and 10 preprint record
 - Exact author order: Rui Li, Bingyu Li, Yuanzhi Liang, Haibin Huang, Chi Zhang, and XueLong Li.
 - Cited version: forthcoming conference paper; arXiv is the stable public document.
 - Container/date: 34th ACM International Conference on Multimedia (ACM Multimedia 2026); 2026.
-- Primary metadata source: [arXiv record](https://arxiv.org/abs/2604.14910) (arXiv:2604.14910v3).
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2604.14910) (arXiv:2604.14910v4).
 - Identifiers in the full record: arXiv `2604.14910`.
 - Note: The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.
 
@@ -137,10 +137,10 @@ Coverage: **29 records** — 14 published, 5 forthcoming, and 10 preprint record
 ### OTCA — Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation
 
 - Result: checked; citation status `forthcoming`.
-- Exact author order: Rui Li, Ke Hao, Yuanzhi Liang, Haibin Huang, Chi Zhang, Yun Gu, and XueLong Li.
+- Exact author order: Rui Li, Ke Hao, Yuanzhi Liang, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li.
 - Cited version: forthcoming conference paper; arXiv is the stable public document.
 - Container/date: 34th ACM International Conference on Multimedia (ACM Multimedia 2026); 2026.
-- Primary metadata source: [arXiv record](https://arxiv.org/abs/2604.19234) (arXiv:2604.19234v2).
+- Primary metadata source: [arXiv record](https://arxiv.org/abs/2604.19234) (arXiv:2604.19234v3).
 - Identifiers in the full record: arXiv `2604.19234`.
 - Note: The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.
 
@@ -179,7 +179,7 @@ Coverage: **29 records** — 14 published, 5 forthcoming, and 10 preprint record
 - Exact author order: Sheng Liu, Yuanzhi Liang, Jiepeng Wang, Sidan Du, Chi Zhang, and Xuelong Li.
 - Cited version: DOI/version of record.
 - Container/date: Proceedings of the SIGGRAPH Asia 2025 Conference Papers; 2025-12-14.
-- Primary metadata source: [ACM version of record](https://dl.acm.org/doi/10.1145/3757377.3763954) (SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract).
+- Primary metadata source: [ACM version of record](https://dl.acm.org/doi/10.1145/3757377.3763954) (SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v2 used for accessible abstract).
 - Identifiers in the full record: DOI `10.1145/3757377.3763954`, arXiv `2511.13032`.
 - Cited pagination: 1-11.
 

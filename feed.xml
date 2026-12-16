@@ -4,7 +4,7 @@
   <id>https://akira-l.github.io/feed.xml</id>
   <link href="https://akira-l.github.io/feed.xml" rel="self"/>
   <link href="https://akira-l.github.io/publications/"/>
-  <updated>2026-12-15T00:00:00+08:00</updated>
+  <updated>2026-12-16T00:00:00+08:00</updated>
   <author><name>Yuanzhi Liang</name></author>
   <entry>
     <title>Physical AI, World Models &amp; Video Generation</title>
@@ -324,7 +324,7 @@
     <title>RATS: Reward-Aware Trajectory Shaping for Few-step Visual Generation</title>
     <id>https://akira-l.github.io/publications/rats/</id>
     <link href="https://akira-l.github.io/publications/rats/"/>
-    <updated>2026-07-31T00:00:00+08:00</updated>
+    <updated>2026-12-16T00:00:00+08:00</updated>
     <published>2026-01-01T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
     <summary>RATS combines trajectory distillation with preference feedback: horizon matching aligns teacher and student at key denoising stages, while a reward-aware gate strengthens teacher guidance only when the teacher is better under the chosen reward.</summary>
@@ -340,7 +340,7 @@
     <title>OTCA: Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation</title>
     <id>https://akira-l.github.io/publications/otca/</id>
     <link href="https://akira-l.github.io/publications/otca/"/>
-    <updated>2026-07-31T00:00:00+08:00</updated>
+    <updated>2026-12-16T00:00:00+08:00</updated>
     <published>2026-01-01T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
     <summary>OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.</summary>
@@ -372,7 +372,7 @@
     <title>Uni-Inter: Unifying 3D Human Motion Synthesis Across Diverse Interaction Contexts</title>
     <id>https://akira-l.github.io/publications/uni-inter/</id>
     <link href="https://akira-l.github.io/publications/uni-inter/"/>
-    <updated>2026-07-31T00:00:00+08:00</updated>
+    <updated>2026-12-16T00:00:00+08:00</updated>
     <published>2025-12-14T00:00:00Z</published>
     <author><name>Yuanzhi Liang</name></author>
     <summary>Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.</summary>

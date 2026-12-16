@@ -15,7 +15,7 @@
     "Haibin Huang",
     "Chi Zhang",
     "Yun Gu",
-    "XueLong Li"
+    "Xuelong Li"
   ],
   "publication": {
     "kind": "conference",
@@ -32,7 +32,7 @@
   },
   "arxiv_dates": {
     "first_posted": "2026-04-21",
-    "last_revised": "2026-04-27"
+    "last_revised": "2026-09-04"
   },
   "keywords": [
     "visual generation",
@@ -50,7 +50,7 @@
   "primary_source": {
     "label": "arXiv record",
     "url": "https://arxiv.org/abs/2604.19234",
-    "version": "arXiv:2604.19234v2",
+    "version": "arXiv:2604.19234v3",
     "method_locator": "Abstract; method sections on Trajectory-Level Credit Decomposition and Multi-Objective Credit Allocation",
     "evidence_locator": "Abstract; image and video experiments"
   },
@@ -148,7 +148,7 @@
         "family": "Gu"
       },
       {
-        "given": "XueLong",
+        "given": "Xuelong",
         "family": "Li"
       }
     ],

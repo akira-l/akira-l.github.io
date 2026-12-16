@@ -31,7 +31,7 @@
   },
   "arxiv_dates": {
     "first_posted": "2026-04-16",
-    "last_revised": "2026-04-27"
+    "last_revised": "2026-09-04"
   },
   "keywords": [
     "few-step generation",
@@ -45,7 +45,7 @@
   "primary_source": {
     "label": "arXiv record",
     "url": "https://arxiv.org/abs/2604.14910",
-    "version": "arXiv:2604.14910v3",
+    "version": "arXiv:2604.14910v4",
     "method_locator": "Abstract; method sections on horizon matching and the reward-aware gate",
     "evidence_locator": "Abstract; few-step generation experiments"
   },

@@ -34,7 +34,7 @@
   },
   "arxiv_dates": {
     "first_posted": "2025-11-17",
-    "last_revised": "2025-11-17"
+    "last_revised": "2026-09-07"
   },
   "keywords": [
     "3D human motion",
@@ -48,7 +48,7 @@
   "primary_source": {
     "label": "ACM version of record",
     "url": "https://dl.acm.org/doi/10.1145/3757377.3763954",
-    "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract",
+    "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v2 used for accessible abstract",
     "method_locator": "Abstract; Unified Interactive Volume and probabilistic prediction sections",
     "evidence_locator": "Abstract; experiments across three interaction tasks"
   },

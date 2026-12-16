@@ -1712,7 +1712,7 @@
     },
     "arxiv_dates": {
       "first_posted": "2026-04-16",
-      "last_revised": "2026-04-27"
+      "last_revised": "2026-09-04"
     },
     "keywords": [
       "few-step generation",
@@ -1726,7 +1726,7 @@
     "primary_source": {
       "label": "arXiv record",
       "url": "https://arxiv.org/abs/2604.14910",
-      "version": "arXiv:2604.14910v3",
+      "version": "arXiv:2604.14910v4",
       "method_locator": "Abstract; method sections on horizon matching and the reward-aware gate",
       "evidence_locator": "Abstract; few-step generation experiments"
     },
@@ -2040,7 +2040,7 @@
       "Haibin Huang",
       "Chi Zhang",
       "Yun Gu",
-      "XueLong Li"
+      "Xuelong Li"
     ],
     "publication": {
       "kind": "conference",
@@ -2057,7 +2057,7 @@
     },
     "arxiv_dates": {
       "first_posted": "2026-04-21",
-      "last_revised": "2026-04-27"
+      "last_revised": "2026-09-04"
     },
     "keywords": [
       "visual generation",
@@ -2075,7 +2075,7 @@
     "primary_source": {
       "label": "arXiv record",
       "url": "https://arxiv.org/abs/2604.19234",
-      "version": "arXiv:2604.19234v2",
+      "version": "arXiv:2604.19234v3",
       "method_locator": "Abstract; method sections on Trajectory-Level Credit Decomposition and Multi-Objective Credit Allocation",
       "evidence_locator": "Abstract; image and video experiments"
     },
@@ -2173,7 +2173,7 @@
           "family": "Gu"
         },
         {
-          "given": "XueLong",
+          "given": "Xuelong",
           "family": "Li"
         }
       ],
@@ -2795,7 +2795,7 @@
     },
     "arxiv_dates": {
       "first_posted": "2025-11-17",
-      "last_revised": "2025-11-17"
+      "last_revised": "2026-09-07"
     },
     "keywords": [
       "3D human motion",
@@ -2809,7 +2809,7 @@
     "primary_source": {
       "label": "ACM version of record",
       "url": "https://dl.acm.org/doi/10.1145/3757377.3763954",
-      "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract",
+      "version": "SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v2 used for accessible abstract",
       "method_locator": "Abstract; Unified Interactive Volume and probabilistic prediction sections",
       "evidence_locator": "Abstract; experiments across three interaction tasks"
     },

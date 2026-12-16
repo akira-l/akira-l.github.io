@@ -2035,23 +2035,33 @@ def paper_citation_text(paper: dict[str, Any]) -> str:
     authors = format_authors(paper["authors"])
     status = publication_status(paper)
     container = citation_container(paper)
-    year = str(paper["year"])
-    if status == "forthcoming":
-        year = f"{year}, forthcoming"
-    parts = [f"{authors}. “{paper['title']}.” {container} ({year})"]
+    details: list[str] = []
     if paper.get("volume"):
-        volume = str(paper["volume"])
-        if paper.get("issue"):
-            volume += f"({paper['issue']})"
-        parts.append(volume)
+        details.append(f"vol. {paper['volume']}")
+    if paper.get("issue"):
+        details.append(f"no. {paper['issue']}")
     if paper.get("pages"):
-        parts.append(f"{paper['pages']}")
+        details.append(f"pp. {str(paper['pages']).replace('-', '–', 1)}")
     elif paper.get("article_number"):
-        parts.append(f"article {paper['article_number']}")
-    text = ", ".join(parts) + "."
+        details.append(f"Art. no. {paper['article_number']}")
+    if paper["kind"] == "preprint":
+        venue = f"arXiv preprint arXiv:{paper['arxiv_id']}" if paper.get("arxiv_id") else container
+        text = f"{authors}. “{paper['title']}.” {venue}, {paper['year']}."
+    else:
+        lead = f"{authors}. “{paper['title']}.”"
+        if paper["kind"] == "conference":
+            lead += f" In {container}"
+        else:
+            lead += f" {container}"
+        if details:
+            lead += ", " + ", ".join(details)
+        text = f"{lead}, {paper['year']}"
+        if status == "forthcoming":
+            text += ", forthcoming"
+        text += "."
     if paper.get("doi"):
         text += f" https://doi.org/{paper['doi']}."
-    elif include_arxiv_in_citation(paper):
+    elif status == "forthcoming" and paper.get("arxiv_id"):
         text += f" arXiv:{paper['arxiv_id']}."
     return text
 

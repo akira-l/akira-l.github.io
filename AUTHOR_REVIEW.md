@@ -134,7 +134,7 @@ Known corrections already incorporated include the current AntEval title and met
 - Publication: ACM Multimedia 2026 (accepted) · 2026 · forthcoming
 - Citation status/version: forthcoming; 34th ACM International Conference on Multimedia (ACM Multimedia 2026)
 - Identifiers: arXiv `2604.14910`
-- Checked source: [arXiv record](https://arxiv.org/abs/2604.14910) (arXiv:2604.14910v3)
+- Checked source: [arXiv record](https://arxiv.org/abs/2604.14910) (arXiv:2604.14910v4)
 - Author verification: approved 2026-07-31.
 - Bibliographic note to approve: The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.
 - English summary: RATS combines trajectory distillation with preference feedback: horizon matching aligns teacher and student at key denoising stages, while a reward-aware gate strengthens teacher guidance only when the teacher is better under the chosen reward.
@@ -156,11 +156,11 @@ Known corrections already incorporated include the current AntEval title and met
 
 ## [x] OTCA — Learning to Credit the Right Steps: Objective-aware Process Optimization for Visual Generation
 
-- Authors: Rui Li, Ke Hao, Yuanzhi Liang, Haibin Huang, Chi Zhang, Yun Gu, and XueLong Li
+- Authors: Rui Li, Ke Hao, Yuanzhi Liang, Haibin Huang, Chi Zhang, Yun Gu, and Xuelong Li
 - Publication: ACM Multimedia 2026 (accepted) · 2026 · forthcoming
 - Citation status/version: forthcoming; 34th ACM International Conference on Multimedia (ACM Multimedia 2026)
 - Identifiers: arXiv `2604.19234`
-- Checked source: [arXiv record](https://arxiv.org/abs/2604.19234) (arXiv:2604.19234v2)
+- Checked source: [arXiv record](https://arxiv.org/abs/2604.19234) (arXiv:2604.19234v3)
 - Author verification: approved 2026-07-31.
 - Bibliographic note to approve: The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.
 - English summary: OTCA assigns visual-generation reward credit across denoising timesteps and objectives instead of propagating one scalar uniformly through the diffusion trajectory.
@@ -210,7 +210,7 @@ Known corrections already incorporated include the current AntEval title and met
 - Publication: SIGGRAPH Asia 2025 Conference Papers · 2025 · pp. 1-11
 - Citation status/version: published; Proceedings of the SIGGRAPH Asia 2025 Conference Papers
 - Identifiers: DOI `10.1145/3757377.3763954`, arXiv `2511.13032`
-- Checked source: [ACM version of record](https://dl.acm.org/doi/10.1145/3757377.3763954) (SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v1 used for accessible abstract)
+- Checked source: [ACM version of record](https://dl.acm.org/doi/10.1145/3757377.3763954) (SIGGRAPH Asia 2025 version of record; arXiv:2511.13032v2 used for accessible abstract)
 - Author verification: approved 2026-07-31.
 - English summary: Uni-Inter represents human–human, human–object, and human–scene interaction in a shared spatial volume for unified 3D human motion generation.
 - 中文摘要：Uni-Inter 在共享空间表示中建模人–人、人–物和人–场景交互，统一进行三维人体动作生成。
