@@ -53,10 +53,7 @@
     "method_locator": "Abstract; SURE-LRM and SURE-REFL method sections",
     "evidence_locator": "Abstract; preference-prediction, stability, and VBench experiments"
   },
-  "source_checked": "2026-12-11",
-  "verification_status": "author-verified",
   "bibliographic_note": "The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.",
-  "author_verified_on": "2026-12-11",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

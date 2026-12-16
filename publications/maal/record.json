@@ -44,9 +44,6 @@
     "method_locator": "Abstract; MAAL and MultiModal Energized Encoder sections",
     "evidence_locator": "Abstract; PartNet-Mobility experiments and visualizations"
   },
-  "source_checked": "2026-07-31",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-07-31",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

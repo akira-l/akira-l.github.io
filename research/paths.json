@@ -14,7 +14,7 @@
         "dek": "How can visual systems model the physical world, generate coherent futures, and improve through reliable feedback?",
         "profile_paragraphs": [
           "My research lies at the intersection of computer vision, generative modeling, and physical AI. I study how visual and multimodal models learn representations of objects, scenes, motion, and interactions that remain consistent over time and support prediction. My current work spans world models, video diffusion, 3D scene reconstruction, 3D human motion generation, virtual human synthesis, and multimodal representation learning, with emphasis on spatial structure, affordances, and action-conditioned dynamics. The goal is to move visual generation beyond appearance matching toward models that predict how the world changes.",
-          "I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from verified interaction."
+          "I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from interaction outcomes."
         ],
         "intro": [
           "Modern visual models derive much of their breadth from scaling data, model capacity, and computation. This paradigm is powerful, but learning remains bounded by information collected before deployment. A model may generalize beyond individual examples, yet offline training does not specify what new evidence it should collect when its predictions fail. My research is motivated by this gap between offline generalization and continued adaptation. Across my work, the question develops in stages: whether representations generalize beyond training samples; whether they capture task-relevant relationships and temporal state; and whether a model can improve from imperfect reward or preference feedback after pre-training.",
@@ -30,7 +30,7 @@
         "adjacent_title": "Earlier and adjacent work",
         "adjacent_intro": "Earlier work on real-world deraining and fine-grained food recognition addresses dataset coverage, local visual evidence, joint supervision, and robustness. These projects inform my approach to visual learning, but they are not direct technical predecessors of the three current paths.",
         "closing": [
-          "Research Notes provide the longer explanation for selected papers. They are linked from these paths only after article-by-article author approval; until then, the canonical publication records remain the public source for abstracts, bibliographic metadata, evidence summaries, and citation downloads."
+          "Research Notes provide longer explanations for selected papers. Each note is linked from the relevant research paths and publication record, while the canonical records remain the source for abstracts, bibliographic metadata, evidence summaries, and citation downloads."
         ],
         "meta_title": "Research | Physical AI, World Models & Video Diffusion Post-Training | Yuanzhi Liang",
         "meta_description": "Research on physical AI, world models, video diffusion post-training, 3D human motion generation, virtual human synthesis, representation learning, and unified multimodal models."
@@ -56,7 +56,7 @@
         "adjacent_title": "早期与相邻工作",
         "adjacent_intro": "早期的真实场景去雨与细粒度食物识别工作分别涉及数据覆盖、局部视觉证据、联合监督和鲁棒性。这些经验影响了我处理视觉学习问题的方式，但它们不是当前三条路径的直接技术前身。",
         "closing": [
-          "Research Notes 为部分论文提供更长的英文解读。只有在逐篇完成作者审阅后，路径页才会公开显示对应入口；在此之前，规范的论文记录仍是查阅摘要、书目信息、证据概述和引用下载的公开来源。"
+          "Research Notes 为部分论文提供更长的英文解读。相关入口会与研究路径和论文记录关联；规范的论文记录提供摘要、书目信息、证据概述和引用下载。"
         ],
         "meta_title": "研究方向 | 物理智能、世界模型与视频扩散后训练 ",
         "meta_description": "围绕物理智能、世界模型、视频扩散后训练、三维人体动作生成、虚拟人合成、表示学习与统一多模态模型开展研究。"

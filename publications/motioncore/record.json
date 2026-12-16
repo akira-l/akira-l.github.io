@@ -51,9 +51,6 @@
     "method_locator": "Abstract; latent neural simulator, spatially aligned latent controls, and dataset construction sections",
     "evidence_locator": "Abstract; physical video generation benchmarks and controlled ablations"
   },
-  "source_checked": "2026-12-11",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-12-11",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

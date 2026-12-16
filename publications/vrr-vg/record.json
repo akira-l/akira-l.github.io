@@ -56,9 +56,6 @@
     "method_locator": "Abstract; visually-irrelevant relationship pruning and relationship-aware representation sections",
     "evidence_locator": "Abstract; scene-graph analysis, image captioning, and VQA experiments"
   },
-  "source_checked": "2026-07-31",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-07-31",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

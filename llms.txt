@@ -1,8 +1,8 @@
 # Yuanzhi Liang — Research Publications
 
-> Canonical, source-checked research records for Yuanzhi Liang (梁远智; ORCID 0009-0008-2746-5947).
+> Canonical research records for Yuanzhi Liang (梁远智; ORCID 0009-0008-2746-5947).
 
-Use the local research-record links below for structured metadata, official abstracts, source-checked explainers, claim-to-source mappings, and downloadable citations. Cite the scholarly paper for scientific claims.
+Use the local research-record links below for structured metadata, official abstracts, research explainers, claim-to-source mappings, and downloadable citations. Cite the scholarly paper for scientific claims.
 
 ## Core pages
 
@@ -11,7 +11,7 @@ Use the local research-record links below for structured metadata, official abst
 - [中文论文目录](https://akira-l.github.io/zh/publications/): Chinese explainers.
 - [CSL-JSON catalog](https://akira-l.github.io/publications/catalog.json): machine-readable bibliography.
 - [Full JSON research records](https://akira-l.github.io/publications/records.json): metadata, abstracts, summaries, scope, and source mappings.
-- [Full publication corpus](https://akira-l.github.io/llms-full.txt): abstracts and source-checked summaries.
+- [Full publication corpus](https://akira-l.github.io/llms-full.txt): abstracts and research summaries.
 - [Atom feed](https://akira-l.github.io/feed.xml): update discovery.
 
 - [Research paths](https://akira-l.github.io/research/): How can visual systems model the physical world, generate coherent futures, and improve through reliable feedback?
@@ -21,7 +21,7 @@ Use the local research-record links below for structured metadata, official abst
 ## Research profile
 
 My research lies at the intersection of computer vision, generative modeling, and physical AI. I study how visual and multimodal models learn representations of objects, scenes, motion, and interactions that remain consistent over time and support prediction. My current work spans world models, video diffusion, 3D scene reconstruction, 3D human motion generation, virtual human synthesis, and multimodal representation learning, with emphasis on spatial structure, affordances, and action-conditioned dynamics. The goal is to move visual generation beyond appearance matching toward models that predict how the world changes.
-I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from verified interaction.
+I also study post-training methods that improve these models from preference, reward, and interaction feedback. This includes visual preference optimization, reward modeling, process-level credit assignment, and evaluation of temporal consistency, physical validity, and task outcomes. These problems form a closed loop: estimate state, predict consequences, act under constraints, evaluate the result, and update the model. The long-term goal is reliable multimodal agents that can learn from interaction outcomes.
 
 ## 中文研究简介
 
@@ -54,7 +54,7 @@ TeleBoost studies staged post-training for video models. ViPO studies spatial an
 - [GenTA: Generator-Aligned Reward Modeling with Target-Aware Bounded Optimization for Visual Generation](https://akira-l.github.io/publications/genta/) — GenTA curates generator-relevant reward data through generator-guided example selection and content-matched comparisons, then uses target-anchored bounded optimization for fine-grained image and video instruction following. Keywords: reward modeling, generator-aligned data curation, generator-guided example selection, content-matched comparisons, target-anchored optimization.
 - [BiSe: Dreaming in Flow: Bidirectional Self-Refinement for Unified Multimodal Models](https://akira-l.github.io/publications/bise/) — BiSe turns self-generated visual episodes into bidirectional self-refinement signals, using flow-direction feedback and semantic replay to improve image generation and visual understanding without paired image–text post-training data. Keywords: unified multimodal models, self-improvement, self-generated visual episodes, bidirectional self-refinement, flow-direction feedback.
 
-- [Research Notes](https://akira-l.github.io/research-notes/): long-form, source-linked paper explanations.
+- [Research Notes](https://akira-l.github.io/research-notes/): long-form, paper-linked explanations.
 
 ## Research Notes
 
@@ -114,8 +114,7 @@ TeleBoost studies staged post-training for video models. ViPO studies spatial an
 - [Rain-One-Go: Removing Raindrops and Rain Streaks in One Go](https://akira-l.github.io/publications/rain-one-go/) — IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2021) 2021; DOI 10.1109/CVPR46437.2021.00903 — The method uses a complementary cascaded network with both raindrop→streak and streak→raindrop branches, fuses their outputs with attention, searches deraining blocks with neural architecture search, and introduces the real-world RainDS dataset. Keywords: image deraining, raindrop removal, rain streak removal, neural architecture search, RainDS.
 - [VrR-VG: Refocusing Visually-Relevant Relationships](https://akira-l.github.io/publications/vrr-vg/) — IEEE/CVF International Conference on Computer Vision (ICCV 2019) 2019; DOI 10.1109/ICCV.2019.01050, arXiv 1902.00313 — VrR-VG prunes relationships that can be predicted from non-visual statistics, builds a visually relevant scene-graph dataset from Visual Genome, and learns representations that jointly encode instances, attributes, and relationships. Keywords: visual relationships, scene graphs, dataset bias, Visual Genome, representation learning.
 
-## Reuse and verification
+## Reuse and citation
 
 - Original site commentary is CC BY 4.0 with attribution and a link to the canonical record.
 - Paper titles, abstracts, figures, and bibliographic metadata are excluded from that license and retain their original rights.
-- All 29 research records are author-verified; the verification date is exposed in each full record.

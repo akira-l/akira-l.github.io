@@ -54,9 +54,6 @@
     "method_locator": "Abstract; flow-direction feedback, semantic replay, and drift-control objectives",
     "evidence_locator": "Abstract; unified-backbone compositionality and visual-understanding experiments"
   },
-  "source_checked": "2026-12-11",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-12-11",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

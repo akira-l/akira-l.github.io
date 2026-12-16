@@ -47,9 +47,6 @@
     "method_locator": "Abstract; Moderate Hard Example Modulation formulation",
     "evidence_locator": "Abstract; CUB-200-2011, Stanford Cars, and FGVC-Aircraft experiments"
   },
-  "source_checked": "2026-07-31",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-07-31",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

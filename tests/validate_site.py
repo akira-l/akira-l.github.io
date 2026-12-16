@@ -280,12 +280,27 @@ def main() -> int:
                 types = set().union(*(graph_types(doc) for doc in page.jsonld))
                 if not {"Article", "ScholarlyArticle", "BreadcrumbList"} <= types:
                     errors.append(f"{path.relative_to(ROOT)}: entities are not separated")
-            if paper["verification_status"] == "author-verified":
-                expected_status = "author-verified" if language == "en" else "作者已"
-            else:
-                expected_status = "verification pending" if language == "en" else "等待作者最终确认"
-            if expected_status.lower() not in text.lower():
-                errors.append(f"{path.relative_to(ROOT)}: verification status mismatch")
+            forbidden_status_terms = (
+                (
+                    "author-verified",
+                    "author verification",
+                    "source checked",
+                    "reviewedBy",
+                )
+                if language == "en"
+                else (
+                    "作者已确认",
+                    "作者已于",
+                    "等待作者最终确认",
+                    "来源核验日期",
+                    "核验状态",
+                )
+            )
+            for term in forbidden_status_terms:
+                if term.lower() in text.lower():
+                    errors.append(
+                        f"{path.relative_to(ROOT)}: public verification status term remains: {term}"
+                    )
             if language == "en":
                 if page.meta_values("citation_title") != [paper["title"]]:
                     errors.append(f"{path.relative_to(ROOT)}: citation_title mismatch")

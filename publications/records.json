@@ -54,10 +54,7 @@
       "method_locator": "Abstract; SURE-LRM and SURE-REFL method sections",
       "evidence_locator": "Abstract; preference-prediction, stability, and VBench experiments"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
     "bibliographic_note": "The status “accepted at AAAI 2027” is author-supplied. Proceedings metadata, DOI, and pagination were not yet public on 2026-12-11, so this record retains arXiv as the stable citation source.",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -222,9 +219,6 @@
       "method_locator": "Abstract; same-state diagnostic, shrinkage analysis, and geometry-calibrated action debiasing",
       "evidence_locator": "Abstract; Fast-WAM and RoboTwin 2.0 experiments"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -385,9 +379,6 @@
       "method_locator": "Abstract; agentic reconstruction, two-stage verification, unified physics solver, and trajectory-conditioned diffusion",
       "evidence_locator": "Abstract; 100-scene recovery benchmark and constitutive/trajectory ablations"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -553,9 +544,6 @@
       "method_locator": "Abstract; latent neural simulator, spatially aligned latent controls, and dataset construction sections",
       "evidence_locator": "Abstract; physical video generation benchmarks and controlled ablations"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -714,9 +702,6 @@
       "method_locator": "Abstract; GDRM and TARO method sections",
       "evidence_locator": "Abstract; image and video instruction-following experiments"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -877,9 +862,6 @@
       "method_locator": "Abstract; flow-direction feedback, semantic replay, and drift-control objectives",
       "evidence_locator": "Abstract; unified-backbone compositionality and visual-understanding experiments"
     },
-    "source_checked": "2026-12-11",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-12-11",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1045,9 +1027,6 @@
       "method_locator": "Abstract; roadmap sections on embodied brains and physical harnesses",
       "evidence_locator": "Abstract; paper synthesis and roadmap discussion"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1233,9 +1212,6 @@
       "method_locator": "Abstract; framework sections on supervised shaping, reward-driven RL, and preference refinement",
       "evidence_locator": "Abstract; report's diagnostic and deployment-oriented analysis"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1440,10 +1416,7 @@
       "method_locator": "Abstract; sections on RL evolution and image, video, and 3D/4D generation",
       "evidence_locator": "Abstract; domain survey tables and discussion sections"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
     "bibliographic_note": "This citation describes the six-author Vicinagearth version of record. arXiv:2508.10316v3 lists Ke Hao as an additional third author, so the arXiv identifier is retained only as a related version and is not mixed into the journal citation exports.",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1594,9 +1567,6 @@
       "method_locator": "Abstract; Perceptual Structuring Module section",
       "evidence_locator": "Abstract; image and video benchmark sections"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1760,10 +1730,7 @@
       "method_locator": "Abstract; method sections on horizon matching and the reward-aware gate",
       "evidence_locator": "Abstract; few-step generation experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
     "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -1935,10 +1902,7 @@
       "method_locator": "Abstract; TaRoS sections on component-level assessment, intra-group sparsity, and saturation downweighting",
       "evidence_locator": "Abstract; video generation experiments in v4"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
     "bibliographic_note": "The status “accepted at ECCV 2026” is author-supplied. The paper-level Springer/ECVA proceedings record, DOI, volume, and pagination were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -2115,10 +2079,7 @@
       "method_locator": "Abstract; method sections on Trajectory-Level Credit Decomposition and Multi-Objective Credit Allocation",
       "evidence_locator": "Abstract; image and video experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
     "bibliographic_note": "The status “accepted at ACM Multimedia 2026” is author-supplied. The paper-level proceedings record, DOI, pagination, and final ACM citation were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -2294,9 +2255,6 @@
       "method_locator": "Abstract; inter-group trust allocation and intra-group renormalization sections",
       "evidence_locator": "Abstract; image and video experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -2445,10 +2403,7 @@
       "method_locator": "Abstract; structured motion factorization and relaxed-regularization sections",
       "evidence_locator": "Abstract; comparisons with fully 3D-supervised methods"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
     "bibliographic_note": "The status “accepted at ECCV 2026” is author-supplied. The paper-level Springer/ECVA proceedings record, DOI, volume, and pagination were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -2612,9 +2567,6 @@
       "method_locator": "Abstract; generation-reconstruction-guidance, MMPL, and DMD sections",
       "evidence_locator": "Abstract; static/dynamic understanding, consistency, and efficiency experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -2861,9 +2813,6 @@
       "method_locator": "Abstract; Unified Interactive Volume and probabilistic prediction sections",
       "evidence_locator": "Abstract; experiments across three interaction tasks"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3024,9 +2973,6 @@
       "method_locator": "Abstract; INS and REC method sections",
       "evidence_locator": "Abstract; text-to-motion alignment and diversity experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3183,9 +3129,6 @@
       "method_locator": "Abstract; StoryForge and VisionForge sections",
       "evidence_locator": "Abstract; VBench experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3336,9 +3279,6 @@
       "method_locator": "Abstract; Moderate Hard Example Modulation formulation",
       "evidence_locator": "Abstract; CUB-200-2011, Stanford Cars, and FGVC-Aircraft experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3484,9 +3424,6 @@
       "method_locator": "Abstract; interaction framework and IEP/IEG evaluation sections",
       "evidence_locator": "Abstract; agent-interaction evaluation experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3628,9 +3565,6 @@
       "method_locator": "Abstract; Image-Video Compounding Strategy and Visual-Semantic Guided Captioning sections",
       "evidence_locator": "Abstract; MSVD, MSR-VTT, and VATEX experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3804,9 +3738,6 @@
       "method_locator": "Abstract; SpectralBlend Temporal Attention method section",
       "evidence_locator": "Abstract; experiments on multiple base video diffusion models"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -3991,9 +3922,6 @@
       "method_locator": "Abstract; MAAL and MultiModal Energized Encoder sections",
       "evidence_locator": "Abstract; PartNet-Mobility experiments and visualizations"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -4146,9 +4074,6 @@
       "method_locator": "Abstract; DEcoupled Mining and Semantic Energizing Module sections",
       "evidence_locator": "Abstract; semantic-aware quantitative and qualitative evaluations"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -4307,9 +4232,6 @@
       "method_locator": "Abstract; ELP and ELP-SR sections",
       "evidence_locator": "Abstract; fine-grained, long-tailed, and generic recognition experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -4459,9 +4381,6 @@
       "method_locator": "Abstract; Attention Fusion Network, joint-learning module, and balance focal loss",
       "evidence_locator": "Abstract; VIREO Food-172 experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -4598,9 +4517,6 @@
       "method_locator": "Abstract; complementary cascaded network, attention fusion, and NAS sections",
       "evidence_locator": "Abstract; existing benchmarks and RainDS experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {
@@ -4741,9 +4657,6 @@
       "method_locator": "Abstract; visually-irrelevant relationship pruning and relationship-aware representation sections",
       "evidence_locator": "Abstract; scene-graph analysis, image captioning, and VQA experiments"
     },
-    "source_checked": "2026-07-31",
-    "verification_status": "author-verified",
-    "author_verified_on": "2026-07-31",
     "commentary": {
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "en": {

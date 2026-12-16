@@ -370,7 +370,7 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
         "description": content["summary"],
         "keywords": paper["keywords"],
         "inLanguage": "en" if language == "en" else "zh-CN",
-        "dateModified": paper["source_checked"],
+        "dateModified": paper.get("arxiv_updated") or paper["publication_date"],
         "author": {"@id": PERSON_ID, "url": f"{BASE_URL}/"},
         "copyrightHolder": {"@id": PERSON_ID},
         "license": CC_BY_URL,
@@ -379,9 +379,6 @@ def jsonld_graph(paper: dict[str, Any], language: str) -> dict[str, Any]:
         "mainEntity": {"@id": paper_id},
         "isPartOf": {"@id": WEBSITE_ID},
     }
-    if paper["verification_status"] == "author-verified":
-        note["reviewedBy"] = {"@id": PERSON_ID}
-        note["dateModified"] = paper["author_verified_on"]
     breadcrumbs = {
         "@type": "BreadcrumbList",
         "@id": f"{url}#breadcrumbs",
@@ -539,10 +536,9 @@ def render_paper_page(
         for author in paper["authors"]
     )
     keyword_tags = "".join(f'<span class="tag">{esc(k)}</span>' for k in paper["keywords"])
-    verified = paper["verification_status"] == "author-verified"
     if is_en:
         labels = {
-            "kicker": "Paper overview · author-verified" if verified else "Paper overview · source checked",
+            "kicker": "Paper overview",
             "authors": "Authors",
             "metadata": "Publication details",
             "dates": "Version dates",
@@ -550,13 +546,6 @@ def render_paper_page(
             "updated": "arXiv last revised",
             "online": "First published online",
             "print": "Print publication date",
-            "checked": "Source checked",
-            "status": "Verification status",
-            "status_value": (
-                f"Author-verified on {paper['author_verified_on']}"
-                if verified
-                else "Author verification pending"
-            ),
             "summary": "Summary",
             "question": "Research question",
             "contributions": "What the paper contributes",
@@ -591,7 +580,7 @@ def render_paper_page(
         }
     else:
         labels = {
-            "kicker": "论文解读 · 作者已确认" if verified else "论文解读 · 已核对来源",
+            "kicker": "论文解读",
             "authors": "作者",
             "metadata": "论文信息",
             "dates": "版本日期",
@@ -599,13 +588,6 @@ def render_paper_page(
             "updated": "arXiv 最近修订",
             "online": "Online 首发",
             "print": "纸质出版日期",
-            "checked": "来源核验日期",
-            "status": "核验状态",
-            "status_value": (
-                f"作者已于 {paper['author_verified_on']} 核验"
-                if verified
-                else "等待作者最终确认"
-            ),
             "summary": "论文概要",
             "question": "研究问题",
             "contributions": "论文贡献",
@@ -628,7 +610,7 @@ def render_paper_page(
             "license": "复用许可",
             "license_text": "本页原创解读采用 CC BY 4.0：复用时须署名并链接本页。论文标题、摘要、图表和书目信息不在此许可范围内，仍保留原有权利。",
             "links": "一手来源与资源",
-            "source": "主要核验来源",
+            "source": "主要来源",
             "home": "主页",
             "all": "全部论文",
             "switch": "English",
@@ -648,12 +630,6 @@ def render_paper_page(
         date_bits.append(f"<dt>{labels['online']}</dt><dd>{esc(paper['online_date'])}</dd>")
     if paper.get("print_date"):
         date_bits.append(f"<dt>{labels['print']}</dt><dd>{esc(paper['print_date'])}</dd>")
-    date_bits.extend(
-        [
-            f"<dt>{labels['checked']}</dt><dd>{esc(paper['source_checked'])}</dd>",
-            f"<dt>{labels['status']}</dt><dd>{labels['status_value']}</dd>",
-        ]
-    )
     citation_formats = (
         f'<a href="/publications/{paper["slug"]}/citation.bib">BibTeX</a>'
         f'<a href="/publications/{paper["slug"]}/citation.ris">RIS</a>'
@@ -728,11 +704,7 @@ def render_paper_page(
     )
     schema = jsonld_graph(paper, language)
     highwire = highwire_meta(paper) if is_en else ""
-    date_meta = (
-        paper.get("author_verified_on")
-        or paper.get("arxiv_updated")
-        or paper["publication_date"]
-    )
+    date_meta = paper.get("arxiv_updated") or paper["publication_date"]
     alternate_lang = "zh-CN" if is_en else "en"
     self_lang = "en" if is_en else "zh-CN"
 
@@ -1179,7 +1151,7 @@ def research_note_schema(
         "isBasedOn": page_url(paper, "en"),
         "dateModified": note["drafted_on"],
         "creativeWorkStatus": (
-            "Published" if note["status"] == "published" else "Draft — author review pending"
+            "Published" if note["status"] == "published" else "Research Note"
         ),
         "keywords": note["keywords"],
         "license": CC_BY_URL,
@@ -1368,7 +1340,7 @@ def render_research_note(
       <section id="cite-paper" class="citation-ready">
         <h2>Cite the paper</h2>
         <p>For scientific claims and reported results, cite the paper itself. This note provides context and interpretation.</p>
-        <p><a class="primary" href="/publications/{paper['slug']}/">Open the source-checked publication record</a></p>
+        <p><a class="primary" href="/publications/{paper['slug']}/">Open the publication record</a></p>
         <pre class="paper-citation">{esc(paper_citation_text(paper))}</pre>
         <div class="citation-downloads" aria-label="Download paper citation">{citation_formats}</div>
       </section>
@@ -1673,9 +1645,9 @@ def render_research_hub(
         intro = "".join(f"<p>{esc(value)}</p>" for value in content["intro"])
         closing = "".join(f"<p>{esc(value)}</p>" for value in content["closing"])
         status = (
-            '<p class="collection-status">Author-review preview · not publicly indexed.</p>'
+            '<p class="collection-status">Local preview · not publicly indexed.</p>'
             if review_pending and is_en
-            else '<p class="collection-status">作者审阅预览 · 尚未进入公开索引。</p>'
+            else '<p class="collection-status">本地预览 · 尚未进入公开索引。</p>'
             if review_pending
             else ""
         )
@@ -1728,10 +1700,10 @@ def render_research_hub(
         description = "Research paths by Yuanzhi Liang." if is_en else "研究方向。"
         body = (
             "<header class=\"research-hero\"><p class=\"eyebrow\">Research map</p><h1>Research</h1>"
-            "<p class=\"research-dek\">The research-path overview is under author review.</p></header>"
+            "<p class=\"research-dek\">Research-path overview.</p></header>"
             if is_en
             else "<header class=\"research-hero\"><p class=\"eyebrow\">研究地图</p><h1>研究方向</h1>"
-            "<p class=\"research-dek\">研究路径总览正在进行作者审阅。</p></header>"
+            "<p class=\"research-dek\">研究路径总览。</p></header>"
         )
     schema = research_hub_schema(hub, paths, language)
     return f"""<!doctype html>
@@ -1908,9 +1880,9 @@ def render_research_path(
     boundaries = "".join(f"<p>{esc(value)}</p>" for value in local["boundaries"]["paragraphs"])
     open_questions = "".join(f"<p>{esc(value)}</p>" for value in local["open_questions"]["paragraphs"])
     status = (
-        "Research path · author review pending"
+        "Research path"
         if is_en and review_pending
-        else "研究路径 · 等待作者审阅"
+        else "研究路径"
         if review_pending
         else "Research path"
         if is_en
@@ -2287,16 +2259,9 @@ def public_record(
         "official_abstract": paper["abstract"],
         "official_abstract_rights": "Excluded from the site's CC BY 4.0 license; original paper rights apply.",
         "primary_source": paper["source"],
-        "source_checked": paper["source_checked"],
-        "verification_status": paper["verification_status"],
         **(
             {"bibliographic_note": paper["bibliographic_note"]}
             if paper.get("bibliographic_note")
-            else {}
-        ),
-        **(
-            {"author_verified_on": paper["author_verified_on"]}
-            if paper.get("author_verified_on")
             else {}
         ),
         "commentary": {
@@ -2339,9 +2304,9 @@ def llms_txt(
     lines = [
         "# Yuanzhi Liang — Research Publications",
         "",
-        "> Canonical, source-checked research records for Yuanzhi Liang (梁远智; ORCID 0009-0008-2746-5947).",
+        "> Canonical research records for Yuanzhi Liang (梁远智; ORCID 0009-0008-2746-5947).",
         "",
-        "Use the local research-record links below for structured metadata, official abstracts, source-checked explainers, claim-to-source mappings, and downloadable citations. Cite the scholarly paper for scientific claims.",
+        "Use the local research-record links below for structured metadata, official abstracts, research explainers, claim-to-source mappings, and downloadable citations. Cite the scholarly paper for scientific claims.",
         "",
         "## Core pages",
         "",
@@ -2350,7 +2315,7 @@ def llms_txt(
         f"- [中文论文目录]({BASE_URL}/zh/publications/): Chinese explainers.",
         f"- [CSL-JSON catalog]({BASE_URL}/publications/catalog.json): machine-readable bibliography.",
         f"- [Full JSON research records]({BASE_URL}/publications/records.json): metadata, abstracts, summaries, scope, and source mappings.",
-        f"- [Full publication corpus]({BASE_URL}/llms-full.txt): abstracts and source-checked summaries.",
+        f"- [Full publication corpus]({BASE_URL}/llms-full.txt): abstracts and research summaries.",
         f"- [Atom feed]({BASE_URL}/feed.xml): update discovery.",
         "",
     ]
@@ -2401,7 +2366,7 @@ def llms_txt(
     if public_notes:
         lines.extend(
             [
-                f"- [Research Notes]({BASE_URL}/research-notes/): long-form, source-linked paper explanations.",
+                f"- [Research Notes]({BASE_URL}/research-notes/): long-form, paper-linked explanations.",
                 "",
                 "## Research Notes",
                 "",
@@ -2431,18 +2396,10 @@ def llms_txt(
     lines.extend(
         [
             "",
-            "## Reuse and verification",
+            "## Reuse and citation",
             "",
             "- Original site commentary is CC BY 4.0 with attribution and a link to the canonical record.",
             "- Paper titles, abstracts, figures, and bibliographic metadata are excluded from that license and retain their original rights.",
-            (
-                f"- All {len(papers)} research records are author-verified; the verification date is exposed in each full record."
-                if all(
-                    paper["verification_status"] == "author-verified"
-                    for paper in papers
-                )
-                else "- Records marked “author verification pending” have been checked against the stated primary source but are not yet labeled author-verified."
-            ),
             "",
         ]
     )
@@ -2566,12 +2523,6 @@ def llms_full_txt(
             ]
         )
     for paper in papers:
-        verification = (
-            f"source-checked {paper['source_checked']}; "
-            f"author-verified {paper['author_verified_on']}"
-            if paper["verification_status"] == "author-verified"
-            else f"source-checked {paper['source_checked']}; author verification pending"
-        )
         lines.extend(
             [
                 f"## {paper_discovery_label(paper)}",
@@ -2581,20 +2532,19 @@ def llms_full_txt(
                 f"- Authors: {format_authors(paper['authors'])}",
                 f"- Venue: {venue_line(paper, 'en')}",
                 f"- Primary source: {paper['source']['url']}",
-                f"- Source version checked: {paper['source']['version']}",
-                f"- Verification: {verification}",
+                f"- Primary source version: {paper['source']['version']}",
                 f"- Keywords: {', '.join(paper['keywords'])}",
                 "",
                 "Official abstract (original paper copyright):",
                 paper["abstract"],
                 "",
-                "Source-checked English summary (CC BY 4.0):",
+                "English research summary (CC BY 4.0):",
                 paper["en"]["summary"],
                 "",
                 "Citation-ready neutral description (CC BY 4.0):",
                 paper["en"]["citation_ready"],
                 "",
-                "中文来源核验摘要（CC BY 4.0）：",
+                "中文研究摘要（CC BY 4.0）：",
                 paper["zh"]["summary"],
                 "",
             ]
@@ -2894,13 +2844,15 @@ def render_homepage_research(
             if note:
                 note_link = (
                     f'<a class="homepage-paper-context-link homepage-paper-note" href="{research_note_url(note)}">'
-                    f'{"Read the Research Note" if note["status"] == "published" else "Open Research Note draft"}</a>'
+                    f'Read the Research Note</a>'
                 )
             else:
-                note_link = '<span class="homepage-paper-note-status">Research Note in author review</span>'
+                note_link = ""
             note_row = (
                 f'<div class="homepage-context-group"><span class="homepage-context-label">Research Note</span>'
                 f'<div class="homepage-context-links">{note_link}</div></div>'
+                if note_link
+                else ""
             )
             path_row = (
                 f'<div class="homepage-context-group"><span class="homepage-context-label">Research path</span>'

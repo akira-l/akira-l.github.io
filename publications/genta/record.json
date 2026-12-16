@@ -52,9 +52,6 @@
     "method_locator": "Abstract; GDRM and TARO method sections",
     "evidence_locator": "Abstract; image and video instruction-following experiments"
   },
-  "source_checked": "2026-12-11",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-12-11",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

@@ -48,10 +48,7 @@
     "method_locator": "Abstract; TaRoS sections on component-level assessment, intra-group sparsity, and saturation downweighting",
     "evidence_locator": "Abstract; video generation experiments in v4"
   },
-  "source_checked": "2026-07-31",
-  "verification_status": "author-verified",
   "bibliographic_note": "The status “accepted at ECCV 2026” is author-supplied. The paper-level Springer/ECVA proceedings record, DOI, volume, and pagination were not yet public on 2026-07-31; this export is explicitly marked forthcoming and includes the current arXiv identifier.",
-  "author_verified_on": "2026-07-31",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {

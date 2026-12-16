@@ -62,9 +62,6 @@
     "method_locator": "Abstract; framework sections on supervised shaping, reward-driven RL, and preference refinement",
     "evidence_locator": "Abstract; report's diagnostic and deployment-oriented analysis"
   },
-  "source_checked": "2026-07-31",
-  "verification_status": "author-verified",
-  "author_verified_on": "2026-07-31",
   "commentary": {
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "en": {
